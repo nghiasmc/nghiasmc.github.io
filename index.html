@@ -65,6 +65,8 @@ footer .w{display:grid;gap:18px}
 .tvbar button[aria-pressed=true]{background:var(--g);color:#04140b;border-color:var(--g)}
 .tvbox{height:clamp(420px,70vh,640px);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
 #tv{height:100%}
+#tvind button{font-size:15px;background:transparent}
+#tvind button[aria-pressed=true]{background:#0b3a5a;color:var(--b);border-color:var(--b)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
 <nav><div class="w">
@@ -88,9 +90,9 @@ footer .w{display:grid;gap:18px}
 
 <section id="chart"><div class="w">
 <h2>Chart kỹ thuật</h2>
-<p class="sub">Chart ngày cập nhật theo phiên, có MA20, MA50, MA200 và khối lượng. Chọn mã để xem.</p>
+<p class="sub">Chart ngày cập nhật theo phiên, chia 2 hệ thống của Nghĩa SMC: SMC để bắt đáy và đánh trend. Chọn mã, rồi chọn hệ thống.</p>
 <div class="tvbar" id="tvbar"></div>
-<p id="tvinfo" class="tiny" style="font-size:15px;color:var(--ink);margin:0 0 10px"></p><div class="tvbox"><div id="tv"></div></div>
+<div class="tvbar" id="tvind"></div><p id="tvnote" class="tiny" style="margin:0 0 10px"></p><p id="tvinfo" class="tiny" style="font-size:15px;color:var(--ink);margin:0 0 10px"></p><div class="tvbox"><div id="tv"></div></div>
 <p class="tiny">Biểu đồ: TradingView Lightweight Charts. Dữ liệu giá tham khảo, có thể trễ.</p>
 </div></section>
 
@@ -157,21 +159,79 @@ const z=(v,t,col)=>`<rect x="0" width="${W}" y="${y(v)-7}" height="14" fill="${c
 svg.innerHTML=z(1734,'Kháng cự 1.734','#38bdf8')+z(1550,'Đáy trung hạn 1.550','#22c55e')+c;
 }</script>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
-<script>{
+<script>
+function msbob(k,zz,fib){
+const H=k.map(x=>x.high),L=k.map(x=>x.low),O=k.map(x=>x.open),C=k.map(x=>x.close),n=k.length;
+const out={zz:[],msb:[],boxes:[]};let lastUp=-1,lastDown=-1,trend=1,market=1;
+const hp=[NaN,NaN],hi=[NaN,NaN],lp=[NaN,NaN],li=[NaN,NaN],L0I=[],H0I=[];
+let buOb=NaN,beOb=NaN,buBb=NaN,beBb=NaN,boxes=[];
+const ok=(...v)=>v.every(Number.isFinite);
+const scan=(from,to,bull,cur,i)=>{if(!ok(from,to))return cur;const st=from<=to?1:-1;for(let q=from;st>0?q<=to:q>=to;q+=st){if(q<0||q>i)continue;if(bull?O[q]>C[q]:O[q]<C[q])cur=q}return cur};
+for(let i=0;i<n;i++){
+let hh=-Infinity,ll=Infinity;for(let q=Math.max(0,i-zz+1);q<=i;q++){hh=Math.max(hh,H[q]);ll=Math.min(ll,L[q])}
+const toUp=H[i]>=hh,toDown=L[i]<=ll,pt=trend;const tr=pt===1&&toDown?-1:pt===-1&&toUp?1:pt;
+const us=lastUp<0?NaN:i-lastUp-1,lowLen=us>0?us:1;let lowVal=Infinity,lowIdx=i;for(let q=i-lowLen+1;q<=i;q++)if(q>=0&&L[q]<=lowVal){lowVal=L[q];lowIdx=q}
+const ds=lastDown<0?NaN:i-lastDown-1,highLen=ds>0?ds:1;let highVal=-Infinity,highIdx=i;for(let q=i-highLen+1;q<=i;q++)if(q>=0&&H[q]>=highVal){highVal=H[q];highIdx=q}
+if(toUp)lastUp=i;if(toDown)lastDown=i;
+const ch=tr!==pt;trend=tr;
+if(ch&&tr===1){lp.push(lowVal);li.push(lowIdx)}if(ch&&tr===-1){hp.push(highVal);hi.push(highIdx)}
+const h0=hp.at(-1),h0i=hi.at(-1),h1=hp.at(-2),h1i=hi.at(-2),l0=lp.at(-1),l0i=li.at(-1),l1=lp.at(-2),l1i=li.at(-2);
+L0I[i]=l0i;H0I[i]=h0i;
+if(ch&&ok(h0,h0i,l0,l0i))out.zz.push([h0i,h0,l0i,l0]);
+const pm=market;
+if(pm===1&&ok(l0,l1,h0)&&l0<l1&&l0<l1-Math.abs(h0-l1)*fib)market=-1;
+else if(pm===-1&&ok(h0,h1,l0)&&h0>h1&&h0>h1+Math.abs(h1-l0)*fib)market=1;
+const l0iZ=i-zz>=0?L0I[i-zz]:NaN,h0iZ=i-zz>=0?H0I[i-zz]:NaN;
+buOb=scan(h1i,l0iZ,true,Number.isFinite(buOb)?buOb:i,i);beOb=scan(l1i,h0iZ,false,Number.isFinite(beOb)?beOb:i,i);
+beBb=scan(h1i-zz,l1i,true,Number.isFinite(beBb)?beBb:i,i);buBb=scan(l1i-zz,h1i,false,Number.isFinite(buBb)?buBb:i,i);
+const add=(kind,idx,text,bull)=>{if(boxes.some(b=>b.kind===kind&&b.left===idx))return;boxes.push({kind,left:idx,top:H[idx],bottom:L[idx],right:i+10,text,bull})};
+if(market!==pm){
+if(market===1&&ok(h1,h1i,h0i,l0i)){if(!out.msb.some(m=>m[0]===h1i&&m[3]))out.msb.push([h1i,h0i,h1,true]);add('buOb',buOb,'Bu-OB',true);add('buBb',buBb,l0<l1?'Bu-BB':'Bu-MB',true)}
+if(market===-1&&ok(l1,l1i,l0i,h0i)){if(!out.msb.some(m=>m[0]===l1i&&!m[3]))out.msb.push([l1i,l0i,l1,false]);add('beOb',beOb,'Be-OB',false);add('beBb',beBb,h0>h1?'Be-BB':'Be-MB',false)}}
+const keep=[];for(const b of boxes){const broken=b.bull?C[i]<b.bottom:C[i]>b.top;const inside=b.bull?C[i]<b.top:C[i]>b.bottom;if(broken)continue;if(!inside)b.right=i+10;keep.push(b)}boxes=keep.slice(-20);
+}
+out.boxes=boxes;return out}
+function pivots(k){
+const key=t=>{const d=new Date((t+7*3600)*1000);return d.getUTCFullYear()*12+d.getUTCMonth()};
+const last=key(k.at(-1).time);let start=k.length;while(start>0&&key(k[start-1].time)===last)start--;
+let ps=start;while(ps>0&&key(k[ps-1].time)===key(k[start-1]?.time))ps--;
+if(start===0)return null;const seg=k.slice(ps,start);
+const H=Math.max(...seg.map(x=>x.high)),Lo=Math.min(...seg.map(x=>x.low)),C=seg.at(-1).close,P=(H+Lo+C)/3,r=H-Lo;
+return{start,lv:[['P',P],['R1',2*P-Lo],['S1',2*P-H],['R2',P+r],['S2',P-r]]}}
+if(typeof module!=='undefined')module.exports={msbob,pivots};
+{
 const syms=['VNINDEX','VN30','VN30F1M','BSR','VND','VIX','SSI','HHV','CTS'];
-const bar=document.getElementById('tvbar'),box=document.getElementById('tv'),info=document.getElementById('tvinfo');
+const bar=document.getElementById('tvbar'),box=document.getElementById('tv'),info=document.getElementById('tvinfo'),tg=document.getElementById('tvind');
 bar.innerHTML=syms.map((x,i)=>'<button type="button" data-s="'+x+'" aria-pressed="'+(i==0)+'">'+x+'</button>').join('');
-const ch=LightweightCharts.createChart(box,{autoSize:true,layout:{background:{color:'#0f2a1e'},textColor:'#9fc2ae',fontFamily:'Be Vietnam Pro, system-ui'},grid:{vertLines:{color:'#163d2b'},horzLines:{color:'#163d2b'}},rightPriceScale:{borderColor:'#1d4a35'},timeScale:{borderColor:'#1d4a35'},crosshair:{mode:0}});
+const on={ob:true,pv:true,ma:false};let mode='smc';
+const MD={smc:['Hệ thống SMC bắt đáy','MSB-OB: phá cấu trúc + vùng Order Block, Pivot tháng. Canh mua ở vùng Bu-OB, dừng lỗ dưới hộp.'],trend:['Hệ thống đánh trend','MA20/50/200 + tín hiệu MA20 cắt MA50. Giá trên MA50 và MA200 là trend tăng, giữ đến khi MA20 cắt xuống.']};
+tg.innerHTML=Object.keys(MD).map(k=>'<button type="button" data-k="'+k+'" aria-pressed="'+(k=='smc')+'">'+MD[k][0]+'</button>').join('');
+const note=document.getElementById('tvnote');note.textContent=MD.smc[1];
+const marks=()=>{if(mode!='trend'||K.length<60){cs.setMarkers([]);return}const ma=n=>{const o=[];let s2=0;for(let i=0;i<K.length;i++){s2+=K[i].close;if(i>=n)s2-=K[i-n].close;o.push(i>=n-1?s2/n:NaN)}return o};const a=ma(20),b=ma(50),m=[];for(let i=51;i<K.length;i++){if(a[i-1]<=b[i-1]&&a[i]>b[i])m.push({time:K[i].time,position:'belowBar',color:'#22c55e',shape:'arrowUp',text:'Trend tăng'});if(a[i-1]>=b[i-1]&&a[i]<b[i])m.push({time:K[i].time,position:'aboveBar',color:'#f87171',shape:'arrowDown',text:'Trend giảm'})}cs.setMarkers(m)};
+const ch=LightweightCharts.createChart(box,{autoSize:true,layout:{background:{color:'#0f2a1e'},textColor:'#9fc2ae',fontFamily:'Be Vietnam Pro, system-ui'},grid:{vertLines:{color:'#163d2b'},horzLines:{color:'#163d2b'}},rightPriceScale:{borderColor:'#1d4a35'},timeScale:{borderColor:'#1d4a35',rightOffset:12},crosshair:{mode:0}});
 const cs=ch.addCandlestickSeries({upColor:'#22c55e',downColor:'#facc15',borderVisible:false,wickUpColor:'#22c55e',wickDownColor:'#facc15'});
 const vs=ch.addHistogramSeries({priceFormat:{type:'volume'},priceScaleId:'v'});ch.priceScale('v').applyOptions({scaleMargins:{top:.82,bottom:0}});
-const mas=[[20,'#38bdf8'],[50,'#e6f4ec'],[200,'#f472b6']].map(([n,c])=>[n,ch.addLineSeries({color:c,lineWidth:1,priceLineVisible:false,lastValueVisible:false})]);
+const mas=[[20,'#38bdf8'],[50,'#e6f4ec'],[200,'#f472b6']].map(([n,c])=>[n,ch.addLineSeries({color:c,lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false})]);
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('style','position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2');box.style.position='relative';box.appendChild(svg);
+let K=[],R=null,PL=[];
 const fmt=v=>v.toLocaleString('vi-VN',{maximumFractionDigits:2});
+const draw=()=>{if(!R||!on.ob){svg.innerHTML='';return}const ts=ch.timeScale(),X=i=>ts.logicalToCoordinate(i),Y=p=>cs.priceToCoordinate(p),W=box.clientWidth-60;let h='';
+for(const z of R.zz){const a=X(z[0]),b=Y(z[1]),c=X(z[2]),d=Y(z[3]);if([a,b,c,d].some(v=>v==null))continue;h+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="#38bdf8" stroke-width="1" opacity=".7"/>'}
+for(const m of R.msb){const a=X(m[0]),b=X(m[1]),y=Y(m[2]);if([a,b,y].some(v=>v==null))continue;const col=m[3]?'#22c55e':'#f87171';h+='<line x1="'+a+'" y1="'+y+'" x2="'+b+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/><text x="'+(a+b)/2+'" y="'+(m[3]?y-5:y+14)+'" fill="'+col+'" font-size="12" font-weight="700" text-anchor="middle">MSB</text>'}
+for(const o of R.boxes){let a=X(o.left),b=Math.min(X(o.right)??W,W),t=Y(o.top),u=Y(o.bottom);if([a,t,u].some(v=>v==null))continue;const col=o.bull?'#22c55e':'#f87171';h+='<rect x="'+a+'" y="'+t+'" width="'+Math.max(2,b-a)+'" height="'+Math.max(2,u-t)+'" fill="'+col+'" fill-opacity=".22" stroke="'+col+'" stroke-opacity=".6"/><text x="'+(b-4)+'" y="'+(t+(u-t)/2+4)+'" fill="'+col+'" font-size="12" font-weight="700" text-anchor="end">'+o.text+'</text>'}
+svg.innerHTML=h};
+let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
+ch.timeScale().subscribeVisibleLogicalRangeChange(later);new ResizeObserver(later).observe(box);
+const piv=()=>{for(const l of PL)cs.removePriceLine(l);PL=[];if(!on.pv||!K.length)return;const p=pivots(K);if(!p)return;for(const [n,v] of p.lv)PL.push(cs.createPriceLine({price:v,color:n=='P'?'#e6f4ec':n[0]=='R'?'#22c55e':'#f87171',lineWidth:n=='P'?2:1,lineStyle:2,axisLabelVisible:true,title:n}))};
 const load=async sym=>{info.textContent='Đang tải '+sym+'...';try{const to=Math.floor(Date.now()/1000),from=to-86400*730;const r=await fetch('https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol='+sym+'&from='+from+'&to='+to);const d=await r.json();if(d.s!=='ok'||!d.t.length)throw 0;
-const k=d.t.map((t,i)=>({time:t,open:d.o[i],high:d.h[i],low:d.l[i],close:d.c[i]}));cs.setData(k);vs.setData(d.t.map((t,i)=>({time:t,value:d.v[i],color:d.c[i]>=d.o[i]?'#22c55e55':'#facc1555'})));
-for(const [n,se] of mas){const o=[];let sum=0;for(let i=0;i<k.length;i++){sum+=k[i].close;if(i>=n)sum-=k[i-n].close;if(i>=n-1)o.push({time:k[i].time,value:sum/n})}se.setData(o)}
-ch.timeScale().setVisibleLogicalRange({from:k.length-180,to:k.length+5});const L=k[k.length-1],P=k[k.length-2];const pc=(L.close-P.close)/P.close*100;
-info.textContent=sym+'  '+fmt(L.close)+'  ('+(pc>=0?'+':'')+pc.toFixed(2)+'%)  ·  MA20 xanh dương, MA50 trắng, MA200 hồng'}catch(e){info.textContent='Chưa tải được dữ liệu '+sym+', thử lại sau.'}};
+K=d.t.map((t,i)=>({time:t,open:d.o[i],high:d.h[i],low:d.l[i],close:d.c[i]}));cs.setData(K);vs.setData(d.t.map((t,i)=>({time:t,value:d.v[i],color:d.c[i]>=d.o[i]?'#22c55e55':'#facc1555'})));
+for(const [n,se] of mas){const o=[];let sum=0;for(let i=0;i<K.length;i++){sum+=K[i].close;if(i>=n)sum-=K[i-n].close;if(i>=n-1)o.push({time:K[i].time,value:sum/n})}se.setData(o);se.applyOptions({visible:on.ma})}
+R=msbob(K,9,.33);piv();marks();ch.timeScale().setVisibleLogicalRange({from:K.length-180,to:K.length+12});later();
+const L=K[K.length-1],P=K[K.length-2],pc=(L.close-P.close)/P.close*100;info.textContent=sym+'  '+fmt(L.close)+'  ('+(pc>=0?'+':'')+pc.toFixed(2)+'%)'}catch(e){info.textContent='Chưa tải được dữ liệu '+sym+', thử lại sau.'}};
 bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of bar.children)x.setAttribute('aria-pressed',x==b);load(b.dataset.s)});
+const setMode=k=>{mode=k;for(const x of tg.children)x.setAttribute('aria-pressed',x.dataset.k==k);on.ob=on.pv=k=='smc';on.ma=k=='trend';for(const [,se] of mas)se.applyOptions({visible:on.ma});note.textContent=MD[k][1];piv();marks();draw()};
+tg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.k)});
 load(syms[0]);
-}</script>
+}
+</script>
 </body></html>
