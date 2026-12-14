@@ -6,18 +6,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#06130d;--bg2:#0b1f16;--panel:#0f2a1e;--ink:#e6f4ec;--mut:#9fc2ae;--g:#22c55e;--b:#38bdf8;--gold:#facc15;--line:#1d4a35}
+:root{color-scheme:dark;--bg:#131722;--bg2:#181c27;--panel:#1e222d;--ink:#d1d4dc;--mut:#9598a1;--g:#22c55e;--b:#38bdf8;--gold:#facc15;--line:#2a2e39}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .w{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
-nav{position:sticky;top:0;z-index:5;background:#06130dee;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav{position:sticky;top:0;z-index:5;background:#131722f0;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
 nav .w{display:flex;align-items:center;gap:20px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;flex:none}
 .menu{display:flex;gap:18px;overflow-x:auto;font-size:15px;color:var(--mut)}
 .menu a{text-decoration:none;flex:none;padding:8px 0}.menu a:hover{color:var(--g)}
-.hero{background:radial-gradient(120% 90% at 80% 0%,#0f3b28 0%,var(--bg) 60%);padding:clamp(28px,5vw,64px) 0}
+.hero{background:radial-gradient(120% 90% at 80% 0%,#12352a 0%,var(--bg) 55%);padding:clamp(28px,5vw,64px) 0}
 .hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
 h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800}
 .lead{color:var(--mut);font-size:17px;max-width:46ch;margin:0 0 22px}
@@ -40,7 +40,7 @@ h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 8px}
 .card h3{margin:0;font-size:19px;line-height:1.25}
 .card p{margin:0;color:var(--mut)}
 .lv{display:flex;flex-wrap:wrap;gap:8px}
-.lv span{font-size:14px;padding:4px 10px;border-radius:8px;background:#06130d;border:1px solid var(--line)}
+.lv span{font-size:14px;padding:4px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
@@ -53,10 +53,10 @@ td b{font-size:17px}
 .steps p{margin:0;color:var(--mut)}
 .vid a{text-decoration:none}
 .vid .card{transition:border-color .2s}.vid .card:hover{border-color:var(--g)}
-footer{background:#030a07;padding:40px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+footer{background:#0f1218;padding:40px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
 footer .w{display:grid;gap:18px}
 .soc{display:flex;flex-wrap:wrap;gap:10px}
-.warn{background:#0b1f16;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.warn{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 @media(max-width:760px){.hero .w{grid-template-columns:1fr}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -227,8 +227,8 @@ ch.subscribeCrosshairMove(p=>{leg(p&&p.logical!=null?Math.max(0,Math.min(K.lengt
 const H=(c,col)=>c.addHistogramSeries({color:col,priceLineVisible:false,lastValueVisible:false});
 const mR=H(pm,'#22c55e'),mH=H(pm,'#facc15'),mB=H(pm,'#ef4444'),mA=pm.addLineSeries({color:'#a855f7',lineWidth:2,priceLineVisible:false,lastValueVisible:false});
 const wD=pw.addAreaSeries({lineColor:'#38bdf855',topColor:'#38bdf833',bottomColor:'#38bdf800',lineWidth:1,priceLineVisible:false,lastValueVisible:false}),w1=pw.addLineSeries({color:'#22c55e',lineWidth:2,priceLineVisible:false,lastValueVisible:false}),w2=pw.addLineSeries({color:'#f87171',lineWidth:1,lineStyle:1,priceLineVisible:false,lastValueVisible:false});
-for(const [v,c] of [[60,'#f87171'],[53,'#f8717188'],[0,'#9fc2ae'],[-53,'#22c55e88'],[-60,'#22c55e']])w1.createPriceLine({price:v,color:c,lineWidth:1,lineStyle:2,axisLabelVisible:false});
-const dC=pd.addCandlestickSeries({upColor:'#ef4444',downColor:'#22c55e',borderVisible:false,wickVisible:false,priceLineVisible:false,lastValueVisible:false});dC.createPriceLine({price:0,color:'#9fc2ae',lineWidth:1,lineStyle:2,axisLabelVisible:false});
+for(const [v,c] of [[60,'#f87171'],[53,'#f8717188'],[0,'#787b86'],[-53,'#22c55e88'],[-60,'#22c55e']])w1.createPriceLine({price:v,color:c,lineWidth:1,lineStyle:2,axisLabelVisible:false});
+const dC=pd.addCandlestickSeries({upColor:'#ef4444',downColor:'#22c55e',borderVisible:false,wickVisible:false,priceLineVisible:false,lastValueVisible:false});dC.createPriceLine({price:0,color:'#787b86',lineWidth:1,lineStyle:2,axisLabelVisible:false});
 const qH=H(pq,'#26a69a'),qM=pq.addLineSeries({color:'#2962ff',lineWidth:2,priceLineVisible:false,lastValueVisible:false}),qS=pq.addLineSeries({color:'#ff6d00',lineWidth:1,priceLineVisible:false,lastValueVisible:false});
 const rL=pr.addLineSeries({color:'#7e57c2',lineWidth:2,priceLineVisible:false,lastValueVisible:true,autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:100}})});for(const [v,c] of [[70,'#f23645'],[50,'#787b86'],[30,'#089981']])rL.createPriceLine({price:v,color:c,lineWidth:1,lineStyle:2,axisLabelVisible:true});
 const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('style','position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2');box.style.position='relative';box.appendChild(svg);
