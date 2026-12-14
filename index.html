@@ -6,24 +6,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#131722;--bg2:#181c27;--panel:#1e222d;--ink:#d1d4dc;--mut:#9598a1;--g:#22c55e;--b:#38bdf8;--gold:#facc15;--line:#2a2e39}
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f5f7fa;--panel:#ffffff;--ink:#131722;--mut:#5d606b;--g:#16a34a;--b:#0284c7;--gold:#b45309;--line:#e0e3eb}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .w{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
-nav{position:sticky;top:0;z-index:5;background:#131722f0;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav{position:sticky;top:0;z-index:5;background:#fffffff2;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
 nav .w{display:flex;align-items:center;gap:20px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;flex:none}
 .menu{display:flex;gap:18px;overflow-x:auto;font-size:15px;color:var(--mut)}
 .menu a{text-decoration:none;flex:none;padding:8px 0}.menu a:hover{color:var(--g)}
-.hero{background:radial-gradient(120% 90% at 80% 0%,#12352a 0%,var(--bg) 55%);padding:clamp(28px,5vw,64px) 0}
+.hero{background:radial-gradient(120% 90% at 80% 0%,#e3f5ea 0%,var(--bg) 55%);padding:clamp(28px,5vw,64px) 0}
 .hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
 h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800}
 .lead{color:var(--mut);font-size:17px;max-width:46ch;margin:0 0 22px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
-.btn.p{background:var(--g);color:#04140b;border-color:var(--g)}
+.btn.p{background:var(--g);color:#fff;border-color:var(--g)}
 .chart{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
 .chart h3{margin:0;font-size:15px;color:var(--mut);font-weight:600}
 .chart .big{font-size:28px;font-weight:800;margin:2px 0 8px}
@@ -35,8 +35,8 @@ h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 8px}
 .sub{color:var(--mut);margin:0 0 24px;max-width:70ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#0b3a5a;color:var(--b)}
-.tag.m{background:#14532d;color:#86efac}.tag.c{background:#3f3a0a;color:var(--gold)}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#e0f2fe;color:#0369a1}
+.tag.m{background:#dcfce7;color:#15803d}.tag.c{background:#fef3c7;color:#b45309}
 .card h3{margin:0;font-size:19px;line-height:1.25}
 .card p{margin:0;color:var(--mut)}
 .lv{display:flex;flex-wrap:wrap;gap:8px}
@@ -53,7 +53,7 @@ td b{font-size:17px}
 .steps p{margin:0;color:var(--mut)}
 .vid a{text-decoration:none}
 .vid .card{transition:border-color .2s}.vid .card:hover{border-color:var(--g)}
-footer{background:#0f1218;padding:40px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+footer{background:#eef1f5;padding:40px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
 footer .w{display:grid;gap:18px}
 .soc{display:flex;flex-wrap:wrap;gap:10px}
 .warn{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
@@ -62,14 +62,14 @@ footer .w{display:grid;gap:18px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .tvbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .tvbar button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
-.tvbar button[aria-pressed=true]{background:var(--g);color:#04140b;border-color:var(--g)}
-.tvbox{position:relative;height:clamp(380px,60vh,560px);border:1px solid #2a2e39;border-radius:14px;overflow:hidden;background:#131722}.tvleg{position:absolute;left:10px;top:6px;z-index:5;pointer-events:none;font:13px/1.55 Inter,system-ui,sans-serif;color:#b2b5be}.tvleg b{color:#d1d4dc;font-size:14px;font-weight:600}.tvleg i{font-style:normal;margin-right:8px}
+.tvbar button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.tvbox{position:relative;height:clamp(380px,60vh,560px);border:1px solid #e0e3eb;border-radius:14px;overflow:hidden;background:#fff}.tvleg{position:absolute;left:10px;top:6px;z-index:5;pointer-events:none;font:13px/1.55 Inter,system-ui,sans-serif;color:#5d606b}.tvleg b{color:#131722;font-size:14px;font-weight:600}.tvleg i{font-style:normal;margin-right:8px}
 #tv{height:100%}
-.tvq{display:flex;gap:8px;margin:0 0 12px;max-width:420px}.tvq input{flex:1;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px "Be Vietnam Pro",system-ui,sans-serif;text-transform:uppercase}.tvq input:focus{outline:2px solid var(--g)}.tvq button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--g);color:#04140b;font:700 15px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
-.pw{margin-top:8px;border:1px solid #2a2e39;border-radius:12px;overflow:hidden;background:#131722}.pw span{display:block;font-size:13px;color:var(--mut);padding:6px 12px 0}.pw div{height:150px}.pw[hidden]{display:none}
+.tvq{display:flex;gap:8px;margin:0 0 12px;max-width:420px}.tvq input{flex:1;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px "Be Vietnam Pro",system-ui,sans-serif;text-transform:uppercase}.tvq input:focus{outline:2px solid var(--g)}.tvq button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--g);color:#fff;font:700 15px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
+.pw{margin-top:8px;border:1px solid #e0e3eb;border-radius:12px;overflow:hidden;background:#fff}.pw span{display:block;font-size:13px;color:var(--mut);padding:6px 12px 0}.pw div{height:150px}.pw[hidden]{display:none}
 #tvtf button{min-height:38px;font-size:14px}
 #tvind button{font-size:15px;background:transparent}
-#tvind button[aria-pressed=true]{background:#0b3a5a;color:var(--b);border-color:var(--b)}
+#tvind button[aria-pressed=true]{background:#e0f2fe;color:var(--b);border-color:var(--b)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
 <nav><div class="w">
@@ -157,9 +157,9 @@ const vd=[['VNINDEX 14/12: đã có đáy chưa? Hồi 1.734 rồi về 1.550','
 document.getElementById('vd').innerHTML=vd.map(v=>`<a href="https://www.youtube.com/@nghiasmc"><div class="card"><span class="tag">${v[1]}</span><h3>${v[0]}</h3><p>Xem video ›</p></div></a>`).join('');
 const svg=document.getElementById('cv'),W=640,H=300,lo=1500,hi=1800,y=v=>H-24-(v-lo)/(hi-lo)*(H-48);
 let p=1760,s=1,c='';const n=46,cw=(W-110)/n;
-for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const r=s/233280;const drift=i<22?-4.2:i<36?5.5:-2.5;const o=p,cl=p+drift+(r-.5)*26,h=Math.max(o,cl)+r*9,l=Math.min(o,cl)-(1-r)*9;p=cl;const x=10+i*cw,up=cl>=o,col=up?'#22c55e':'#facc15';c+=`<line x1="${x+cw/2}" x2="${x+cw/2}" y1="${y(h)}" y2="${y(l)}" stroke="${col}"/><rect x="${x+1}" width="${cw-2}" y="${y(Math.max(o,cl))}" height="${Math.max(1,Math.abs(y(o)-y(cl)))}" fill="${col}"/>`}
+for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const r=s/233280;const drift=i<22?-4.2:i<36?5.5:-2.5;const o=p,cl=p+drift+(r-.5)*26,h=Math.max(o,cl)+r*9,l=Math.min(o,cl)-(1-r)*9;p=cl;const x=10+i*cw,up=cl>=o,col=up?'#089981':'#f23645';c+=`<line x1="${x+cw/2}" x2="${x+cw/2}" y1="${y(h)}" y2="${y(l)}" stroke="${col}"/><rect x="${x+1}" width="${cw-2}" y="${y(Math.max(o,cl))}" height="${Math.max(1,Math.abs(y(o)-y(cl)))}" fill="${col}"/>`}
 const z=(v,t,col)=>`<rect x="0" width="${W}" y="${y(v)-7}" height="14" fill="${col}" opacity=".18"/><line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-dasharray="5 5"/><text x="${W-6}" y="${y(v)-10}" text-anchor="end" fill="${col}" font-size="14" font-weight="600">${t}</text>`;
-svg.innerHTML=z(1734,'Kháng cự 1.734','#38bdf8')+z(1550,'Đáy trung hạn 1.550','#22c55e')+c;
+svg.innerHTML=z(1734,'Kháng cự 1.734','#0284c7')+z(1550,'Đáy trung hạn 1.550','#16a34a')+c;
 }</script>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
@@ -213,16 +213,16 @@ const btn=(arr,key,cur)=>arr.map(x=>'<button type="button" data-v="'+x[0]+'" ari
 bar.innerHTML=btn(SY.map(s=>[s,s]),0,sym);tfb.innerHTML=btn(TF.map(t=>[t[0],t[0]]),0,tf[0]);
 const MD={smc:['Hệ thống SMC bắt đáy','MSB-OB (phá cấu trúc + Order Block), Pivot, dải Nadaraya-Watson, khối lượng VSA và các chỉ báo động lượng WaveTrend và DE. Canh mua ở vùng Bu-OB hoặc khi giá thủng dải dưới NW, kèm WaveTrend cắt lên ở vùng quá bán, DE chuyển đỏ.'],trend:['Hệ thống đánh trend','MACD (12,26,9) và RSI (14), kèm MA20/50/200 trên giá. MACD cắt lên Signal, histogram dương và RSI trên 50 là trend tăng; MACD cắt xuống, RSI dưới 50 là thoát trend.']};
 tg.innerHTML=btn(Object.keys(MD).map(k=>[k,MD[k][0]]),0,mode);
-const base={autoSize:true,layout:{background:{color:'#131722'},textColor:'#b2b5be',fontFamily:'Inter, system-ui, sans-serif'},grid:{vertLines:{color:'#1e222d'},horzLines:{color:'#1e222d'}},rightPriceScale:{borderColor:'#2a2e39',minimumWidth:70},timeScale:{borderColor:'#2a2e39',rightOffset:12,timeVisible:true,secondsVisible:false},crosshair:{mode:0}};
+const base={autoSize:true,layout:{background:{color:'#ffffff'},textColor:'#131722',fontFamily:'Inter, system-ui, sans-serif'},grid:{vertLines:{color:'#f0f3fa'},horzLines:{color:'#f0f3fa'}},rightPriceScale:{borderColor:'#e0e3eb',minimumWidth:70},timeScale:{borderColor:'#e0e3eb',rightOffset:12,timeVisible:true,secondsVisible:false},crosshair:{mode:0}};
 const ch=LightweightCharts.createChart(box,base);
 const cs=ch.addCandlestickSeries({upColor:'#089981',downColor:'#f23645',borderVisible:false,wickUpColor:'#089981',wickDownColor:'#f23645'});
 const vs=ch.addHistogramSeries({priceFormat:{type:'volume'},priceScaleId:'v',lastValueVisible:false,priceLineVisible:false});ch.priceScale('v').applyOptions({scaleMargins:{top:.82,bottom:0}});
 const LS=(c,w,st)=>ch.addLineSeries({color:c,lineWidth:w||1,lineStyle:st||0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
-const mas=[[20,LS('#38bdf8')],[50,LS('#e6f4ec')],[200,LS('#f472b6')]],nwU=LS('#22c55e',1,2),nwD=LS('#f87171',1,2),icC=LS('#60a5fa'),icB=LS('#dc2626');
+const mas=[[20,LS('#2962ff')],[50,LS('#ff9800')],[200,LS('#e91e63')]],nwU=LS('#22c55e',1,2),nwD=LS('#f87171',1,2),icC=LS('#60a5fa'),icB=LS('#dc2626');
 const pane=(id,h)=>{const c=LightweightCharts.createChart($(id),{...base,handleScroll:false,handleScale:false,timeScale:{...base.timeScale,visible:false},rightPriceScale:{...base.rightPriceScale,scaleMargins:{top:.1,bottom:.05}}});return c};
 const pm=pane('pm'),pw=pane('pw'),pd=pane('pd'),pq=pane('pq'),pr=pane('pr');
 const fv=v=>v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(1)+'K':String(v);
-const leg=i=>{const L=K[i];if(!L)return;const P=K[i-1]||L,ch2=L.close-P.close,pc=P.close?ch2/P.close*100:0,c=L.close>=L.open?'#089981':'#f23645',q=(n,v)=>n+'<span style="color:'+c+'">'+fmt(v)+'</span> ';let h='<b>'+sym+' · '+tf[0]+'</b><br>'+q('O',L.open)+q('H',L.high)+q('L',L.low)+q('C',L.close)+'<span style="color:'+(ch2>=0?'#089981':'#f23645')+'">'+(ch2>=0?'+':'')+fmt(ch2)+' ('+(pc>=0?'+':'')+pc.toFixed(2)+'%)</span><br>Volume <span style="color:'+c+'">'+fv(L.v)+'</span>';if(mode=='trend'){h+='<br>';for(const [n,col] of [[20,'#38bdf8'],[50,'#e6f4ec'],[200,'#f472b6']]){const v=MA[n]&&MA[n][i];if(v!=null&&!isNaN(v))h+='<i>MA'+n+' <span style="color:'+col+'">'+fmt(+v.toFixed(2))+'</span></i>'}}$('tvleg').innerHTML=h};
+const leg=i=>{const L=K[i];if(!L)return;const P=K[i-1]||L,ch2=L.close-P.close,pc=P.close?ch2/P.close*100:0,c=L.close>=L.open?'#089981':'#f23645',q=(n,v)=>n+'<span style="color:'+c+'">'+fmt(v)+'</span> ';let h='<b>'+sym+' · '+tf[0]+'</b><br>'+q('O',L.open)+q('H',L.high)+q('L',L.low)+q('C',L.close)+'<span style="color:'+(ch2>=0?'#089981':'#f23645')+'">'+(ch2>=0?'+':'')+fmt(ch2)+' ('+(pc>=0?'+':'')+pc.toFixed(2)+'%)</span><br>Volume <span style="color:'+c+'">'+fv(L.v)+'</span>';if(mode=='trend'){h+='<br>';for(const [n,col] of [[20,'#2962ff'],[50,'#ff9800'],[200,'#e91e63']]){const v=MA[n]&&MA[n][i];if(v!=null&&!isNaN(v))h+='<i>MA'+n+' <span style="color:'+col+'">'+fmt(+v.toFixed(2))+'</span></i>'}}$('tvleg').innerHTML=h};
 ch.subscribeCrosshairMove(p=>{leg(p&&p.logical!=null?Math.max(0,Math.min(K.length-1,Math.round(p.logical))):K.length-1)});
 const H=(c,col)=>c.addHistogramSeries({color:col,priceLineVisible:false,lastValueVisible:false});
 const mR=H(pm,'#22c55e'),mH=H(pm,'#facc15'),mB=H(pm,'#ef4444'),mA=pm.addLineSeries({color:'#a855f7',lineWidth:2,priceLineVisible:false,lastValueVisible:false});
@@ -236,7 +236,7 @@ const T=t=>t+25200,fmt=v=>v.toLocaleString('vi-VN',{maximumFractionDigits:2});
 const draw=()=>{if(!K.length){svg.innerHTML='';return}const ts=ch.timeScale(),X=i=>ts.logicalToCoordinate(i),Y=p=>cs.priceToCoordinate(p),W=box.clientWidth-70;let h='';
 if(false&&IC){const o=IC.off,seg=[];for(let i=0;i<K.length;i++){const a=IC.A[i],b=IC.B[i];if(!Number.isFinite(a)||!Number.isFinite(b))continue;const x=X(i+o),ya=Y(a),yb=Y(b);if(x==null||ya==null||yb==null)continue;seg.push([x,ya,yb,a>b])}
 for(let s=0;s<seg.length;){let e=s;while(e+1<seg.length&&seg[e+1][3]==seg[s][3])e++;const p=seg.slice(s,Math.min(e+2,seg.length));if(p.length>1){const col=seg[s][3]?'#22c55e':'#ef4444';h+='<polygon points="'+p.map(q=>q[0]+','+q[1]).join(' ')+' '+p.slice().reverse().map(q=>q[0]+','+q[2]).join(' ')+'" fill="'+col+'" fill-opacity=".12"/><polyline points="'+p.map(q=>q[0]+','+q[1]).join(' ')+'" fill="none" stroke="#86efac" stroke-width="1"/><polyline points="'+p.map(q=>q[0]+','+q[2]).join(' ')+'" fill="none" stroke="#fca5a5" stroke-width="1"/>'}s=e+1}}
-if(mode=='smc'&&R){for(const z of R.zz){const a=X(z[0]),b=Y(z[1]),c=X(z[2]),d=Y(z[3]);if([a,b,c,d].some(v=>v==null))continue;h+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="#38bdf8" stroke-width="1" opacity=".7"/>'}
+if(mode=='smc'&&R){for(const z of R.zz){const a=X(z[0]),b=Y(z[1]),c=X(z[2]),d=Y(z[3]);if([a,b,c,d].some(v=>v==null))continue;h+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="#2962ff" stroke-width="1" opacity=".7"/>'}
 for(const m of R.msb){const a=X(m[0]),b=X(m[1]),y=Y(m[2]);if([a,b,y].some(v=>v==null))continue;const col=m[3]?'#22c55e':'#f87171';h+='<line x1="'+a+'" y1="'+y+'" x2="'+b+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/><text x="'+(a+b)/2+'" y="'+(m[3]?y-5:y+14)+'" fill="'+col+'" font-size="12" font-weight="700" text-anchor="middle">MSB</text>'}
 for(const o of R.boxes){const a=X(o.left),b=Math.min(X(o.right)??W,W),t=Y(o.top),u=Y(o.bottom);if([a,t,u].some(v=>v==null))continue;const col=o.bull?'#22c55e':'#f87171';h+='<rect x="'+a+'" y="'+t+'" width="'+Math.max(2,b-a)+'" height="'+Math.max(2,u-t)+'" fill="'+col+'" fill-opacity=".22" stroke="'+col+'" stroke-opacity=".6"/><text x="'+(b-4)+'" y="'+(t+(u-t)/2+4)+'" fill="'+col+'" font-size="12" font-weight="700" text-anchor="end">'+o.text+'</text>'}}
 svg.innerHTML=h};
@@ -244,7 +244,7 @@ let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(d
 ch.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(!r)return;for(const o of [pm,pw,pd,pq,pr])o.timeScale().setVisibleLogicalRange(r);later()});
 const keyF=()=>tf[1]=='D'?(t=>{const d=new Date((t+25200)*1000);return d.getUTCFullYear()*12+d.getUTCMonth()}):(t=>Math.floor((t+25200)/86400));
 const piv=()=>{for(const l of PL)cs.removePriceLine(l);PL=[];if(mode!='smc'||K.length<5)return;const key=keyF(),last=key(K.at(-1).time);let st=K.length;while(st>0&&key(K[st-1].time)===last)st--;if(!st)return;const pk=key(K[st-1].time);let ps=st;while(ps>0&&key(K[ps-1].time)===pk)ps--;const g=K.slice(ps,st),Hh=Math.max(...g.map(x=>x.high)),Lo=Math.min(...g.map(x=>x.low)),P=(Hh+Lo+g.at(-1).close)/3,r=Hh-Lo;
-for(const [n,v] of [['P',P],['R1',2*P-Lo],['S1',2*P-Hh],['R2',P+r],['S2',P-r]])PL.push(cs.createPriceLine({price:v,color:n=='P'?'#e6f4ec':n[0]=='R'?'#22c55e':'#f87171',lineWidth:n=='P'?2:1,lineStyle:2,axisLabelVisible:true,title:n}))};
+for(const [n,v] of [['P',P],['R1',2*P-Lo],['S1',2*P-Hh],['R2',P+r],['S2',P-r]])PL.push(cs.createPriceLine({price:v,color:n=='P'?'#131722':n[0]=='R'?'#22c55e':'#f87171',lineWidth:n=='P'?2:1,lineStyle:2,axisLabelVisible:true,title:n}))};
 const ln=(s,a)=>s.setData(K.map((k,i)=>Number.isFinite(a[i])?{time:T(k.time),value:a[i]}:{time:T(k.time)}));
 const apply=()=>{const sm=mode=='smc';for(const [,s] of mas)s.applyOptions({visible:!sm});for(const s of [icC,icB])s.applyOptions({visible:false});for(const s of [nwU,nwD])s.applyOptions({visible:sm});
 $('pmw').hidden=true;for(const x of ['pww','pdw'])$(x).hidden=!sm;for(const x of ['pcw','prw'])$(x).hidden=sm;note.textContent=MD[mode][1];piv();
