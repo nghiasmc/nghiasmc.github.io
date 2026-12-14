@@ -65,6 +65,7 @@ footer .w{display:grid;gap:18px}
 .tvbar button[aria-pressed=true]{background:var(--g);color:#04140b;border-color:var(--g)}
 .tvbox{height:clamp(380px,60vh,560px);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
 #tv{height:100%}
+.tvq{display:flex;gap:8px;margin:0 0 12px;max-width:420px}.tvq input{flex:1;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px "Be Vietnam Pro",system-ui,sans-serif;text-transform:uppercase}.tvq input:focus{outline:2px solid var(--g)}.tvq button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--g);color:#04140b;font:700 15px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
 .pw{margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}.pw span{display:block;font-size:13px;color:var(--mut);padding:6px 12px 0}.pw div{height:150px}.pw[hidden]{display:none}
 #tvtf button{min-height:38px;font-size:14px}
 #tvind button{font-size:15px;background:transparent}
@@ -92,8 +93,8 @@ footer .w{display:grid;gap:18px}
 
 <section id="chart"><div class="w">
 <h2>Chart kỹ thuật</h2>
-<p class="sub">Chart ngày cập nhật theo phiên, chia 2 hệ thống của Nghĩa SMC: SMC để bắt đáy và đánh trend. Chọn mã, khung thời gian (1D, 1H, 15p, 5p), rồi chọn hệ thống. Trong giờ giao dịch chart tự cập nhật mỗi 30 giây.</p>
-<div class="tvbar" id="tvbar"></div><div class="tvbar" id="tvtf"></div>
+<p class="sub">Chart ngày cập nhật theo phiên, chia 2 hệ thống của Nghĩa SMC: SMC để bắt đáy và đánh trend. Gõ mã bất kỳ hoặc chọn mã có sẵn, chọn khung thời gian (1D, 1H, 15p, 5p), rồi chọn hệ thống. Trong giờ giao dịch chart tự cập nhật mỗi 30 giây.</p>
+<form id="tvq" class="tvq"><input id="tvsym" placeholder="Nhập mã, ví dụ HPG" autocomplete="off" maxlength="10" aria-label="Mã cổ phiếu"><button type="submit">Xem chart</button></form><div class="tvbar" id="tvbar"></div><div class="tvbar" id="tvtf"></div>
 <div class="tvbar" id="tvind"></div><p id="tvnote" class="tiny" style="margin:0 0 10px"></p><p id="tvinfo" class="tiny" style="font-size:15px;color:var(--ink);margin:0 0 10px"></p><div class="tvbox"><div id="tv"></div></div><div id="pmw" class="pw"><span>MCDX: xanh nhỏ lẻ, vàng đầu cơ, đỏ cá mập (đỏ đậm là đang tăng)</span><div id="pm"></div></div><div id="pww" class="pw" hidden><span>WaveTrend: xanh cắt lên đỏ là tín hiệu mua, vùng ±53/60 quá mua quá bán</span><div id="pw"></div></div><div id="pdw" class="pw" hidden><span>DE: nến đỏ là động lượng tăng, xanh là giảm</span><div id="pd"></div></div>
 <p class="tiny">Biểu đồ: TradingView Lightweight Charts. Dữ liệu giá tham khảo, có thể trễ.</p>
 </div></section>
@@ -257,7 +258,8 @@ const e=de(K);dC.setData(K.map((k,i)=>i&&Number.isFinite(e[i-1])&&Number.isFinit
 if(keep&&rng)ch.timeScale().setVisibleLogicalRange(rng);else ch.timeScale().setVisibleLogicalRange({from:K.length-(tf[1]=='D'?180:150),to:K.length+12});apply();
 const L=K.at(-1),P=K.at(-2),pc=(L.close-P.close)/P.close*100,tm=new Date((L.time+25200)*1000);info.textContent=sym+' '+tf[0]+'  '+fmt(L.close)+'  ('+(pc>=0?'+':'')+pc.toFixed(2)+'%)  ·  cập nhật '+(tf[1]=='D'?'':tm.getUTCHours()+':'+String(tm.getUTCMinutes()).padStart(2,'0')+' ')+tm.getUTCDate()+'/'+(tm.getUTCMonth()+1)}catch(x){if(!keep)info.textContent='Chưa tải được dữ liệu '+sym+' '+tf[0]+', thử lại sau.'}busy=false};
 const pick=(el,f)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of el.children)x.setAttribute('aria-pressed',x==b);f(b.dataset.v)});
-pick(bar,v=>{sym=v;load()});pick(tfb,v=>{tf=TF.find(t=>t[0]==v);load()});pick(tg,v=>{mode=v;apply()});
+pick(bar,v=>{sym=v;load()});
+$('tvq').addEventListener('submit',e=>{e.preventDefault();const v=$('tvsym').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!v)return;sym=v;for(const x of bar.children)x.setAttribute('aria-pressed',x.dataset.v==v);load()});pick(tfb,v=>{tf=TF.find(t=>t[0]==v);load()});pick(tg,v=>{mode=v;apply()});
 setInterval(()=>{const n=new Date(Date.now()+25200000),d=n.getUTCDay(),m=n.getUTCHours()*60+n.getUTCMinutes();if(d>0&&d<6&&m>=540&&m<=905&&!document.hidden)load(true)},30000);
 load();
 }
