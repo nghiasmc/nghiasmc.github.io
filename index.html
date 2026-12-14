@@ -103,6 +103,8 @@ footer .w{display:grid;gap:18px}
 <div class="g3" id="nT"></div>
 <div class="grp"><h3 class="gh"><span class="tag c">Hệ thống bắt đáy</span>Cổ phiếu bắt đáy</h3><div class="pg" id="pgS"></div></div>
 <div class="g3" id="nS"></div>
+<div class="grp"><h3 class="gh"><span class="tag c">Lướt sóng</span>Cổ phiếu đánh T+</h3><div class="pg" id="pgX"></div></div>
+<div class="g3" id="nX"></div>
 <div class="grp"><h3 class="gh"><span class="tag">Phái sinh</span>Phái sinh VN30F1M</h3><div class="pg" id="pgP"></div></div>
 <div class="g3" id="nP"></div>
 </div></section>
@@ -162,8 +164,11 @@ const NEW=[
  {ma:'HHV',ngay:'14/12',he:'trend',h:'Mạnh nhất nhóm đầu tư công, đi theo trend',vung:['Dẫn sóng'],video:'https://www.youtube.com/shorts/GAFakjf2ELE'},
  {ma:'VND',ngay:'13/12',he:'smc',h:'Chờ 11.5 bắt đáy, hoặc vượt MA20/50/100 rồi tích lũy mới đánh trend',vung:['Đáy 11.5','Vượt MA100'],video:'https://www.youtube.com/shorts/402GF9HK-Zs'},
  {ma:'BSI',ngay:'13/12',he:'smc',h:'Chưa đủ điều kiện, chờ vùng bắt đáy',vung:['Chờ vùng'],video:'https://www.youtube.com/shorts/HA5wqAm7TIs'},
- {ma:'HDG',ngay:'',he:'trend',h:'T+: mua 16, vượt 17.2 mua thêm, cắt lỗ 15',vung:['Mua 16','Vượt 17.2','Cắt lỗ 15'],video:'https://www.youtube.com/shorts/DrjJ58DRWZU'},
- {ma:'BID',ngay:'',he:'trend',h:'T+: mua dưới 23.5, mục tiêu 25.8 – 26',vung:['Mua dưới 23.5','Mục tiêu 25.8 – 26'],video:'https://www.youtube.com/shorts/eS-ZO0cjs3Y'},
+ {ma:'KBC',ngay:'04/12',he:'trend',h:'Giữ được 24 hay về 10?',vung:['Giữ 24','Mất thì về 10'],video:'https://www.youtube.com/shorts/yPfpIHouo6I'},
+ {ma:'VTP',ngay:'04/12',he:'trend',h:'Vượt 48 là mở chu kỳ mới?',vung:['Vượt 48'],video:'https://www.youtube.com/shorts/rwQW2B4j_mI'},
+ // T+: he:'tp'
+ {ma:'HDG',ngay:'',he:'tp',h:'Mua 16, vượt 17.2 mua thêm, cắt lỗ 15.3',vung:['Mua 16','Vượt 17.2','Cắt lỗ 15.3'],video:'https://www.youtube.com/shorts/DrjJ58DRWZU'},
+ {ma:'BID',ngay:'',he:'tp',h:'Mua dưới 23.5, mục tiêu 25.8 – 26',vung:['Mua dưới 23.5','Mục tiêu 25.8 – 26'],video:'https://www.youtube.com/shorts/eS-ZO0cjs3Y'},
  // Phái sinh: he:'ps'
  {ma:'VN30F1M',ngay:'13/12',he:'ps',h:'Ngày mai long hay short? Bám vùng 1.761 – 1.768',vung:['Hỗ trợ 1.755','Kháng cự 1.768'],video:'https://www.youtube.com/shorts/YJypT8FAp6M'},
  {ma:'VN30F1M',ngay:'11/12',he:'ps',h:'Đừng short lúc này, ưu tiên long 1.760',vung:['Long 1.760'],video:'https://www.youtube.com/shorts/RK5Pfp24meU'},
@@ -172,9 +177,9 @@ const NEW=[
 <script>{
 const $=id=>document.getElementById(id);
 $('tdTag').textContent='VNINDEX · nhận định '+TODAY.ngay;$('tdTitle').textContent=TODAY.tieuDe;$('tdSum').textContent=TODAY.tomTat;$('tdLink').href=TODAY.video;$('todayBtn').href=TODAY.video;
-const CARD=x=>`<div class="card"><span class="tag ${x.he=='trend'?'m':x.he=='ps'?'':'c'}">Video${x.ngay?' '+x.ngay:''}</span><h3>${x.ma}: ${x.h}</h3><div class="lv">${x.vung.map(v=>`<span>${v}</span>`).join('')}</div><div class="btns"><a class="btn p" href="chart.html?s=${x.ma}${x.he=='ps'?'':'&m='+x.he}">Xem chart</a><a class="btn" href="${x.video||'https://www.youtube.com/@nghiasmc/videos'}" target="_blank" rel="noopener">Xem video</a></div></div>`;
+const CARD=x=>`<div class="card"><span class="tag ${x.he=='trend'?'m':x.he=='ps'?'':'c'}">Video${x.ngay?' '+x.ngay:''}</span><h3>${x.ma}: ${x.h}</h3><div class="lv">${x.vung.map(v=>`<span>${v}</span>`).join('')}</div><div class="btns"><a class="btn p" href="chart.html?s=${x.ma}${x.he=='ps'?'':'&m='+(x.he=='tp'?'trend':x.he)}">Xem chart</a><a class="btn" href="${x.video||'https://www.youtube.com/@nghiasmc/videos'}" target="_blank" rel="noopener">Xem video</a></div></div>`;
 const PER=3,PG={};function show(he,id,pid,p){const L=NEW.filter(x=>x.he==he),n=Math.max(1,Math.ceil(L.length/PER));p=Math.max(0,Math.min(n-1,p));PG[he]=p;const a=L.slice(p*PER,p*PER+PER);let h=a.map(CARD).join('');for(let k=a.length;k<PER&&n>1;k++)h+='<div class="card e"></div>';$(id).innerHTML=h||'<p class="sub">Chưa có mã.</p>';$(pid).innerHTML=n>1?`<button type="button" aria-label="Trang trước" ${p==0?'disabled':''}>‹</button><span>Trang ${p+1}/${n}</span><button type="button" aria-label="Trang sau" ${p==n-1?'disabled':''}>›</button>`:'';const b=$(pid).querySelectorAll('button');if(b[0]){b[0].onclick=()=>show(he,id,pid,p-1);b[1].onclick=()=>show(he,id,pid,p+1)}}
-show('trend','nT','pgT',0);show('smc','nS','pgS',0);show('ps','nP','pgP',0);
+show('trend','nT','pgT',0);show('smc','nS','pgS',0);show('tp','nX','pgX',0);show('ps','nP','pgP',0);
 const box=$('cv');try{const ch=LightweightCharts.createChart(box,{autoSize:true,layout:{background:{color:'transparent'},textColor:'#5d606b',fontFamily:'Inter, system-ui, sans-serif'},grid:{vertLines:{visible:false},horzLines:{color:'#f0f3fa'}},rightPriceScale:{borderVisible:false},timeScale:{borderVisible:false},handleScroll:false,handleScale:false,crosshair:{mode:0}});
 const lv=TODAY.vung.map(x=>x[0]),cs=ch.addCandlestickSeries({upColor:'#089981',downColor:'#f23645',borderVisible:false,wickUpColor:'#089981',wickDownColor:'#f23645',autoscaleInfoProvider:o=>{const r=o();if(r&&lv.length){r.priceRange.minValue=Math.min(r.priceRange.minValue,...lv)*0.99;r.priceRange.maxValue=Math.max(r.priceRange.maxValue,...lv)*1.01}return r}});
 for(const [v,t,c] of TODAY.vung)cs.createPriceLine({price:v,color:c,lineWidth:2,lineStyle:2,axisLabelVisible:true,title:t});
