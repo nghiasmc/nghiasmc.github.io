@@ -73,30 +73,29 @@ footer .w{display:grid;gap:18px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
 <nav><div class="w">
-<a class="brand" href="#top"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0f2a1e"/><path d="M10 12v18M20 7v24M30 10v20" stroke="#9fc2ae"/><rect x="7" y="17" width="6" height="9" fill="#facc15"/><rect x="17" y="11" width="6" height="14" fill="#38bdf8"/><rect x="27" y="13" width="6" height="12" fill="#22c55e"/></svg>Nghĩa SMC Invest</a>
-<div class="menu"><a href="#chart">Chart KT</a><a href="#thi-truong">Thị trường</a><a href="#phai-sinh">Phái sinh</a><a href="#co-phieu">Cổ phiếu</a><a href="#video">Video</a><a href="#phuong-phap">Phương pháp</a></div>
+<a class="brand" href="./"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0f2a1e"/><path d="M10 12v18M20 7v24M30 10v20" stroke="#9fc2ae"/><rect x="7" y="17" width="6" height="9" fill="#facc15"/><rect x="17" y="11" width="6" height="14" fill="#38bdf8"/><rect x="27" y="13" width="6" height="12" fill="#22c55e"/></svg>Nghĩa SMC Invest</a>
+<div class="menu"><a href="chart.html">Chart KT</a><a href="#thi-truong">Thị trường</a><a href="#phai-sinh">Phái sinh</a><a href="#co-phieu">Cổ phiếu</a><a href="#video">Video</a><a href="#phuong-phap">Phương pháp</a></div>
 </div></nav>
-
 <header class="hero" id="top"><div class="w">
 <div>
 <h1>Đầu tư theo dòng tiền lớn, có kế hoạch và kỷ luật</h1>
 <p class="lead">Nhận định VNINDEX, phái sinh VN30F1M và cổ phiếu mỗi ngày theo phương pháp SMC: vùng giá rõ ràng, điểm dừng lỗ rõ ràng.</p>
-<div class="btns"><a class="btn p" href="#chart">Xem chart kỹ thuật</a><a class="btn" href="#thi-truong">Nhận định hôm nay</a><a class="btn" href="https://www.youtube.com/@nghiasmc">Kênh YouTube</a></div>
+<div class="btns"><a class="btn p" href="chart.html">Xem chart kỹ thuật</a><a class="btn" id="todayBtn" href="https://www.youtube.com/@nghiasmc/videos" target="_blank" rel="noopener">▶ Nhận định hôm nay</a></div>
+<div class="btns" style="margin-top:10px"><a class="btn" href="https://www.youtube.com/@nghiasmc" target="_blank" rel="noopener">Kênh YouTube</a><a class="btn" href="https://www.tiktok.com/@nghia.smc_bot" target="_blank" rel="noopener">Kênh TikTok</a></div>
 </div>
 <div class="chart">
-<h3>VNINDEX · nhận định 14/12</h3>
-<div class="big">Hồi 1.734 rồi về 1.550?</div>
-<svg id="cv" viewBox="0 0 640 300" role="img" aria-label="Biểu đồ nến VNINDEX minh họa với vùng 1.734 và 1.550"></svg>
-<div class="tiny">Hình minh họa vùng giá. Chart thật ở mục Chart kỹ thuật bên dưới.</div>
+<h3 id="tdTag">VNINDEX · nhận định</h3>
+<div class="big" id="tdTitle"></div>
+<div id="cv" style="height:230px"></div>
+<p class="tiny" id="tdSum" style="margin:10px 0 6px"></p>
+<a class="tiny" id="tdLink" href="#" target="_blank" rel="noopener" style="color:var(--g);font-weight:600">Xem video nhận định hôm nay ›</a>
 </div>
 </div></header>
 
-<section id="chart"><div class="w">
-<h2>Chart kỹ thuật</h2>
-<p class="sub">Chart ngày cập nhật theo phiên, chia 2 hệ thống của Nghĩa SMC: SMC để bắt đáy và đánh trend. Gõ mã bất kỳ hoặc chọn mã có sẵn, chọn khung thời gian (1D, 1H, 15p, 5p), rồi chọn hệ thống. Trong giờ giao dịch chart tự cập nhật mỗi 30 giây.</p>
-<form id="tvq" class="tvq"><input id="tvsym" placeholder="Nhập mã, ví dụ HPG" autocomplete="off" maxlength="10" aria-label="Mã cổ phiếu"><button type="submit">Xem chart</button></form><div class="tvbar" id="tvbar"></div><div class="tvbar" id="tvtf"></div>
-<div class="tvbar" id="tvind"></div><p id="tvnote" class="tiny" style="margin:0 0 10px"></p><p id="tvinfo" class="tiny" style="font-size:15px;color:var(--ink);margin:0 0 10px"></p><div class="tvbox"><div id="tvleg" class="tvleg"></div><div id="tvzone" class="tvzone" hidden></div><div id="tv"></div></div><div id="pmw" class="pw" hidden><span>MCDX: xanh nhỏ lẻ, vàng đầu cơ, đỏ cá mập (đỏ đậm là đang tăng)</span><div id="pm"></div></div><div id="pww" class="pw"><span>WaveTrend: xanh cắt lên đỏ là tín hiệu mua, vùng ±53/60 quá mua quá bán</span><div id="pw"></div></div><div id="pdw" class="pw"><span>DE: nến đỏ là động lượng tăng, xanh là giảm</span><div id="pd"></div></div><div id="pcw" class="pw" hidden><span>MACD (12,26,9): MACD đỏ, Signal xanh, histogram đen; MACD cắt lên Signal là mua, cắt xuống là bán</span><div id="pq"></div></div><div id="prw" class="pw" hidden><span>RSI (14) xanh dương + WMA45 đen + EMA9 tím: RSI cắt lên WMA45 là mua, cắt xuống là bán; tô đỏ trên 70, tô xanh dưới 30</span><div id="pr"></div></div>
-<p class="tiny">Biểu đồ: TradingView Lightweight Charts. Dữ liệu giá tham khảo, có thể trễ.</p>
+<section id="co-phieu"><div class="w">
+<h2>Cổ phiếu mới phân tích</h2>
+<p class="sub">Chọn lọc từ các video mới đăng. Bấm "Xem chart" để mở đúng hệ thống của mã đó.</p>
+<div class="grid" id="newst"></div>
 </div></section>
 
 <section id="thi-truong"><div class="w">
@@ -114,12 +113,6 @@ footer .w{display:grid;gap:18px}
 <p>Đánh theo dòng tiền lớn, không đoán đáy đỉnh. Vào lệnh phải có dừng lỗ.</p></div>
 <div class="card"><span class="tag m">Bot SMC</span><h3>Tín hiệu tự động trên Telegram</h3><p>Bot nghiasmc_bot gửi cảnh báo khi giá chạm vùng SMC. Sẽ được gắn thẳng vào web ở giai đoạn sau.</p><a class="btn" href="https://beacons.ai/nghiasmc_bot">Xem các kênh</a></div>
 </div>
-</div></section>
-
-<section id="co-phieu"><div class="w">
-<h2>Cổ phiếu đang theo dõi</h2>
-<p class="sub">Vùng giá lấy từ các video 13–14/12. Sắp có trang riêng cho từng mã kèm chart.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Vùng theo dõi</th><th>Mục tiêu / điều kiện</th><th>Trạng thái</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></section>
 
 <section id="video"><div class="w">
@@ -144,151 +137,39 @@ footer .w{display:grid;gap:18px}
 <div class="warn">Nội dung trên trang là góc nhìn cá nhân phục vụ mục đích chia sẻ kiến thức, không phải khuyến nghị đầu tư. Nhà đầu tư tự chịu trách nhiệm với quyết định của mình.</div>
 <div>© 2026 Nghĩa SMC Invest</div>
 </div></footer>
-
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+// ===== CẬP NHẬT HÀNG NGÀY (sửa ở đây) =====
+const TODAY={ngay:'14/12',tieuDe:'Hồi 1.734 rồi về 1.550?',
+ tomTat:'Tin thuế quan giúp hồi lên 1.734, về 1.550 mới là đáy trung hạn. Đầu tư công dẫn sóng, HHV mạnh nhất.',
+ vung:[[1734,'Kháng cự 1.734','#0284c7'],[1550,'Đáy trung hạn 1.550','#16a34a']],
+ video:'https://www.youtube.com/@nghiasmc/videos'};
+// Cổ phiếu mới đăng video, mới nhất trước. he: smc = bắt đáy, trend = đánh trend
+const NEW=[
+ {ma:'BSR',ngay:'14/12',he:'smc',h:'Về 20.5 bắt đáy được không? Mục tiêu hồi 24',vung:['Đáy 20.5','Mục tiêu 24'],video:''},
+ {ma:'SSI',ngay:'14/12',he:'smc',h:'Nhóm chứng khoán còn trend giảm, SSI canh quanh 17',vung:['Vùng 17'],video:''},
+ {ma:'VIX',ngay:'14/12',he:'smc',h:'Bắt đáy quanh 10, vượt 12.7 mới vào uptrend',vung:['Đáy 10','Xác nhận 12.7'],video:''},
+ {ma:'CTS',ngay:'14/12',he:'smc',h:'Bắt đáy quanh 15.5, phải có dừng lỗ',vung:['Vùng 15.5'],video:''},
+ {ma:'HHV',ngay:'14/12',he:'trend',h:'Mạnh nhất nhóm đầu tư công, đi theo trend',vung:['Dẫn sóng'],video:''},
+ {ma:'VND',ngay:'13/12',he:'smc',h:'Chờ 11.5 bắt đáy, hoặc vượt MA20/50/100 rồi tích lũy mới đánh trend',vung:['Đáy 11.5','Vượt MA100'],video:''},
+ {ma:'BSI',ngay:'13/12',he:'smc',h:'Chưa đủ điều kiện, chờ vùng bắt đáy',vung:['Chờ vùng'],video:''}];
+</script>
+<script>{
+const $=id=>document.getElementById(id);
+$('tdTag').textContent='VNINDEX · nhận định '+TODAY.ngay;$('tdTitle').textContent=TODAY.tieuDe;$('tdSum').textContent=TODAY.tomTat;$('tdLink').href=TODAY.video;$('todayBtn').href=TODAY.video;
+$('newst').innerHTML=NEW.map(x=>`<div class="card"><span class="tag ${x.he=='trend'?'m':'c'}">${x.he=='trend'?'Hệ thống đánh trend':'Hệ thống bắt đáy'} · ${x.ngay}</span><h3>${x.ma}: ${x.h}</h3><div class="lv">${x.vung.map(v=>`<span>${v}</span>`).join('')}</div><div class="btns"><a class="btn p" href="chart.html?s=${x.ma}&m=${x.he}">Xem chart</a><a class="btn" href="${x.video||'https://www.youtube.com/@nghiasmc/videos'}" target="_blank" rel="noopener">Xem video</a></div></div>`).join('');
+const box=$('cv');try{const ch=LightweightCharts.createChart(box,{autoSize:true,layout:{background:{color:'transparent'},textColor:'#5d606b',fontFamily:'Inter, system-ui, sans-serif'},grid:{vertLines:{visible:false},horzLines:{color:'#f0f3fa'}},rightPriceScale:{borderVisible:false},timeScale:{borderVisible:false},handleScroll:false,handleScale:false,crosshair:{mode:0}});
+const lv=TODAY.vung.map(x=>x[0]),cs=ch.addCandlestickSeries({upColor:'#089981',downColor:'#f23645',borderVisible:false,wickUpColor:'#089981',wickDownColor:'#f23645',autoscaleInfoProvider:o=>{const r=o();if(r&&lv.length){r.priceRange.minValue=Math.min(r.priceRange.minValue,...lv)*0.99;r.priceRange.maxValue=Math.max(r.priceRange.maxValue,...lv)*1.01}return r}});
+for(const [v,t,c] of TODAY.vung)cs.createPriceLine({price:v,color:c,lineWidth:2,lineStyle:2,axisLabelVisible:true,title:t});
+const to=Math.floor(Date.now()/1000);fetch('https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=VNINDEX&from='+(to-86400*200)+'&to='+to).then(r=>r.json()).then(d=>{cs.setData(d.t.map((t,i)=>({time:t+25200,open:d.o[i],high:d.h[i],low:d.l[i],close:d.c[i]})));ch.timeScale().fitContent()}).catch(()=>{})}catch(e){}
+}</script>
 <script>{
 const mk=[
 {t:'VNINDEX · 14/12',c:'',h:'Đã có đáy chưa? Hồi 1.734 rồi về 1.550',l:['Kháng cự 1.734','Đáy trung hạn 1.550'],p:'Tin thuế quan giúp hồi lên 1.734, về 1.550 mới là đáy trung hạn. Đầu tư công dẫn sóng, HHV mạnh nhất.'},
 {t:'Nhóm chứng khoán · 14/12',c:'c',h:'Đã vào sóng chưa? SSI về 17, VIX đáy 10',l:['SSI 17','VIX 10 / 12.7','CTS 15.5'],p:'Nhóm vẫn trong xu hướng giảm. VIX vượt 12.7 mới vào uptrend.'},
 {t:'Ngành dẫn dắt',c:'m',h:'Đầu tư công dẫn sóng',l:['HHV mạnh nhất'],p:'Ưu tiên quan sát nhóm đầu tư công khi thị trường hồi.'}];
 document.getElementById('mk').innerHTML=mk.map(m=>`<div class="card"><span class="tag ${m.c}">${m.t}</span><h3>${m.h}</h3><div class="lv">${m.l.map(x=>`<span>${x}</span>`).join('')}</div><p>${m.p}</p></div>`).join('');
-const st=[['BSR','Quanh 20.5','Hồi ABC mục tiêu 24; xu hướng chính vẫn giảm','w8','Chờ vùng'],['VND','Quanh 11.5','Hoặc vượt MA20, MA50, MA100 rồi tích lũy','w8','Chờ vùng'],['VIX','10.2 – 10.5','Vượt 12.7 mới vào uptrend','w8','Chưa mua'],['SSI','Quanh 17','Nhóm chứng khoán còn trend giảm','w8','Chờ vùng'],['CTS','Quanh 15.5','Bắt đáy có dừng lỗ','w8','Chờ vùng'],['HHV','Theo dõi','Mạnh nhất nhóm đầu tư công','ok','Dẫn sóng']];
-document.getElementById('tb').innerHTML=st.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td>${s[2]}</td><td class="st ${s[3]}">${s[4]}</td></tr>`).join('');
 const vd=[['VNINDEX 14/12: đã có đáy chưa? Hồi 1.734 rồi về 1.550','Thị trường'],['BSR 14/12: về 20.5 bắt đáy được không? Mục tiêu hồi 24','Cổ phiếu'],['Nhóm chứng khoán 14/12: đã vào sóng chưa?','Ngành'],['VN30F1M ngày mai: long hay short?','Phái sinh'],['VND có nên mua? Chờ vùng 11.5','Cổ phiếu'],['VIX chưa nên mua? Đợi vùng đáy','Cổ phiếu']];
 document.getElementById('vd').innerHTML=vd.map(v=>`<a href="https://www.youtube.com/@nghiasmc"><div class="card"><span class="tag">${v[1]}</span><h3>${v[0]}</h3><p>Xem video ›</p></div></a>`).join('');
-const svg=document.getElementById('cv'),W=640,H=300,lo=1500,hi=1800,y=v=>H-24-(v-lo)/(hi-lo)*(H-48);
-let p=1760,s=1,c='';const n=46,cw=(W-110)/n;
-for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const r=s/233280;const drift=i<22?-4.2:i<36?5.5:-2.5;const o=p,cl=p+drift+(r-.5)*26,h=Math.max(o,cl)+r*9,l=Math.min(o,cl)-(1-r)*9;p=cl;const x=10+i*cw,up=cl>=o,col=up?'#089981':'#f23645';c+=`<line x1="${x+cw/2}" x2="${x+cw/2}" y1="${y(h)}" y2="${y(l)}" stroke="${col}"/><rect x="${x+1}" width="${cw-2}" y="${y(Math.max(o,cl))}" height="${Math.max(1,Math.abs(y(o)-y(cl)))}" fill="${col}"/>`}
-const z=(v,t,col)=>`<rect x="0" width="${W}" y="${y(v)-7}" height="14" fill="${col}" opacity=".18"/><line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-dasharray="5 5"/><text x="${W-6}" y="${y(v)-10}" text-anchor="end" fill="${col}" font-size="14" font-weight="600">${t}</text>`;
-svg.innerHTML=z(1734,'Kháng cự 1.734','#0284c7')+z(1550,'Đáy trung hạn 1.550','#16a34a')+c;
 }</script>
-<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
-<script>
-function msbob(k,zz,fib){
-const H=k.map(x=>x.high),L=k.map(x=>x.low),O=k.map(x=>x.open),C=k.map(x=>x.close),n=k.length;
-const out={zz:[],msb:[],boxes:[]};let lastUp=-1,lastDown=-1,trend=1,market=1;
-const hp=[NaN,NaN],hi=[NaN,NaN],lp=[NaN,NaN],li=[NaN,NaN],L0I=[],H0I=[];
-let buOb=NaN,beOb=NaN,buBb=NaN,beBb=NaN,boxes=[];
-const ok=(...v)=>v.every(Number.isFinite);
-const scan=(from,to,bull,cur,i)=>{if(!ok(from,to))return cur;const st=from<=to?1:-1;for(let q=from;st>0?q<=to:q>=to;q+=st){if(q<0||q>i)continue;if(bull?O[q]>C[q]:O[q]<C[q])cur=q}return cur};
-for(let i=0;i<n;i++){
-let hh=-Infinity,ll=Infinity;for(let q=Math.max(0,i-zz+1);q<=i;q++){hh=Math.max(hh,H[q]);ll=Math.min(ll,L[q])}
-const toUp=H[i]>=hh,toDown=L[i]<=ll,pt=trend;const tr=pt===1&&toDown?-1:pt===-1&&toUp?1:pt;
-const us=lastUp<0?NaN:i-lastUp-1,lowLen=us>0?us:1;let lowVal=Infinity,lowIdx=i;for(let q=i-lowLen+1;q<=i;q++)if(q>=0&&L[q]<=lowVal){lowVal=L[q];lowIdx=q}
-const ds=lastDown<0?NaN:i-lastDown-1,highLen=ds>0?ds:1;let highVal=-Infinity,highIdx=i;for(let q=i-highLen+1;q<=i;q++)if(q>=0&&H[q]>=highVal){highVal=H[q];highIdx=q}
-if(toUp)lastUp=i;if(toDown)lastDown=i;
-const ch=tr!==pt;trend=tr;
-if(ch&&tr===1){lp.push(lowVal);li.push(lowIdx)}if(ch&&tr===-1){hp.push(highVal);hi.push(highIdx)}
-const h0=hp.at(-1),h0i=hi.at(-1),h1=hp.at(-2),h1i=hi.at(-2),l0=lp.at(-1),l0i=li.at(-1),l1=lp.at(-2),l1i=li.at(-2);
-L0I[i]=l0i;H0I[i]=h0i;
-if(ch&&ok(h0,h0i,l0,l0i))out.zz.push([h0i,h0,l0i,l0]);
-const pm=market;
-if(pm===1&&ok(l0,l1,h0)&&l0<l1&&l0<l1-Math.abs(h0-l1)*fib)market=-1;
-else if(pm===-1&&ok(h0,h1,l0)&&h0>h1&&h0>h1+Math.abs(h1-l0)*fib)market=1;
-const l0iZ=i-zz>=0?L0I[i-zz]:NaN,h0iZ=i-zz>=0?H0I[i-zz]:NaN;
-buOb=scan(h1i,l0iZ,true,Number.isFinite(buOb)?buOb:i,i);beOb=scan(l1i,h0iZ,false,Number.isFinite(beOb)?beOb:i,i);
-beBb=scan(h1i-zz,l1i,true,Number.isFinite(beBb)?beBb:i,i);buBb=scan(l1i-zz,h1i,false,Number.isFinite(buBb)?buBb:i,i);
-const add=(kind,idx,text,bull)=>{if(boxes.some(b=>b.kind===kind&&b.left===idx))return;boxes.push({kind,left:idx,top:H[idx],bottom:L[idx],right:i+10,text,bull})};
-if(market!==pm){
-if(market===1&&ok(h1,h1i,h0i,l0i)){if(!out.msb.some(m=>m[0]===h1i&&m[3]))out.msb.push([h1i,h0i,h1,true]);add('buOb',buOb,'Bu-OB',true);add('buBb',buBb,l0<l1?'Bu-BB':'Bu-MB',true)}
-if(market===-1&&ok(l1,l1i,l0i,h0i)){if(!out.msb.some(m=>m[0]===l1i&&!m[3]))out.msb.push([l1i,l0i,l1,false]);add('beOb',beOb,'Be-OB',false);add('beBb',beBb,h0>h1?'Be-BB':'Be-MB',false)}}
-const keep=[];for(const b of boxes){const broken=b.bull?C[i]<b.bottom:C[i]>b.top;const inside=b.bull?C[i]<b.top:C[i]>b.bottom;if(broken)continue;if(!inside)b.right=i+10;keep.push(b)}boxes=keep.slice(-20);
-}
-out.boxes=boxes;return out}
-const ema=(a,n)=>{const k=2/(n+1),o=[];let p=NaN;for(let i=0;i<a.length;i++){const v=a[i];if(!Number.isFinite(v)){o.push(NaN);continue}p=Number.isFinite(p)?p+k*(v-p):v;o.push(p)}return o};
-const sma=(a,n)=>a.map((_,i)=>{if(i<n-1)return NaN;let s=0;for(let j=i-n+1;j<=i;j++)s+=a[j];return s/n});
-const rma=(a,n)=>{const o=[];let p=NaN;for(let i=0;i<a.length;i++){if(i<n-1){o.push(NaN);continue}if(!Number.isFinite(p)){let s=0;for(let j=i-n+1;j<=i;j++)s+=a[j];p=s/n}else p=(p*(n-1)+a[i])/n;o.push(p)}return o};
-const rsi=(c,n)=>{const u=[0],d=[0];for(let i=1;i<c.length;i++){const x=c[i]-c[i-1];u.push(Math.max(x,0));d.push(Math.max(-x,0))}const U=rma(u,n),D=rma(d,n);return U.map((x,i)=>D[i]==0?100:100-100/(1+x/D[i]))};
-const wma=(a,n)=>a.map((_,i)=>{if(i<n-1)return NaN;let s=0,w=0;for(let j=0;j<n;j++){s+=a[i-n+1+j]*(j+1);w+=j+1}return s/w});
-function vsa(k){const v=k.map(x=>x.v),ma=rma(v,20);return v.map((x,i)=>{const m=ma[i];if(!Number.isFinite(m))return'#808080';return x>=m*2.2?'#a855f7':x>=m*1.8?'#ef4444':x>=m*1.2?'#fb923c':x>=m*.8?'#22c55e':x>=m*.4?'#3b82f6':'#6b7280'})}
-function mcdx(k){const c=k.map(x=>x.close),cl=x=>Math.max(0,Math.min(20,x));const b=rsi(c,50).map(x=>cl((x-50)*1.5)),h=rsi(c,40).map(x=>cl((x-30)*.7));return{banker:b,hot:h,avg:sma(b,10)}}
-function wavetrend(k){const ap=k.map(x=>(x.high+x.low+x.close)/3),esa=ema(ap,10),dev=ema(ap.map((x,i)=>Math.abs(x-esa[i])),10),ci=ap.map((x,i)=>(x-esa[i])/(.015*dev[i]||1)),w1=ema(ci,21),w2=sma(w1,4);return{w1,w2}}
-function de(k){const c=k.map(x=>x.close),f=ema(c,12),s=ema(c,26),m=wma(c.map((_,i)=>f[i]-s[i]),3);return m}
-function nw(k,h=8,mult=3){const s=k.map(x=>x.close),n=s.length,first=Math.max(0,n-500),K=Math.ceil(h*6),g=x=>Math.exp(-(x*x)/(h*h*2)),y=[];for(let t=0;t<n;t++){if(t<first){y.push(NaN);continue}let a=0,w=0;for(let j=Math.max(first,t-K);j<=Math.min(n-1,t+K);j++){const q=g(t-j);a+=s[j]*q;w+=q}y.push(a/w)}let sae=0;for(let t=first;t<n;t++)sae+=Math.abs(s[t]-y[t]);sae=sae/Math.max(1,Math.min(499,n-1))*mult;const up=y.map(v=>v+sae),dn=y.map(v=>v-sae),mk=[];for(let t=first+1;t<n;t++){if(s[t]>up[t]&&s[t-1]<up[t])mk.push([t,'dn']);if(s[t]<dn[t]&&s[t-1]>dn[t])mk.push([t,'up'])}return{up,dn,mk}}
-function ichi(k){const H=k.map(x=>x.high),L=k.map(x=>x.low),n=k.length,don=p=>H.map((_,i)=>{if(i<p-1)return NaN;let a=-Infinity,b=Infinity;for(let j=i-p+1;j<=i;j++){a=Math.max(a,H[j]);b=Math.min(b,L[j])}return(a+b)/2}),cv=don(9),bs=don(26),A=cv.map((x,i)=>(x+bs[i])/2),B=don(52);return{cv,bs,A,B,off:25}}
-{
-const SY=['VNINDEX','VN30','VN30F1M','BSR','VND','VIX','SSI','HHV','CTS'],TF=[['1D','D',730],['1H','60',120],['15p','15',30],['5p','5',10]];
-let sym=SY[0],tf=TF[0],mode='smc',K=[],R=null,IC=null,TR=null,PL=[],busy=false;
-const $=id=>document.getElementById(id),bar=$('tvbar'),tfb=$('tvtf'),tg=$('tvind'),info=$('tvinfo'),note=$('tvnote'),box=$('tv');
-const btn=(arr,key,cur)=>arr.map(x=>'<button type="button" data-v="'+x[0]+'" aria-pressed="'+(x[0]==cur)+'">'+x[1]+'</button>').join('');
-bar.innerHTML=btn(SY.map(s=>[s,s]),0,sym);tfb.innerHTML=btn(TF.map(t=>[t[0],t[0]]),0,tf[0]);
-const MD={smc:['Hệ thống SMC bắt đáy','MSB-OB (phá cấu trúc + Order Block), Pivot, dải Nadaraya-Watson, khối lượng VSA và các chỉ báo động lượng WaveTrend và DE. Canh mua ở vùng Bu-OB hoặc khi giá thủng dải dưới NW, kèm WaveTrend cắt lên ở vùng quá bán, DE chuyển đỏ.'],trend:['Hệ thống đánh trend','MA tổng hợp (MA9/20/50/100/200, dải BB xanh/hồng, mây Ichimoku, Pivot, Volume Profile, nhãn đỉnh đáy, tín hiệu Mua/Bán Buy2/Sell2 và bảng Vùng XANH/ĐỎ), kèm MACD và RSI (WMA45, EMA9) bên dưới.']};
-tg.innerHTML=btn(Object.keys(MD).map(k=>[k,MD[k][0]]),0,mode);
-const base={autoSize:true,layout:{background:{color:'#ffffff'},textColor:'#131722',fontFamily:'Inter, system-ui, sans-serif'},grid:{vertLines:{color:'#f0f3fa'},horzLines:{color:'#f0f3fa'}},rightPriceScale:{borderColor:'#e0e3eb',minimumWidth:70},timeScale:{borderColor:'#e0e3eb',rightOffset:12,timeVisible:true,secondsVisible:false},crosshair:{mode:0}};
-const ch=LightweightCharts.createChart(box,base);
-const cs=ch.addCandlestickSeries({upColor:'#089981',downColor:'#f23645',borderVisible:false,wickUpColor:'#089981',wickDownColor:'#f23645'});
-const vs=ch.addHistogramSeries({priceFormat:{type:'volume'},priceScaleId:'v',lastValueVisible:false,priceLineVisible:false});ch.priceScale('v').applyOptions({scaleMargins:{top:.82,bottom:0}});
-const LS=(c,w,st)=>ch.addLineSeries({color:c,lineWidth:w||1,lineStyle:st||0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
-const mas=[[9,LS('#78909c')],[20,LS('#1e88e5',2)],[50,LS('#000000',2)],[100,LS('#2e7d32')],[200,LS('#d81b60',1,2)]],nwU=LS('#22c55e',1,2),nwD=LS('#f87171',1,2),icC=LS('#60a5fa'),icB=LS('#dc2626');
-const pane=(id,h)=>{const c=LightweightCharts.createChart($(id),{...base,handleScroll:false,handleScale:false,timeScale:{...base.timeScale,visible:false},rightPriceScale:{...base.rightPriceScale,scaleMargins:{top:.1,bottom:.05}}});return c};
-const pm=pane('pm'),pw=pane('pw'),pd=pane('pd'),pq=pane('pq'),pr=pane('pr');
-const fv=v=>v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(1)+'K':String(v);
-const leg=i=>{const L=K[i];if(!L)return;const P=K[i-1]||L,ch2=L.close-P.close,pc=P.close?ch2/P.close*100:0,c=L.close>=L.open?'#089981':'#f23645',q=(n,v)=>n+'<span style="color:'+c+'">'+fmt(v)+'</span> ';let h='<b>'+sym+' · '+tf[0]+'</b><br>'+q('O',L.open)+q('H',L.high)+q('L',L.low)+q('C',L.close)+'<span style="color:'+(ch2>=0?'#089981':'#f23645')+'">'+(ch2>=0?'+':'')+fmt(ch2)+' ('+(pc>=0?'+':'')+pc.toFixed(2)+'%)</span><br>Volume <span style="color:'+c+'">'+fv(L.v)+'</span>';if(mode=='trend'){h+='<br>';for(const [n,col] of [[9,'#78909c'],[20,'#1e88e5'],[50,'#000000'],[100,'#2e7d32'],[200,'#d81b60']]){const v=MA[n]&&MA[n][i];if(v!=null&&!isNaN(v))h+='<i>MA'+n+' <span style="color:'+col+'">'+fmt(+v.toFixed(2))+'</span></i>'}}$('tvleg').innerHTML=h};
-ch.subscribeCrosshairMove(p=>{leg(p&&p.logical!=null?Math.max(0,Math.min(K.length-1,Math.round(p.logical))):K.length-1)});
-const H=(c,col)=>c.addHistogramSeries({color:col,priceLineVisible:false,lastValueVisible:false});
-const mR=H(pm,'#22c55e'),mH=H(pm,'#facc15'),mB=H(pm,'#ef4444'),mA=pm.addLineSeries({color:'#a855f7',lineWidth:2,priceLineVisible:false,lastValueVisible:false});
-const wD=pw.addAreaSeries({lineColor:'#38bdf855',topColor:'#38bdf833',bottomColor:'#38bdf800',lineWidth:1,priceLineVisible:false,lastValueVisible:false}),w1=pw.addLineSeries({color:'#22c55e',lineWidth:2,priceLineVisible:false,lastValueVisible:false}),w2=pw.addLineSeries({color:'#f87171',lineWidth:1,lineStyle:1,priceLineVisible:false,lastValueVisible:false});
-for(const [v,c] of [[60,'#f87171'],[53,'#f8717188'],[0,'#787b86'],[-53,'#22c55e88'],[-60,'#22c55e']])w1.createPriceLine({price:v,color:c,lineWidth:1,lineStyle:2,axisLabelVisible:false});
-const dC=pd.addCandlestickSeries({upColor:'#ef4444',downColor:'#22c55e',borderVisible:false,wickVisible:false,priceLineVisible:false,lastValueVisible:false});dC.createPriceLine({price:0,color:'#787b86',lineWidth:1,lineStyle:2,axisLabelVisible:false});
-const qH=H(pq,'#000000'),qM=pq.addLineSeries({color:'#ff0000',lineWidth:1,priceLineVisible:false,lastValueVisible:false}),qS=pq.addLineSeries({color:'#0000ff',lineWidth:1,priceLineVisible:false,lastValueVisible:false});
-const BL=(b,top)=>pr.addBaselineSeries({baseValue:{type:'price',price:b},topLineColor:'#00000000',bottomLineColor:'#00000000',topFillColor1:top?'#ff0000e6':'#00000000',topFillColor2:top?'#ff0000e6':'#00000000',bottomFillColor1:top?'#00000000':'#008000e6',bottomFillColor2:top?'#00000000':'#008000e6',priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false}),rOB=BL(70,1),rOS=BL(30,0);
-const rW=pr.addLineSeries({color:'#000000',lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false}),rE=pr.addLineSeries({color:'#e040fb',lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
-const rL=pr.addLineSeries({color:'#0000ff',lineWidth:1,priceLineVisible:false,lastValueVisible:true,autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:100}})});for(const v of [70,30])rL.createPriceLine({price:v,color:'#666666',lineWidth:1,lineStyle:2,axisLabelVisible:true});
-const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('style','position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2');box.style.position='relative';box.appendChild(svg);
-const T=t=>t+25200,fmt=v=>v.toLocaleString('vi-VN',{maximumFractionDigits:2});
-const draw=()=>{if(!K.length){svg.innerHTML='';return}const ts=ch.timeScale(),X=i=>ts.logicalToCoordinate(i),Y=p=>cs.priceToCoordinate(p),W=box.clientWidth-70;let h='';
-if(mode=='trend'&&TR){const z=TR.zone,pts=[];for(let i=0;i<K.length;i++){if(!Number.isFinite(TR.bu[i])||!z[i]){pts.push(null);continue}const x=X(i),yu=Y(TR.bu[i]),yl=Y(TR.bl[i]);pts.push(x==null||yu==null||yl==null?null:[x,yu,yl,z[i]])}
-for(let a=0;a<pts.length;){if(!pts[a]){a++;continue}let e=a;while(e+1<pts.length&&pts[e+1]&&pts[e+1][3]==pts[a][3])e++;const p=pts.slice(a,Math.min(e+2,pts.length)).filter(Boolean);if(p.length>1){const col=pts[a][3]>0?'#4caf50':'#f06292';h+='<polygon points="'+p.map(q=>q[0]+','+q[1]).join(' ')+' '+p.slice().reverse().map(q=>q[0]+','+q[2]).join(' ')+'" fill="'+col+'" fill-opacity=".22"/>'}a=e+1}}
-if(mode=='trend'&&IC){const o=IC.off,seg=[];for(let i=0;i<K.length;i++){const a=IC.A[i],b=IC.B[i];if(!Number.isFinite(a)||!Number.isFinite(b))continue;const x=X(i+o),ya=Y(a),yb=Y(b);if(x==null||ya==null||yb==null)continue;seg.push([x,ya,yb,a>b])}
-for(let s=0;s<seg.length;){let e=s;while(e+1<seg.length&&seg[e+1][3]==seg[s][3])e++;const p=seg.slice(s,Math.min(e+2,seg.length));if(p.length>1){const col=seg[s][3]?'#33CC33':'#FFA65C';h+='<polygon points="'+p.map(q=>q[0]+','+q[1]).join(' ')+' '+p.slice().reverse().map(q=>q[0]+','+q[2]).join(' ')+'" fill="'+col+'" fill-opacity=".48"/>'}s=e+1}}
-if(mode=='trend'&&TR){const n=K.length,V=TR.vp,u=X(1)-X(0);if(V.mx>0&&u>0){const xR=X(n-1+26+17),Wb=17;if(xR!=null){for(let x=0;x<V.R;x++){const wU=Math.round(V.vu[x]/V.mx*Wb)*u,wD=Math.round(V.vd[x]/V.mx*Wb)*u,gp=V.step/10,yt=Y(V.bot+V.step*(x+1)-gp),yb=Y(V.bot+V.step*x+gp);if(yt==null||yb==null)continue;const hh=Math.max(1,yb-yt);if(wU>0)h+='<rect x="'+(xR-wU)+'" y="'+yt+'" width="'+wU+'" height="'+hh+'" fill="#26a69a" fill-opacity=".8"/>';if(wD>0)h+='<rect x="'+(xR-wU-wD)+'" y="'+yt+'" width="'+wD+'" height="'+hh+'" fill="#ef5350" fill-opacity=".8"/>'}
-const pp=V.bot+V.step*(V.poc+.5),yp=Y(pp),xl=X(n-V.vb),xt=X(n-1+11);if(yp!=null&&xl!=null){h+='<line x1="'+xl+'" y1="'+yp+'" x2="'+xR+'" y2="'+yp+'" stroke="#ff0000" stroke-width="2"/>';if(xt!=null)h+='<rect x="'+xt+'" y="'+(yp-9)+'" width="92" height="18" rx="3" fill="#c62828"/><text x="'+(xt+46)+'" y="'+(yp+4)+'" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">POC: '+pp.toFixed(2)+'</text>'}}}
-for(const [i,p,t,yv] of TR.sw){const x=X(i),y=Y(yv);if(x==null||y==null)continue;h+='<text x="'+x+'" y="'+(t?y:y+10)+'" fill="'+(t?'#1565c0':'#e53935')+'" font-size="11" font-weight="600" text-anchor="middle">'+p.toFixed(2)+'</text>'}}
-if(mode=='smc'&&R){for(const z of R.zz){const a=X(z[0]),b=Y(z[1]),c=X(z[2]),d=Y(z[3]);if([a,b,c,d].some(v=>v==null))continue;h+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="#2962ff" stroke-width="1" opacity=".7"/>'}
-for(const m of R.msb){const a=X(m[0]),b=X(m[1]),y=Y(m[2]);if([a,b,y].some(v=>v==null))continue;const col=m[3]?'#22c55e':'#f87171';h+='<line x1="'+a+'" y1="'+y+'" x2="'+b+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/><text x="'+(a+b)/2+'" y="'+(m[3]?y-5:y+14)+'" fill="'+col+'" font-size="12" font-weight="700" text-anchor="middle">MSB</text>'}
-for(const o of R.boxes){const a=X(o.left),b=Math.min(X(o.right)??W,W),t=Y(o.top),u=Y(o.bottom);if([a,t,u].some(v=>v==null))continue;const col=o.bull?'#22c55e':'#f87171';h+='<rect x="'+a+'" y="'+t+'" width="'+Math.max(2,b-a)+'" height="'+Math.max(2,u-t)+'" fill="'+col+'" fill-opacity=".22" stroke="'+col+'" stroke-opacity=".6"/><text x="'+(b-4)+'" y="'+(t+(u-t)/2+4)+'" fill="'+col+'" font-size="12" font-weight="700" text-anchor="end">'+o.text+'</text>'}}
-svg.innerHTML=h};
-let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};new ResizeObserver(later).observe(box);
-ch.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(!r)return;for(const o of [pm,pw,pd,pq,pr])o.timeScale().setVisibleLogicalRange(r);later()});
-const keyF=()=>mode=='trend'&&tf[1]=='60'?(t=>Math.floor(((t+25200)/86400+3)/7)):tf[1]=='D'?(t=>{const d=new Date((t+25200)*1000);return d.getUTCFullYear()*12+d.getUTCMonth()}):(t=>Math.floor((t+25200)/86400));
-const piv=()=>{for(const l of PL)cs.removePriceLine(l);PL=[];if(K.length<5)return;const tr=mode=='trend';const key=keyF(),last=key(K.at(-1).time);let st=K.length;while(st>0&&key(K[st-1].time)===last)st--;if(!st)return;const pk=key(K[st-1].time);let ps=st;while(ps>0&&key(K[ps-1].time)===pk)ps--;const g=K.slice(ps,st),Hh=Math.max(...g.map(x=>x.high)),Lo=Math.min(...g.map(x=>x.low)),P=(Hh+Lo+g.at(-1).close)/3,r=Hh-Lo;
-for(const [n,v] of [['P',P],['R1',2*P-Lo],['S1',2*P-Hh],['R2',P+r],['S2',P-r]].concat(tr?[['S3',2*P-(2*Hh-Lo)]]:[]))PL.push(cs.createPriceLine({price:v,color:n=='P'?(tr?'#000000':'#131722'):n[0]=='R'?(tr?'#2e7d32':'#22c55e'):(tr?'#c62828':'#f87171'),lineWidth:n=='P'?2:1,lineStyle:tr?0:2,axisLabelVisible:true,title:n}))};
-const trendCalc=(K,c)=>{const n=K.length,f3=sma(c,3),f5=sma(c,5),m10=sma(c,10),m20=sma(c,20),e1=ema(c,12),e2=ema(c,26),mc=c.map((_,i)=>e1[i]-e2[i]),sg=ema(mc,9);
-const zone=[],sig=[];let up=null,entry=NaN,eb=0;for(let i=0;i<n;i++){if(i+1>=35&&[f3[i],f5[i],m10[i],m20[i]].every(Number.isFinite)){const b2=f3[i]>m20[i]&&f3[i]>m10[i]&&mc[i]>sg[i],s2=f5[i]<m20[i]&&f5[i]<m10[i]&&mc[i]<sg[i];let fl=0;if(b2&&up!==true)fl=1;else if(s2&&up!==false)fl=-1;if(fl){up=fl>0;entry=(K[i].high+K[i].low+K[i].close)/3;eb=i;sig.push([i,up])}}zone.push(up===null?0:up?1:-1)}
-const bu=[],bl=[];for(let i=0;i<n;i++){const m=m20[i];if(!Number.isFinite(m)){bu.push(NaN);bl.push(NaN);continue}let v=0;for(let j=i-19;j<=i;j++)v+=(c[j]-m)**2;const sd=Math.sqrt(v/20);bu.push(m+2*sd);bl.push(m-2*sd)}
-const sw=[],N=5;let rg=0;for(let i=N;i<n-N;i++){const h=K[i].high,l=K[i].low;let t=true,b=true;for(let k=i-N;k<=i+N;k++){if(k==i)continue;if(k<i?K[k].high>h:K[k].high>=h)t=false;if(k<i?K[k].low<l:K[k].low<=l)b=false}if(t||b){let r=0;for(let k=i-N;k<=i+N;k++)r+=K[k].high-K[k].low;r=r/(2*N+1)*.7;if(t)sw.push([i,h,1,h+r]);if(b)sw.push([i,l,0,l-r])}}
-const vb=Math.min(150,n),R=100,ks=K.slice(n-vb);let top=-Infinity,bot=Infinity;for(const b of ks){top=Math.max(top,b.high);bot=Math.min(bot,b.low)}const step=(top-bot)/R,vu=new Array(R).fill(0),vd=new Array(R).fill(0);
-if(step>0)for(const b of ks){const bt=Math.max(b.close,b.open),bb=Math.min(b.close,b.open),g=b.close>=b.open,tw=b.high-bt,bw=bb-b.low,bo=bt-bb,den=2*tw+2*bw+bo;if(!(den>0)||!(b.v>0))continue;const bV=bo*b.v/den,tV=2*tw*b.v/den,wV=2*bw*b.v/den,ov=(lo,hi,a,z)=>Math.max(Math.min(hi,Math.max(a,z))-Math.max(lo,Math.min(a,z)),0);const x0=Math.max(0,Math.floor((b.low-bot)/step)),x1=Math.min(R-1,Math.floor((b.high-bot)/step));for(let x=x0;x<=x1;x++){const lo=bot+step*x,hi=lo+step,a=bo>0?ov(lo,hi,bb,bt)*bV/bo:0,t=tw>0?ov(lo,hi,bt,b.high)*tV/tw/2:0,w=bw>0?ov(lo,hi,bb,b.low)*wV/bw/2:0;if(g){vu[x]+=a+t+w;vd[x]+=t+w}else{vu[x]+=t+w;vd[x]+=a+t+w}}}
-let poc=0,mx=0;vu.forEach((u,x)=>{if(u+vd[x]>mx){mx=u+vd[x];poc=x}});
-return{zone,sig,bu,bl,sw:sw.slice(-40),up,entry,eb,vp:{vb,R,bot,step,vu,vd,poc,mx}}};
-const zoneBox=()=>{const z=$('tvzone');if(mode!='trend'||!TR||TR.up===null||!K.length){z.hidden=true;return}const L=K.at(-1),n=K.length,fx=x=>x.toFixed(2),T2=n-1-TR.eb,pnl=TR.up?L.close-TR.entry:TR.entry-L.close,pct=pnl/TR.entry*100;let a,b;
-if(TR.up){const st=Math.min(...K.slice(-5).map(k=>k.low))*.98;a='Vùng XANH: '+fx(TR.entry)+'  |  Lãi: '+fx(pnl)+' | '+fx(pct)+'% | T+'+T2+' phiên';b='Mục tiêu: '+fx(TR.entry*1.15)+' → '+fx(TR.entry*1.3)+'  |  Stoploss: '+fx(st)+' | '+fx((st-L.close)/L.close*100)+'%'}
-else{const m=MA[20][n-1];a='Vùng ĐỎ: '+fx(TR.entry)+'  |  Giảm: '+fx(-pnl)+' | '+fx(-pct)+'% | T+'+T2+' phiên';b='Bán và đứng ngoài quan sát  |  KC MA20: '+fx(m)+' | '+fx((L.close-m)/L.close*100)+'%'}
-const fg=TR.up?'#00e676':'#ff5252';z.style.borderColor=fg;z.innerHTML='<div style="color:'+fg+'">'+a+'</div><div>'+b+'</div>';z.hidden=false};
-const ln=(s,a)=>s.setData(K.map((k,i)=>Number.isFinite(a[i])?{time:T(k.time),value:a[i]}:{time:T(k.time)}));
-const apply=()=>{const sm=mode=='smc';for(const [,s] of mas)s.applyOptions({visible:!sm});for(const s of [icC,icB])s.applyOptions({visible:false});for(const s of [nwU,nwD])s.applyOptions({visible:sm});
-$('pmw').hidden=true;for(const x of ['pww','pdw'])$(x).hidden=!sm;for(const x of ['pcw','prw'])$(x).hidden=sm;note.textContent=MD[mode][1];piv();
-const mk=[];if(sm&&R0.nw)for(const [i,d] of R0.nw.mk)mk.push({time:T(K[i].time),position:d=='up'?'belowBar':'aboveBar',color:d=='up'?'#22c55e':'#f87171',shape:d=='up'?'arrowUp':'arrowDown',text:d=='up'?'NW':''});
-if(!sm&&TR)for(const [i,u] of TR.sig)mk.push({time:T(K[i].time),position:u?'belowBar':'aboveBar',color:u?'#1565c0':'#e53935',shape:u?'arrowUp':'arrowDown',text:u?'Mua':'Bán'});zoneBox();
-cs.setMarkers(mk);requestAnimationFrame(()=>{const r=ch.timeScale().getVisibleLogicalRange();if(r)for(const o of [pm,pw,pd,pq,pr])o.timeScale().setVisibleLogicalRange(r)});later()};
-let R0={},MA={};
-const load=async keep=>{if(busy)return;busy=true;if(!keep)info.textContent='Đang tải '+sym+' '+tf[0]+'...';try{const to=Math.floor(Date.now()/1000),from=to-86400*tf[2];const d=await (await fetch('https://dchart-api.vndirect.com.vn/dchart/history?resolution='+tf[1]+'&symbol='+sym+'&from='+from+'&to='+to)).json();if(d.s!=='ok'||!d.t.length)throw 0;
-const rng=ch.timeScale().getVisibleLogicalRange();K=d.t.map((t,i)=>({time:t,open:d.o[i],high:d.h[i],low:d.l[i],close:d.c[i],v:d.v[i]}));
-cs.setData(K.map(k=>({time:T(k.time),open:k.open,high:k.high,low:k.low,close:k.close})));const vc=vsa(K);vs.setData(K.map((k,i)=>({time:T(k.time),value:k.v,color:vc[i]})));
-const c=K.map(k=>k.close);MA={};for(const [n,s] of mas){MA[n]=sma(c,n);ln(s,MA[n])}
-TR=trendCalc(K,c);
-R=msbob(K,9,.33);R0={nw:nw(K)};ln(nwU,R0.nw.up);ln(nwD,R0.nw.dn);IC=ichi(K);ln(icC,IC.cv);ln(icB,IC.bs);
-const m=mcdx(K);mR.setData(K.map(k=>({time:T(k.time),value:20})));mH.setData(K.map((k,i)=>({time:T(k.time),value:m.hot[i]||0})));mB.setData(K.map((k,i)=>({time:T(k.time),value:m.banker[i]||0,color:i&&m.banker[i]>=m.banker[i-1]?'#ef4444':'#f9a8a8'})));ln(mA,m.avg);
-const w=wavetrend(K);ln(w1,w.w1);ln(w2,w.w2);ln(wD,w.w1.map((x,i)=>x-w.w2[i]));const wm=[];for(let i=1;i<K.length;i++){if(w.w1[i-1]<=w.w2[i-1]&&w.w1[i]>w.w2[i])wm.push({time:T(K[i].time),position:'belowBar',color:'#22c55e',shape:'arrowUp'});if(w.w1[i-1]>=w.w2[i-1]&&w.w1[i]<w.w2[i])wm.push({time:T(K[i].time),position:'aboveBar',color:'#f87171',shape:'arrowDown'})}w1.setMarkers(wm.slice(-60));
-const e=de(K);dC.setData(K.map((k,i)=>i&&Number.isFinite(e[i-1])&&Number.isFinite(e[i])?{time:T(k.time),open:e[i-1],close:e[i],high:Math.max(e[i-1],e[i]),low:Math.min(e[i-1],e[i])}:{time:T(k.time)}));
-const e1=ema(c,12),e2=ema(c,26),mc=c.map((_,i)=>e1[i]-e2[i]),sg=ema(mc,9),hs=mc.map((x,i)=>x-sg[i]);ln(qM,mc);ln(qS,sg);qH.setData(K.map((k,i)=>({time:T(k.time),value:hs[i],color:'#000000'})));const qm=[];for(let i=27;i<K.length;i++){if(mc[i-1]<=sg[i-1]&&mc[i]>sg[i])qm.push({time:T(K[i].time),position:'belowBar',color:'#0000ff',shape:'arrowUp'});if(mc[i-1]>=sg[i-1]&&mc[i]<sg[i])qm.push({time:T(K[i].time),position:'aboveBar',color:'#ff0000',shape:'arrowDown'})}qM.setMarkers(qm.slice(-60));
-const rs=[];{let ag=0,al=0;for(let i=0;i<c.length;i++){if(!i){rs.push(NaN);continue}const d=c[i]-c[i-1],g=Math.max(d,0),l=Math.max(-d,0);if(i<=14){ag+=g/14;al+=l/14;rs.push(i==14?(al?100-100/(1+ag/al):100):NaN)}else{ag=(ag*13+g)/14;al=(al*13+l)/14;rs.push(al?100-100/(1+ag/al):100)}}}ln(rL,rs);ln(rOB,rs.map(v=>v>70?v:70));ln(rOS,rs.map(v=>v<30?v:30));const rw=wma(rs,45),re=ema(rs,9);ln(rW,rw);ln(rE,re);{const mk=[];for(let i=1;i<K.length;i++){if(!Number.isFinite(rw[i-1]))continue;if(rs[i-1]<=rw[i-1]&&rs[i]>rw[i])mk.push({time:T(K[i].time),position:'belowBar',color:'#008000',shape:'arrowUp'});if(rs[i-1]>=rw[i-1]&&rs[i]<rw[i])mk.push({time:T(K[i].time),position:'aboveBar',color:'#ff0000',shape:'arrowDown'})}rL.setMarkers(mk.slice(-80))}
-if(keep&&rng)ch.timeScale().setVisibleLogicalRange(rng);else ch.timeScale().setVisibleLogicalRange({from:K.length-(tf[1]=='D'?180:150),to:K.length+(mode=='trend'?46:12)});apply();
-leg(K.length-1);const L=K.at(-1),P=K.at(-2),pc=(L.close-P.close)/P.close*100,tm=new Date((L.time+25200)*1000);info.textContent=sym+' '+tf[0]+'  '+fmt(L.close)+'  ('+(pc>=0?'+':'')+pc.toFixed(2)+'%)  ·  cập nhật '+(tf[1]=='D'?'':tm.getUTCHours()+':'+String(tm.getUTCMinutes()).padStart(2,'0')+' ')+tm.getUTCDate()+'/'+(tm.getUTCMonth()+1)}catch(x){if(!keep)info.textContent='Chưa tải được dữ liệu '+sym+' '+tf[0]+', thử lại sau.'}busy=false};
-const pick=(el,f)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of el.children)x.setAttribute('aria-pressed',x==b);f(b.dataset.v)});
-pick(bar,v=>{sym=v;load()});
-$('tvq').addEventListener('submit',e=>{e.preventDefault();const v=$('tvsym').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!v)return;sym=v;for(const x of bar.children)x.setAttribute('aria-pressed',x.dataset.v==v);load()});pick(tfb,v=>{tf=TF.find(t=>t[0]==v);load()});pick(tg,v=>{mode=v;apply();leg(K.length-1);const ts=ch.timeScale(),r=ts.getVisibleLogicalRange();if(r&&K.length)ts.setVisibleLogicalRange({from:r.from,to:K.length+(v=='trend'?46:12)})});
-setInterval(()=>{const n=new Date(Date.now()+25200000),d=n.getUTCDay(),m=n.getUTCHours()*60+n.getUTCMinutes();if(d>0&&d<6&&m>=540&&m<=905&&!document.hidden)load(true)},30000);
-load();
-}
-</script>
 </body></html>
