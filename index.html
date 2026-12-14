@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nghĩa SMC Invest</title>
+<meta name="description" content="Nghĩa SMC Invest: nhận định VNINDEX, phái sinh VN30F1M và cổ phiếu mỗi ngày theo phương pháp SMC, đầu tư theo dòng tiền lớn.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06130d;--bg2:#0b1f16;--panel:#0f2a1e;--ink:#e6f4ec;--mut:#9fc2ae;--g:#22c55e;--b:#38bdf8;--gold:#facc15;--line:#1d4a35}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+nav{position:sticky;top:0;z-index:5;background:#06130dee;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .w{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;flex:none}
+.menu{display:flex;gap:18px;overflow-x:auto;font-size:15px;color:var(--mut)}
+.menu a{text-decoration:none;flex:none;padding:8px 0}.menu a:hover{color:var(--g)}
+.hero{background:radial-gradient(120% 90% at 80% 0%,#0f3b28 0%,var(--bg) 60%);padding:clamp(28px,5vw,64px) 0}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800}
+.lead{color:var(--mut);font-size:17px;max-width:46ch;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
+.btn.p{background:var(--g);color:#04140b;border-color:var(--g)}
+.chart{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.chart h3{margin:0;font-size:15px;color:var(--mut);font-weight:600}
+.chart .big{font-size:28px;font-weight:800;margin:2px 0 8px}
+.chart svg{width:100%;height:auto;display:block}
+.tiny{font-size:13px;color:var(--mut)}
+section{padding:clamp(32px,5vw,64px) 0;border-top:1px solid var(--line)}
+section:nth-of-type(even){background:var(--bg2)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 24px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#0b3a5a;color:var(--b)}
+.tag.m{background:#14532d;color:#86efac}.tag.c{background:#3f3a0a;color:var(--gold)}
+.card h3{margin:0;font-size:19px;line-height:1.25}
+.card p{margin:0;color:var(--mut)}
+.lv{display:flex;flex-wrap:wrap;gap:8px}
+.lv span{font-size:14px;padding:4px 10px;border-radius:8px;background:#06130d;border:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600}
+td b{font-size:17px}
+.st{font-weight:600}.st.w8{color:var(--gold)}.st.ok{color:var(--g)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.steps div{border-left:3px solid var(--g);padding:4px 0 4px 16px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps p{margin:0;color:var(--mut)}
+.vid a{text-decoration:none}
+.vid .card{transition:border-color .2s}.vid .card:hover{border-color:var(--g)}
+footer{background:#030a07;padding:40px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+footer .w{display:grid;gap:18px}
+.soc{display:flex;flex-wrap:wrap;gap:10px}
+.warn{background:#0b1f16;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav><div class="w">
+<a class="brand" href="#top"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0f2a1e"/><path d="M10 12v18M20 7v24M30 10v20" stroke="#9fc2ae"/><rect x="7" y="17" width="6" height="9" fill="#facc15"/><rect x="17" y="11" width="6" height="14" fill="#38bdf8"/><rect x="27" y="13" width="6" height="12" fill="#22c55e"/></svg>Nghĩa SMC Invest</a>
+<div class="menu"><a href="#thi-truong">Thị trường</a><a href="#phai-sinh">Phái sinh</a><a href="#co-phieu">Cổ phiếu</a><a href="#video">Video</a><a href="#phuong-phap">Phương pháp</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="w">
+<div>
+<h1>Đầu tư theo dòng tiền lớn, có kế hoạch và kỷ luật</h1>
+<p class="lead">Nhận định VNINDEX, phái sinh VN30F1M và cổ phiếu mỗi ngày theo phương pháp SMC: vùng giá rõ ràng, điểm dừng lỗ rõ ràng.</p>
+<div class="btns"><a class="btn p" href="#thi-truong">Xem nhận định hôm nay</a><a class="btn" href="https://www.youtube.com/@nghiasmc">Kênh YouTube</a></div>
+</div>
+<div class="chart">
+<h3>VNINDEX · nhận định 14/12</h3>
+<div class="big">Hồi 1.734 rồi về 1.550?</div>
+<svg id="cv" viewBox="0 0 640 300" role="img" aria-label="Biểu đồ nến VNINDEX minh họa với vùng 1.734 và 1.550"></svg>
+<div class="tiny">Biểu đồ minh họa. Chart TradingView trực tiếp sẽ được gắn ở bản tiếp theo.</div>
+</div>
+</div></header>
+
+<section id="thi-truong"><div class="w">
+<h2>Thị trường hôm nay</h2>
+<p class="sub">Tóm tắt từ các video mới nhất. Mỗi nhận định có vùng giá cần theo dõi.</p>
+<div class="grid" id="mk"></div>
+</div></section>
+
+<section id="phai-sinh"><div class="w">
+<h2>Phái sinh VN30F1M</h2>
+<p class="sub">Kế hoạch phiên tới: vùng long, vùng short và biên độ dự kiến.</p>
+<div class="grid">
+<div class="card"><span class="tag">VN30F1M · 13/12</span><h3>Long hay short phiên mai? Bám theo vùng 1.761 – 1.768</h3>
+<div class="lv"><span>Hỗ trợ 1.755</span><span>Vùng 1.761</span><span>Kháng cự 1.768</span><span>Biên độ 30–40 điểm</span></div>
+<p>Đánh theo dòng tiền lớn, không đoán đáy đỉnh. Vào lệnh phải có dừng lỗ.</p></div>
+<div class="card"><span class="tag m">Bot SMC</span><h3>Tín hiệu tự động trên Telegram</h3><p>Bot nghiasmc_bot gửi cảnh báo khi giá chạm vùng SMC. Sẽ được gắn thẳng vào web ở giai đoạn sau.</p><a class="btn" href="https://beacons.ai/nghiasmc_bot">Xem các kênh</a></div>
+</div>
+</div></section>
+
+<section id="co-phieu"><div class="w">
+<h2>Cổ phiếu đang theo dõi</h2>
+<p class="sub">Vùng giá lấy từ các video 13–14/12. Sắp có trang riêng cho từng mã kèm chart.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Vùng theo dõi</th><th>Mục tiêu / điều kiện</th><th>Trạng thái</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+
+<section id="video"><div class="w">
+<h2>Video phân tích mới</h2>
+<p class="sub">Xem đầy đủ trên YouTube, TikTok và Facebook.</p>
+<div class="grid vid" id="vd"></div>
+</div></section>
+
+<section id="phuong-phap"><div class="w">
+<h2>Phương pháp: Kiến thức, Phương pháp, Kế hoạch</h2>
+<p class="sub">Kỷ luật tạo nên sự giàu có và bền vững.</p>
+<div class="steps">
+<div><b>Dòng tiền lớn</b><p>Xác định vùng cá mập gom hàng và quét thanh khoản theo SMC.</p></div>
+<div><b>Vùng giá</b><p>Mỗi nhận định đều có vùng mua, mục tiêu và điểm sai.</p></div>
+<div><b>Dừng lỗ</b><p>Không có dừng lỗ thì không vào lệnh. Bảo vệ vốn trước, lợi nhuận sau.</p></div>
+<div><b>Kế hoạch</b><p>Lên kế hoạch trước phiên, không giao dịch theo cảm xúc.</p></div>
+</div>
+</div></section>
+
+<footer><div class="w">
+<div class="soc"><a class="btn" href="https://www.youtube.com/@nghiasmc">YouTube</a><a class="btn" href="https://www.tiktok.com/@nghia.smc_bot">TikTok</a><a class="btn" href="https://www.tiktok.com/@nghiasmcinvest">TikTok 2</a><a class="btn" href="https://www.facebook.com/nghiasmcinvest">Facebook</a></div>
+<div class="warn">Nội dung trên trang là góc nhìn cá nhân phục vụ mục đích chia sẻ kiến thức, không phải khuyến nghị đầu tư. Nhà đầu tư tự chịu trách nhiệm với quyết định của mình.</div>
+<div>© 2026 Nghĩa SMC Invest</div>
+</div></footer>
+
+<script>{
+const mk=[
+{t:'VNINDEX · 14/12',c:'',h:'Đã có đáy chưa? Hồi 1.734 rồi về 1.550',l:['Kháng cự 1.734','Đáy trung hạn 1.550'],p:'Tin thuế quan giúp hồi lên 1.734, về 1.550 mới là đáy trung hạn. Đầu tư công dẫn sóng, HHV mạnh nhất.'},
+{t:'Nhóm chứng khoán · 14/12',c:'c',h:'Đã vào sóng chưa? SSI về 17, VIX đáy 10',l:['SSI 17','VIX 10 / 12.7','CTS 15.5'],p:'Nhóm vẫn trong xu hướng giảm. VIX vượt 12.7 mới vào uptrend.'},
+{t:'Ngành dẫn dắt',c:'m',h:'Đầu tư công dẫn sóng',l:['HHV mạnh nhất'],p:'Ưu tiên quan sát nhóm đầu tư công khi thị trường hồi.'}];
+document.getElementById('mk').innerHTML=mk.map(m=>`<div class="card"><span class="tag ${m.c}">${m.t}</span><h3>${m.h}</h3><div class="lv">${m.l.map(x=>`<span>${x}</span>`).join('')}</div><p>${m.p}</p></div>`).join('');
+const st=[['BSR','Quanh 20.5','Hồi ABC mục tiêu 24; xu hướng chính vẫn giảm','w8','Chờ vùng'],['VND','Quanh 11.5','Hoặc vượt MA20, MA50, MA100 rồi tích lũy','w8','Chờ vùng'],['VIX','10.2 – 10.5','Vượt 12.7 mới vào uptrend','w8','Chưa mua'],['SSI','Quanh 17','Nhóm chứng khoán còn trend giảm','w8','Chờ vùng'],['CTS','Quanh 15.5','Bắt đáy có dừng lỗ','w8','Chờ vùng'],['HHV','Theo dõi','Mạnh nhất nhóm đầu tư công','ok','Dẫn sóng']];
+document.getElementById('tb').innerHTML=st.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td>${s[2]}</td><td class="st ${s[3]}">${s[4]}</td></tr>`).join('');
+const vd=[['VNINDEX 14/12: đã có đáy chưa? Hồi 1.734 rồi về 1.550','Thị trường'],['BSR 14/12: về 20.5 bắt đáy được không? Mục tiêu hồi 24','Cổ phiếu'],['Nhóm chứng khoán 14/12: đã vào sóng chưa?','Ngành'],['VN30F1M ngày mai: long hay short?','Phái sinh'],['VND có nên mua? Chờ vùng 11.5','Cổ phiếu'],['VIX chưa nên mua? Đợi vùng đáy','Cổ phiếu']];
+document.getElementById('vd').innerHTML=vd.map(v=>`<a href="https://www.youtube.com/@nghiasmc"><div class="card"><span class="tag">${v[1]}</span><h3>${v[0]}</h3><p>Xem video ›</p></div></a>`).join('');
+const svg=document.getElementById('cv'),W=640,H=300,lo=1500,hi=1800,y=v=>H-24-(v-lo)/(hi-lo)*(H-48);
+let p=1760,s=1,c='';const n=46,cw=(W-110)/n;
+for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const r=s/233280;const drift=i<22?-4.2:i<36?5.5:-2.5;const o=p,cl=p+drift+(r-.5)*26,h=Math.max(o,cl)+r*9,l=Math.min(o,cl)-(1-r)*9;p=cl;const x=10+i*cw,up=cl>=o,col=up?'#22c55e':'#facc15';c+=`<line x1="${x+cw/2}" x2="${x+cw/2}" y1="${y(h)}" y2="${y(l)}" stroke="${col}"/><rect x="${x+1}" width="${cw-2}" y="${y(Math.max(o,cl))}" height="${Math.max(1,Math.abs(y(o)-y(cl)))}" fill="${col}"/>`}
+const z=(v,t,col)=>`<rect x="0" width="${W}" y="${y(v)-7}" height="14" fill="${col}" opacity=".18"/><line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-dasharray="5 5"/><text x="${W-6}" y="${y(v)-10}" text-anchor="end" fill="${col}" font-size="14" font-weight="600">${t}</text>`;
+svg.innerHTML=z(1734,'Kháng cự 1.734','#38bdf8')+z(1550,'Đáy trung hạn 1.550','#22c55e')+c;
+}</script>
+</body></html>
