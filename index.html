@@ -81,7 +81,7 @@ footer .w{display:grid;gap:18px}
 </head><body>
 <nav><div class="w">
 <a class="brand" href="./"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0f2a1e"/><path d="M10 12v18M20 7v24M30 10v20" stroke="#9fc2ae"/><rect x="7" y="17" width="6" height="9" fill="#facc15"/><rect x="17" y="11" width="6" height="14" fill="#38bdf8"/><rect x="27" y="13" width="6" height="12" fill="#22c55e"/></svg>Nghĩa SMC Invest</a>
-<div class="menu"><a href="chart.html">Chart KT</a><a href="#thi-truong">Thị trường</a><a href="#phai-sinh">Phái sinh</a><a href="#co-phieu">Cổ phiếu</a><a href="#video">Video</a><a href="#phuong-phap">Phương pháp</a></div>
+<div class="menu"><a href="chart.html">Chart KT</a><a href="#co-phieu">Cổ phiếu</a><a href="#thi-truong">VNINDEX - Phái sinh</a><a href="#video">Video</a><a href="#phuong-phap">Phương pháp</a></div>
 </div></nav>
 <header class="hero" id="top"><div class="w">
 <div>
@@ -110,25 +110,8 @@ footer .w{display:grid;gap:18px}
 <div class="g3" id="nT"></div>
 <div class="grp"><h3 class="gh"><span class="tag c">Hệ thống bắt đáy</span>Cổ phiếu bắt đáy</h3><div class="pg" id="pgS"></div></div>
 <div class="g3" id="nS"></div>
-<div class="grp"><h3 class="gh"><span class="tag">Phái sinh</span>Phái sinh VN30F1M</h3><div class="pg" id="pgP"></div></div>
+<div class="grp" id="thi-truong" style="scroll-margin-top:84px"><h3 class="gh"><span class="tag">Thị trường</span>VNINDEX - Phái sinh</h3><div class="pg" id="pgP"></div></div>
 <div class="g3" id="nP"></div>
-</div></section>
-
-<section id="thi-truong"><div class="w">
-<h2>Thị trường hôm nay</h2>
-<p class="sub">Tóm tắt từ các video mới nhất. Mỗi nhận định có vùng giá cần theo dõi.</p>
-<div class="grid" id="mk"></div>
-</div></section>
-
-<section id="phai-sinh"><div class="w">
-<h2>Phái sinh VN30F1M</h2>
-<p class="sub">Kế hoạch phiên tới: vùng long, vùng short và biên độ dự kiến.</p>
-<div class="grid">
-<div class="card"><span class="tag">VN30F1M · 13/12</span><h3>Long hay short phiên mai? Bám theo vùng 1.761 – 1.768</h3>
-<div class="lv"><span>Hỗ trợ 1.755</span><span>Vùng 1.761</span><span>Kháng cự 1.768</span><span>Biên độ 30–40 điểm</span></div>
-<p>Đánh theo dòng tiền lớn, không đoán đáy đỉnh. Vào lệnh phải có dừng lỗ.</p><div class="btns" style="margin-top:auto"><a class="btn p" href="chart.html?s=VN30F1M">Xem chart</a><a class="btn" href="https://www.youtube.com/shorts/YJypT8FAp6M" target="_blank" rel="noopener">Xem video</a></div></div>
-<div class="card"><span class="tag m">Bot SMC</span><h3>Tín hiệu tự động trên Telegram</h3><p>Bot nghiasmc_bot gửi cảnh báo khi giá chạm vùng SMC. Sẽ được gắn thẳng vào web ở giai đoạn sau.</p><a class="btn" href="https://beacons.ai/nghiasmc_bot">Xem các kênh</a></div>
-</div>
 </div></section>
 
 <section id="video"><div class="w">
@@ -173,7 +156,11 @@ const NEW=[
  {ma:'VTP',ngay:'04/12',he:'trend',h:'Vượt 48 là mở chu kỳ mới?',vung:['Vượt 48'],video:'https://www.youtube.com/shorts/rwQW2B4j_mI'},
  {ma:'HDG',ngay:'',he:'trend',h:'T+: mua 16, vượt 17.2 mua thêm, cắt lỗ 15.3',vung:['Mua 16','Vượt 17.2','Cắt lỗ 15.3'],video:'https://www.youtube.com/shorts/DrjJ58DRWZU'},
  {ma:'BID',ngay:'',he:'trend',h:'T+: mua dưới 23.5, mục tiêu 25.8 – 26',vung:['Mua dưới 23.5','Mục tiêu 25.8 – 26'],video:'https://www.youtube.com/shorts/eS-ZO0cjs3Y'},
- // Phái sinh: he:'ps'
+ // VNINDEX + Phái sinh: he:'ps'
+ {ma:'VNINDEX',ngay:'14/12',he:'ps',h:'Đã có đáy chưa? Hồi 1.734 rồi về 1.550',vung:['Kháng cự 1.734','Đáy trung hạn 1.550'],video:'https://www.youtube.com/shorts/GAFakjf2ELE'},
+ {ma:'VNINDEX',ngay:'13/12',he:'ps',h:'Ngày mai ra sao? Vùng 1.734',vung:['Vùng 1.734'],video:'https://www.youtube.com/shorts/S_4dzmpzBcI'},
+ {ma:'VNINDEX',ngay:'09/12',he:'ps',h:'Còn 60 điểm là có đáy? Vùng mua 1.597 – 1.545',vung:['Vùng mua 1.597 – 1.545'],video:'https://www.youtube.com/shorts/3fhMF3DmBw4'},
+ {ma:'VNINDEX',ngay:'08/12',he:'ps',h:'Chưa có đáy: đáy dự kiến 1.550, đừng vội bắt đáy',vung:['Đáy dự kiến 1.550'],video:'https://www.youtube.com/shorts/5flWsyx67rE'},
  {ma:'VN30F1M',ngay:'13/12',he:'ps',h:'Ngày mai long hay short? Bám vùng 1.761 – 1.768',vung:['Hỗ trợ 1.755','Kháng cự 1.768'],video:'https://www.youtube.com/shorts/YJypT8FAp6M'},
  {ma:'VN30F1M',ngay:'11/12',he:'ps',h:'Đừng short lúc này, ưu tiên long 1.760',vung:['Long 1.760'],video:'https://www.youtube.com/shorts/RK5Pfp24meU'},
  {ma:'VN30F1M',ngay:'',he:'ps',h:'Ưu tiên short: mất 1.757 là vào short, mục tiêu 1.745',vung:['Short dưới 1.757','Mục tiêu 1.745'],video:'https://www.youtube.com/shorts/9X9osagAeA4'}];
@@ -194,11 +181,6 @@ for(const [v,t,c] of TODAY.vung)cs.createPriceLine({price:v,color:c,lineWidth:2,
 const to=Math.floor(Date.now()/1000);fetch('https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=VNINDEX&from='+(to-86400*200)+'&to='+to).then(r=>r.json()).then(d=>{cs.setData(d.t.map((t,i)=>({time:t+25200,open:d.o[i],high:d.h[i],low:d.l[i],close:d.c[i]})));ch.timeScale().fitContent()}).catch(()=>{})}catch(e){}
 }</script>
 <script>{
-const mk=[
-{t:'VNINDEX · 14/12',c:'',h:'Đã có đáy chưa? Hồi 1.734 rồi về 1.550',l:['Kháng cự 1.734','Đáy trung hạn 1.550'],p:'Tin thuế quan giúp hồi lên 1.734, về 1.550 mới là đáy trung hạn. Đầu tư công dẫn sóng, HHV mạnh nhất.'},
-{t:'Nhóm chứng khoán · 14/12',c:'c',h:'Đã vào sóng chưa? SSI về 17, VIX đáy 10',l:['SSI 17','VIX 10 / 12.7','CTS 15.5'],p:'Nhóm vẫn trong xu hướng giảm. VIX vượt 12.7 mới vào uptrend.'},
-{t:'Ngành dẫn dắt',c:'m',h:'Đầu tư công dẫn sóng',l:['HHV mạnh nhất'],p:'Ưu tiên quan sát nhóm đầu tư công khi thị trường hồi.'}];
-document.getElementById('mk').innerHTML=mk.map(m=>`<div class="card"><span class="tag ${m.c}">${m.t}</span><h3>${m.h}</h3><div class="lv">${m.l.map(x=>`<span>${x}</span>`).join('')}</div><p>${m.p}</p></div>`).join('');
 const vd=[['VNINDEX 14/12: đã có đáy chưa? Hồi 1.734 rồi về 1.550','Thị trường','GAFakjf2ELE'],['BSR 14/12: về 20.5 bắt đáy được không? Mục tiêu hồi 24','Cổ phiếu','x4J_ICL5zzw'],['Nhóm chứng khoán 14/12: đã vào sóng chưa?','Ngành','99elSc-MAR8'],['VN30F1M ngày mai: long hay short?','Phái sinh','YJypT8FAp6M'],['VND có nên mua? Chờ vùng 11.5','Cổ phiếu','402GF9HK-Zs'],['VIX chưa nên mua? Đợi vùng đáy','Cổ phiếu','Gbb_0KcknSc']];
 document.getElementById('vd').innerHTML=vd.map(v=>`<a href="https://www.youtube.com/shorts/${v[2]}" target="_blank" rel="noopener"><div class="card"><span class="tag">${v[1]}</span><h3>${v[0]}</h3><p>Xem video ›</p></div></a>`).join('');
 }</script>
