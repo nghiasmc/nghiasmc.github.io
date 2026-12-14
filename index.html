@@ -80,7 +80,7 @@ footer .w{display:grid;gap:18px}
 <div>
 <h1>Đầu tư theo dòng tiền lớn, có kế hoạch và kỷ luật</h1>
 <p class="lead">Nhận định VNINDEX, phái sinh VN30F1M và cổ phiếu mỗi ngày theo phương pháp SMC: vùng giá rõ ràng, điểm dừng lỗ rõ ràng.</p>
-<div class="btns"><a class="btn p" href="chart.html">Xem chart kỹ thuật</a><a class="btn" id="todayBtn" href="https://www.youtube.com/@nghiasmc/videos" target="_blank" rel="noopener">▶ Nhận định hôm nay</a></div>
+<div class="btns"><a class="btn p" href="chart.html">Xem chart kỹ thuật</a><a class="btn" id="todayBtn" href="https://www.youtube.com/shorts/GAFakjf2ELE" target="_blank" rel="noopener">▶ Nhận định hôm nay</a></div>
 <div class="btns" style="margin-top:10px"><a class="btn" href="https://www.youtube.com/@nghiasmc" target="_blank" rel="noopener">Kênh YouTube</a><a class="btn" href="https://www.tiktok.com/@nghia.smc_bot" target="_blank" rel="noopener">Kênh TikTok</a></div>
 </div>
 <div class="chart">
@@ -143,16 +143,16 @@ footer .w{display:grid;gap:18px}
 const TODAY={ngay:'14/12',tieuDe:'Hồi 1.734 rồi về 1.550?',
  tomTat:'Tin thuế quan giúp hồi lên 1.734, về 1.550 mới là đáy trung hạn. Đầu tư công dẫn sóng, HHV mạnh nhất.',
  vung:[[1734,'Kháng cự 1.734','#0284c7'],[1550,'Đáy trung hạn 1.550','#16a34a']],
- video:'https://www.youtube.com/@nghiasmc/videos'};
+ video:'https://www.youtube.com/shorts/GAFakjf2ELE'};
 // Cổ phiếu mới đăng video, mới nhất trước. he: smc = bắt đáy, trend = đánh trend
 const NEW=[
- {ma:'BSR',ngay:'14/12',he:'smc',h:'Về 20.5 bắt đáy được không? Mục tiêu hồi 24',vung:['Đáy 20.5','Mục tiêu 24'],video:''},
- {ma:'SSI',ngay:'14/12',he:'smc',h:'Nhóm chứng khoán còn trend giảm, SSI canh quanh 17',vung:['Vùng 17'],video:''},
- {ma:'VIX',ngay:'14/12',he:'smc',h:'Bắt đáy quanh 10, vượt 12.7 mới vào uptrend',vung:['Đáy 10','Xác nhận 12.7'],video:''},
- {ma:'CTS',ngay:'14/12',he:'smc',h:'Bắt đáy quanh 15.5, phải có dừng lỗ',vung:['Vùng 15.5'],video:''},
- {ma:'HHV',ngay:'14/12',he:'trend',h:'Mạnh nhất nhóm đầu tư công, đi theo trend',vung:['Dẫn sóng'],video:''},
- {ma:'VND',ngay:'13/12',he:'smc',h:'Chờ 11.5 bắt đáy, hoặc vượt MA20/50/100 rồi tích lũy mới đánh trend',vung:['Đáy 11.5','Vượt MA100'],video:''},
- {ma:'BSI',ngay:'13/12',he:'smc',h:'Chưa đủ điều kiện, chờ vùng bắt đáy',vung:['Chờ vùng'],video:''}];
+ {ma:'BSR',ngay:'14/12',he:'smc',h:'Về 20.5 bắt đáy được không? Mục tiêu hồi 24',vung:['Đáy 20.5','Mục tiêu 24'],video:'https://www.youtube.com/shorts/x4J_ICL5zzw'},
+ {ma:'SSI',ngay:'14/12',he:'smc',h:'Nhóm chứng khoán còn trend giảm, SSI canh quanh 17',vung:['Vùng 17'],video:'https://www.youtube.com/shorts/99elSc-MAR8'},
+ {ma:'VIX',ngay:'14/12',he:'smc',h:'Bắt đáy quanh 10, vượt 12.7 mới vào uptrend',vung:['Đáy 10','Xác nhận 12.7'],video:'https://www.youtube.com/shorts/99elSc-MAR8'},
+ {ma:'CTS',ngay:'14/12',he:'smc',h:'Bắt đáy quanh 15.5, phải có dừng lỗ',vung:['Vùng 15.5'],video:'https://www.youtube.com/shorts/99elSc-MAR8'},
+ {ma:'HHV',ngay:'14/12',he:'trend',h:'Mạnh nhất nhóm đầu tư công, đi theo trend',vung:['Dẫn sóng'],video:'https://www.youtube.com/shorts/GAFakjf2ELE'},
+ {ma:'VND',ngay:'13/12',he:'smc',h:'Chờ 11.5 bắt đáy, hoặc vượt MA20/50/100 rồi tích lũy mới đánh trend',vung:['Đáy 11.5','Vượt MA100'],video:'https://www.youtube.com/shorts/402GF9HK-Zs'},
+ {ma:'BSI',ngay:'13/12',he:'smc',h:'Chưa đủ điều kiện, chờ vùng bắt đáy',vung:['Chờ vùng'],video:'https://www.youtube.com/shorts/HA5wqAm7TIs'}];
 </script>
 <script>{
 const $=id=>document.getElementById(id);
@@ -169,7 +169,7 @@ const mk=[
 {t:'Nhóm chứng khoán · 14/12',c:'c',h:'Đã vào sóng chưa? SSI về 17, VIX đáy 10',l:['SSI 17','VIX 10 / 12.7','CTS 15.5'],p:'Nhóm vẫn trong xu hướng giảm. VIX vượt 12.7 mới vào uptrend.'},
 {t:'Ngành dẫn dắt',c:'m',h:'Đầu tư công dẫn sóng',l:['HHV mạnh nhất'],p:'Ưu tiên quan sát nhóm đầu tư công khi thị trường hồi.'}];
 document.getElementById('mk').innerHTML=mk.map(m=>`<div class="card"><span class="tag ${m.c}">${m.t}</span><h3>${m.h}</h3><div class="lv">${m.l.map(x=>`<span>${x}</span>`).join('')}</div><p>${m.p}</p></div>`).join('');
-const vd=[['VNINDEX 14/12: đã có đáy chưa? Hồi 1.734 rồi về 1.550','Thị trường'],['BSR 14/12: về 20.5 bắt đáy được không? Mục tiêu hồi 24','Cổ phiếu'],['Nhóm chứng khoán 14/12: đã vào sóng chưa?','Ngành'],['VN30F1M ngày mai: long hay short?','Phái sinh'],['VND có nên mua? Chờ vùng 11.5','Cổ phiếu'],['VIX chưa nên mua? Đợi vùng đáy','Cổ phiếu']];
-document.getElementById('vd').innerHTML=vd.map(v=>`<a href="https://www.youtube.com/@nghiasmc"><div class="card"><span class="tag">${v[1]}</span><h3>${v[0]}</h3><p>Xem video ›</p></div></a>`).join('');
+const vd=[['VNINDEX 14/12: đã có đáy chưa? Hồi 1.734 rồi về 1.550','Thị trường','GAFakjf2ELE'],['BSR 14/12: về 20.5 bắt đáy được không? Mục tiêu hồi 24','Cổ phiếu','x4J_ICL5zzw'],['Nhóm chứng khoán 14/12: đã vào sóng chưa?','Ngành','99elSc-MAR8'],['VN30F1M ngày mai: long hay short?','Phái sinh','YJypT8FAp6M'],['VND có nên mua? Chờ vùng 11.5','Cổ phiếu','402GF9HK-Zs'],['VIX chưa nên mua? Đợi vùng đáy','Cổ phiếu','Gbb_0KcknSc']];
+document.getElementById('vd').innerHTML=vd.map(v=>`<a href="https://www.youtube.com/shorts/${v[2]}" target="_blank" rel="noopener"><div class="card"><span class="tag">${v[1]}</span><h3>${v[0]}</h3><p>Xem video ›</p></div></a>`).join('');
 }</script>
 </body></html>
