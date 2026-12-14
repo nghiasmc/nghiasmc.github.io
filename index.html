@@ -41,6 +41,9 @@ h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 8px}
 .card h3{margin:0;font-size:19px;line-height:1.25}
 .card p{margin:0;color:var(--mut)}
 .lv{display:flex;flex-wrap:wrap;gap:8px}
+.grp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 12px}.grp:first-of-type{margin-top:8px}.gh{margin:0;font-size:20px;display:flex;align-items:center;gap:10px}.gh .tag{font-size:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.g3 .card .btns{margin-top:auto}.g3 .card.e{visibility:hidden}@media(max-width:860px){.g3{grid-template-columns:1fr}.g3 .card.e{display:none}}
+.pg{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}.pg button{min-width:44px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}.pg button:disabled{opacity:.35;cursor:default}
 .lv span{font-size:14px;padding:4px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -96,7 +99,10 @@ footer .w{display:grid;gap:18px}
 <section id="co-phieu"><div class="w">
 <h2>Cổ phiếu mới phân tích</h2>
 <p class="sub">Chọn lọc từ các video mới đăng. Bấm "Xem chart" để mở đúng hệ thống của mã đó.</p>
-<div class="grid" id="newst"></div>
+<div class="grp"><h3 class="gh"><span class="tag m">Hệ thống đánh trend</span>Cổ phiếu theo trend</h3><div class="pg" id="pgT"></div></div>
+<div class="g3" id="nT"></div>
+<div class="grp"><h3 class="gh"><span class="tag c">Hệ thống bắt đáy</span>Cổ phiếu bắt đáy</h3><div class="pg" id="pgS"></div></div>
+<div class="g3" id="nS"></div>
 </div></section>
 
 <section id="thi-truong"><div class="w">
@@ -158,7 +164,9 @@ const NEW=[
 <script>{
 const $=id=>document.getElementById(id);
 $('tdTag').textContent='VNINDEX · nhận định '+TODAY.ngay;$('tdTitle').textContent=TODAY.tieuDe;$('tdSum').textContent=TODAY.tomTat;$('tdLink').href=TODAY.video;$('todayBtn').href=TODAY.video;
-$('newst').innerHTML=NEW.map(x=>`<div class="card"><span class="tag ${x.he=='trend'?'m':'c'}">${x.he=='trend'?'Hệ thống đánh trend':'Hệ thống bắt đáy'} · ${x.ngay}</span><h3>${x.ma}: ${x.h}</h3><div class="lv">${x.vung.map(v=>`<span>${v}</span>`).join('')}</div><div class="btns"><a class="btn p" href="chart.html?s=${x.ma}&m=${x.he}">Xem chart</a><a class="btn" href="${x.video||'https://www.youtube.com/@nghiasmc/videos'}" target="_blank" rel="noopener">Xem video</a></div></div>`).join('');
+const CARD=x=>`<div class="card"><span class="tag ${x.he=='trend'?'m':'c'}">Video ${x.ngay}</span><h3>${x.ma}: ${x.h}</h3><div class="lv">${x.vung.map(v=>`<span>${v}</span>`).join('')}</div><div class="btns"><a class="btn p" href="chart.html?s=${x.ma}&m=${x.he}">Xem chart</a><a class="btn" href="${x.video||'https://www.youtube.com/@nghiasmc/videos'}" target="_blank" rel="noopener">Xem video</a></div></div>`;
+const PER=3,PG={};function show(he,id,pid,p){const L=NEW.filter(x=>x.he==he),n=Math.max(1,Math.ceil(L.length/PER));p=Math.max(0,Math.min(n-1,p));PG[he]=p;const a=L.slice(p*PER,p*PER+PER);let h=a.map(CARD).join('');for(let k=a.length;k<PER&&n>1;k++)h+='<div class="card e"></div>';$(id).innerHTML=h||'<p class="sub">Chưa có mã.</p>';$(pid).innerHTML=n>1?`<button type="button" aria-label="Trang trước" ${p==0?'disabled':''}>‹</button><span>Trang ${p+1}/${n}</span><button type="button" aria-label="Trang sau" ${p==n-1?'disabled':''}>›</button>`:'';const b=$(pid).querySelectorAll('button');if(b[0]){b[0].onclick=()=>show(he,id,pid,p-1);b[1].onclick=()=>show(he,id,pid,p+1)}}
+show('trend','nT','pgT',0);show('smc','nS','pgS',0);
 const box=$('cv');try{const ch=LightweightCharts.createChart(box,{autoSize:true,layout:{background:{color:'transparent'},textColor:'#5d606b',fontFamily:'Inter, system-ui, sans-serif'},grid:{vertLines:{visible:false},horzLines:{color:'#f0f3fa'}},rightPriceScale:{borderVisible:false},timeScale:{borderVisible:false},handleScroll:false,handleScale:false,crosshair:{mode:0}});
 const lv=TODAY.vung.map(x=>x[0]),cs=ch.addCandlestickSeries({upColor:'#089981',downColor:'#f23645',borderVisible:false,wickUpColor:'#089981',wickDownColor:'#f23645',autoscaleInfoProvider:o=>{const r=o();if(r&&lv.length){r.priceRange.minValue=Math.min(r.priceRange.minValue,...lv)*0.99;r.priceRange.maxValue=Math.max(r.priceRange.maxValue,...lv)*1.01}return r}});
 for(const [v,t,c] of TODAY.vung)cs.createPriceLine({price:v,color:c,lineWidth:2,lineStyle:2,axisLabelVisible:true,title:t});
