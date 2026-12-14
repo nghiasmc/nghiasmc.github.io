@@ -218,7 +218,7 @@ const cs=ch.addCandlestickSeries({upColor:'#22c55e',downColor:'#facc15',borderVi
 const vs=ch.addHistogramSeries({priceFormat:{type:'volume'},priceScaleId:'v',lastValueVisible:false,priceLineVisible:false});ch.priceScale('v').applyOptions({scaleMargins:{top:.82,bottom:0}});
 const LS=(c,w,st)=>ch.addLineSeries({color:c,lineWidth:w||1,lineStyle:st||0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
 const mas=[[20,LS('#38bdf8')],[50,LS('#e6f4ec')],[200,LS('#f472b6')]],nwU=LS('#22c55e',1,2),nwD=LS('#f87171',1,2),icC=LS('#60a5fa'),icB=LS('#dc2626');
-const pane=(id,h)=>{const c=LightweightCharts.createChart($(id),{...base,timeScale:{...base.timeScale,visible:false},rightPriceScale:{...base.rightPriceScale,scaleMargins:{top:.1,bottom:.05}}});return c};
+const pane=(id,h)=>{const c=LightweightCharts.createChart($(id),{...base,handleScroll:false,handleScale:false,timeScale:{...base.timeScale,visible:false},rightPriceScale:{...base.rightPriceScale,scaleMargins:{top:.1,bottom:.05}}});return c};
 const pm=pane('pm'),pw=pane('pw'),pd=pane('pd');
 const H=(c,col)=>c.addHistogramSeries({color:col,priceLineVisible:false,lastValueVisible:false});
 const mR=H(pm,'#22c55e'),mH=H(pm,'#facc15'),mB=H(pm,'#ef4444'),mA=pm.addLineSeries({color:'#a855f7',lineWidth:2,priceLineVisible:false,lastValueVisible:false});
@@ -235,7 +235,7 @@ for(const m of R.msb){const a=X(m[0]),b=X(m[1]),y=Y(m[2]);if([a,b,y].some(v=>v==
 for(const o of R.boxes){const a=X(o.left),b=Math.min(X(o.right)??W,W),t=Y(o.top),u=Y(o.bottom);if([a,t,u].some(v=>v==null))continue;const col=o.bull?'#22c55e':'#f87171';h+='<rect x="'+a+'" y="'+t+'" width="'+Math.max(2,b-a)+'" height="'+Math.max(2,u-t)+'" fill="'+col+'" fill-opacity=".22" stroke="'+col+'" stroke-opacity=".6"/><text x="'+(b-4)+'" y="'+(t+(u-t)/2+4)+'" fill="'+col+'" font-size="12" font-weight="700" text-anchor="end">'+o.text+'</text>'}}
 svg.innerHTML=h};
 let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};new ResizeObserver(later).observe(box);
-let sync=false;const all=[ch,pm,pw,pd];for(const c of all)c.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(sync||!r)return;sync=true;for(const o of all)if(o!==c)o.timeScale().setVisibleLogicalRange(r);sync=false;later()});
+ch.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(!r)return;for(const o of [pm,pw,pd])o.timeScale().setVisibleLogicalRange(r);later()});
 const keyF=()=>tf[1]=='D'?(t=>{const d=new Date((t+25200)*1000);return d.getUTCFullYear()*12+d.getUTCMonth()}):(t=>Math.floor((t+25200)/86400));
 const piv=()=>{for(const l of PL)cs.removePriceLine(l);PL=[];if(mode!='smc'||K.length<5)return;const key=keyF(),last=key(K.at(-1).time);let st=K.length;while(st>0&&key(K[st-1].time)===last)st--;if(!st)return;const pk=key(K[st-1].time);let ps=st;while(ps>0&&key(K[ps-1].time)===pk)ps--;const g=K.slice(ps,st),Hh=Math.max(...g.map(x=>x.high)),Lo=Math.min(...g.map(x=>x.low)),P=(Hh+Lo+g.at(-1).close)/3,r=Hh-Lo;
 for(const [n,v] of [['P',P],['R1',2*P-Lo],['S1',2*P-Hh],['R2',P+r],['S2',P-r]])PL.push(cs.createPriceLine({price:v,color:n=='P'?'#e6f4ec':n[0]=='R'?'#22c55e':'#f87171',lineWidth:n=='P'?2:1,lineStyle:2,axisLabelVisible:true,title:n}))};
@@ -244,7 +244,7 @@ const apply=()=>{const sm=mode=='smc';for(const [,s] of mas)s.applyOptions({visi
 $('pmw').hidden=!sm;$('pww').hidden=sm;$('pdw').hidden=sm;note.textContent=MD[mode][1];piv();
 const mk=[];if(sm&&R0.nw)for(const [i,d] of R0.nw.mk)mk.push({time:T(K[i].time),position:d=='up'?'belowBar':'aboveBar',color:d=='up'?'#22c55e':'#f87171',shape:d=='up'?'arrowUp':'arrowDown',text:d=='up'?'NW':''});
 if(!sm){const a=MA[20],b=MA[50];for(let i=51;i<K.length;i++){if(a[i-1]<=b[i-1]&&a[i]>b[i])mk.push({time:T(K[i].time),position:'belowBar',color:'#22c55e',shape:'arrowUp',text:'Trend tăng'});if(a[i-1]>=b[i-1]&&a[i]<b[i])mk.push({time:T(K[i].time),position:'aboveBar',color:'#f87171',shape:'arrowDown',text:'Trend giảm'})}}
-cs.setMarkers(mk);const r=ch.timeScale().getVisibleLogicalRange();if(r)for(const o of [pm,pw,pd])o.timeScale().setVisibleLogicalRange(r);later()};
+cs.setMarkers(mk);requestAnimationFrame(()=>{const r=ch.timeScale().getVisibleLogicalRange();if(r)for(const o of [pm,pw,pd])o.timeScale().setVisibleLogicalRange(r)});later()};
 let R0={},MA={};
 const load=async keep=>{if(busy)return;busy=true;if(!keep)info.textContent='Đang tải '+sym+' '+tf[0]+'...';try{const to=Math.floor(Date.now()/1000),from=to-86400*tf[2];const d=await (await fetch('https://dchart-api.vndirect.com.vn/dchart/history?resolution='+tf[1]+'&symbol='+sym+'&from='+from+'&to='+to)).json();if(d.s!=='ok'||!d.t.length)throw 0;
 const rng=ch.timeScale().getVisibleLogicalRange();K=d.t.map((t,i)=>({time:t,open:d.o[i],high:d.h[i],low:d.l[i],close:d.c[i],v:d.v[i]}));
@@ -255,7 +255,7 @@ const m=mcdx(K);mR.setData(K.map(k=>({time:T(k.time),value:20})));mH.setData(K.m
 const w=wavetrend(K);ln(w1,w.w1);ln(w2,w.w2);ln(wD,w.w1.map((x,i)=>x-w.w2[i]));const wm=[];for(let i=1;i<K.length;i++){if(w.w1[i-1]<=w.w2[i-1]&&w.w1[i]>w.w2[i])wm.push({time:T(K[i].time),position:'belowBar',color:'#22c55e',shape:'arrowUp'});if(w.w1[i-1]>=w.w2[i-1]&&w.w1[i]<w.w2[i])wm.push({time:T(K[i].time),position:'aboveBar',color:'#f87171',shape:'arrowDown'})}w1.setMarkers(wm.slice(-60));
 const e=de(K);dC.setData(K.map((k,i)=>i&&Number.isFinite(e[i-1])&&Number.isFinite(e[i])?{time:T(k.time),open:e[i-1],close:e[i],high:Math.max(e[i-1],e[i]),low:Math.min(e[i-1],e[i])}:{time:T(k.time)}));
 if(keep&&rng)ch.timeScale().setVisibleLogicalRange(rng);else ch.timeScale().setVisibleLogicalRange({from:K.length-(tf[1]=='D'?180:150),to:K.length+12});apply();
-const L=K.at(-1),P=K.at(-2),pc=(L.close-P.close)/P.close*100,tm=new Date((L.time+25200)*1000);info.textContent=sym+' '+tf[0]+'  '+fmt(L.close)+'  ('+(pc>=0?'+':'')+pc.toFixed(2)+'%)  ·  cập nhật '+tm.getUTCHours()+':'+String(tm.getUTCMinutes()).padStart(2,'0')+' '+tm.getUTCDate()+'/'+(tm.getUTCMonth()+1)}catch(x){if(!keep)info.textContent='Chưa tải được dữ liệu '+sym+' '+tf[0]+', thử lại sau.'}busy=false};
+const L=K.at(-1),P=K.at(-2),pc=(L.close-P.close)/P.close*100,tm=new Date((L.time+25200)*1000);info.textContent=sym+' '+tf[0]+'  '+fmt(L.close)+'  ('+(pc>=0?'+':'')+pc.toFixed(2)+'%)  ·  cập nhật '+(tf[1]=='D'?'':tm.getUTCHours()+':'+String(tm.getUTCMinutes()).padStart(2,'0')+' ')+tm.getUTCDate()+'/'+(tm.getUTCMonth()+1)}catch(x){if(!keep)info.textContent='Chưa tải được dữ liệu '+sym+' '+tf[0]+', thử lại sau.'}busy=false};
 const pick=(el,f)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of el.children)x.setAttribute('aria-pressed',x==b);f(b.dataset.v)});
 pick(bar,v=>{sym=v;load()});pick(tfb,v=>{tf=TF.find(t=>t[0]==v);load()});pick(tg,v=>{mode=v;apply()});
 setInterval(()=>{const n=new Date(Date.now()+25200000),d=n.getUTCDay(),m=n.getUTCHours()*60+n.getUTCMinutes();if(d>0&&d<6&&m>=540&&m<=905&&!document.hidden)load(true)},30000);
