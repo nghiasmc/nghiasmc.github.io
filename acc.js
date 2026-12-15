@@ -67,4 +67,6 @@ export const openLogin=()=>show('in');
 window.nsmcLogin=()=>show('up');
 
 ui();
-onAuthStateChanged(auth,async u=>{if(u&&!u.emailVerified){try{await u.reload();if(u.emailVerified)await u.getIdToken(true)}catch(e){}}st.user=u;st.prof=null;st.adm=!!(u&&u.uid===ADMIN_UID);if(u)await loadProf(u);paint();fire()});
+let pT=0;const ping=()=>{const u=st.user;if(!u||!st.prof||document.visibilityState!=='visible'||Date.now()-pT<110000)return;pT=Date.now();updateDoc(doc(db,'users',u.uid),{lastSeen:serverTimestamp()}).catch(()=>{})};
+setInterval(ping,120000);document.addEventListener('visibilitychange',ping);
+onAuthStateChanged(auth,async u=>{if(u&&!u.emailVerified){try{await u.reload();if(u.emailVerified)await u.getIdToken(true)}catch(e){}}st.user=u;st.prof=null;st.adm=!!(u&&u.uid===ADMIN_UID);if(u)await loadProf(u);pT=0;paint();fire();ping()});

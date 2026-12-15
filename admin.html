@@ -37,7 +37,7 @@ h1{font-size:22px;margin:6px 0 4px}
 <h1>Quản lý tài khoản khách</h1>
 <p class="sub" id="sub">Đang kiểm tra đăng nhập...</p>
 <div class="bar" id="bar" hidden>
-<button data-f="w" class="on">Chờ duyệt</button><button data-f="ok">Đã duyệt</button><button data-f="all">Tất cả</button><button data-f="todo">Chưa hỏi thăm</button>
+<button data-f="all" class="on">Tất cả</button><button data-f="on">🟢 Đang online</button><button data-f="w">Chờ duyệt</button><button data-f="ok">Đã duyệt</button><button data-f="todo">Chưa hỏi thăm</button>
 <input id="q" placeholder="Tìm tên, số điện thoại, email">
 <button id="rl">↻ Tải lại</button><button id="csv">⬇ Tải Excel</button>
 </div>
@@ -46,19 +46,21 @@ h1{font-size:22px;margin:6px 0 4px}
 <script type="module">
 import {auth,listUsers,setApproved,removeUser,openLogin,listCrm,updCrm} from './acc.js';
 const $=s=>document.querySelector(s),out=$('#out');
-let U=[],F='w';
+let U=[],F='all';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dt=t=>{try{const d=t&&t.toDate?t.toDate():null;return d?d.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):''}catch(e){return ''}};
+const ls=u=>u.lastSeen&&u.lastSeen.toMillis?u.lastSeen.toMillis():0,onl=u=>Date.now()-ls(u)<300000;
 const zalo=p=>{const d=String(p||'').replace(/\D/g,'');return d?'https://zalo.me/'+(d.startsWith('84')?'0'+d.slice(2):d):''};
 function draw(){
  const q=$('#q').value.trim().toLowerCase();
- const L=U.filter(u=>(F==='all'||(F==='todo'?!u.contacted:(F==='ok')===!!u.approved))&&(!q||[u.name,u.phone,u.email,u.note].join(' ').toLowerCase().includes(q)));
+ const L=U.filter(u=>(F==='all'||(F==='on'?onl(u):F==='todo'?!u.contacted:(F==='ok')===!!u.approved))&&(!q||[u.name,u.phone,u.email,u.note].join(' ').toLowerCase().includes(q)));
  const nw=U.filter(u=>!u.approved).length;
- $('#sub').textContent=`${U.length} tài khoản, ${nw} đang chờ duyệt.`;
+ $('#sub').textContent=`${U.length} tài khoản · ${U.filter(onl).length} đang online · ${nw} chờ duyệt.`;
  if(!L.length){out.innerHTML='<div class="msg">Chưa có tài khoản nào trong mục này.</div>';return}
- out.innerHTML='<div class="list">'+L.map(u=>{const z=zalo(u.phone);return `<div class="u"><div class="i"><b>${esc(u.name||'(chưa có tên)')}</b> <span class="tag ${u.approved?'ok':'w'}">${u.approved?'Đã duyệt':'Chờ duyệt'}</span>
+ out.innerHTML='<div class="list">'+L.map(u=>{const z=zalo(u.phone);return `<div class="u"><div class="i"><b>${esc(u.name||'(chưa có tên)')}</b> <span class="tag ${u.approved?'ok':'w'}">${u.approved?'Đã duyệt':'Chờ duyệt'}</span> ${onl(u)?'<span class="tag ok">🟢 Đang online</span>':''}
 <small>📞 ${u.phone?esc(u.phone)+(z?` · <a href="${z}" target="_blank" rel="noopener">Nhắn Zalo</a>`:''):'(chưa có SĐT)'}</small>
-<small>✉️ ${esc(u.email)} · ${u.provider==='google.com'?'Google':'Email'} · ${esc(dt(u.createdAt))}</small></div>
+<small>✉️ ${esc(u.email)} · ${u.provider==='google.com'?'Google':'Email'} · đăng ký ${esc(dt(u.createdAt))}</small>
+<small>🕒 Vào lần cuối: ${ls(u)?esc(dt(u.lastSeen)):'chưa ghi nhận'}</small></div>
 ${u.approved?`<button class="un" data-a="un" data-id="${esc(u.id)}">Bỏ duyệt</button>`:`<button class="ap" data-a="ap" data-id="${esc(u.id)}">✓ Duyệt</button>`}
 <label class="ck"><input type="checkbox" data-c="${esc(u.id)}" ${u.contacted?'checked':''}> Đã hỏi thăm</label>
 <button class="rm" data-a="rm" data-id="${esc(u.id)}">Xoá</button>
@@ -71,11 +73,11 @@ out.addEventListener('click',async e=>{const b=e.target.closest('button[data-a]'
 $('#bar').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;F=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));draw()});
 $('#q').addEventListener('input',draw);
 out.addEventListener('change',async e=>{const t=e.target;try{if(t.dataset.c){const u=U.find(x=>x.id===t.dataset.c);await updCrm(u.id,{contacted:t.checked});u.contacted=t.checked}else if(t.dataset.n){const u=U.find(x=>x.id===t.dataset.n);const v=t.value.slice(0,1000);await updCrm(u.id,{note:v});u.note=v;t.classList.add('sv');setTimeout(()=>t.classList.remove('sv'),1200)}}catch(err){alert('Lỗi lưu: '+err.message)}});
-$('#csv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[['Họ tên','SĐT/Zalo','Email','Ngày đăng ký','Đã duyệt','Đã hỏi thăm','Ghi chú']].concat(U.map(u=>[u.name,u.phone,u.email,dt(u.createdAt),u.approved?'Có':'',u.contacted?'Có':'',u.note]));const b=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='khach-nghiasmc-'+new Date().toISOString().slice(0,10)+'.csv';a.click()});$('#rl').addEventListener('click',load);
+$('#csv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[['Họ tên','SĐT/Zalo','Email','Ngày đăng ký','Vào lần cuối','Đã duyệt','Đã hỏi thăm','Ghi chú']].concat(U.map(u=>[u.name,u.phone,u.email,dt(u.createdAt),dt(u.lastSeen),u.approved?'Có':'',u.contacted?'Có':'',u.note]));const b=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='khach-nghiasmc-'+new Date().toISOString().slice(0,10)+'.csv';a.click()});$('#rl').addEventListener('click',load);
 const onA=a=>{
  if(!a.user){$('#bar').hidden=true;$('#sub').textContent='Anh đăng nhập bằng tài khoản quản trị để xem danh sách khách.';out.innerHTML='<div class="msg"><button class="ap" id="lg" style="font:700 15px system-ui;padding:9px 16px;border:0;border-radius:8px;background:#16a34a;color:#fff;cursor:pointer">Đăng nhập</button></div>';$('#lg').onclick=openLogin;return}
  if(!a.admin){$('#bar').hidden=true;$('#sub').textContent='Tài khoản này không có quyền quản trị.';out.innerHTML='';return}
- $('#bar').hidden=false;load()};
+ $('#bar').hidden=false;load();if(!window._rf)window._rf=setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement.matches('textarea,input'))load()},60000)};
 document.addEventListener('nsmc-access',e=>onA(e.detail));if(window.nsmcAccess)onA(window.nsmcAccess);
 </script>
 </body>
