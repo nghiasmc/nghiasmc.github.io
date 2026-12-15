@@ -1,6 +1,6 @@
 /* Nghĩa SMC Invest - tài khoản khách (Firebase Auth + Firestore). Dùng chung cho index.html, chart.html, admin.html */
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,updateProfile,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,updateProfile,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,query,orderBy,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 /* ==== CẤU HÌNH ==== */
@@ -10,7 +10,7 @@ export const ADMIN_H='77c083c68ffd8cff77b77d136200c72d743431cb88dd95334c645b1a15
 /* Công tắc: FREE_FULL=true = ai cũng xem full. NEED_APPROVAL=true = khách phải được DUYỆT mới xem full (false = chỉ cần có tài khoản). */
 export const FREE_FULL=false;
 export const NEED_APPROVAL=false;
-const ADMIN_PAGE=/admin\.html$/.test(location.pathname);
+const ADMIN_PAGE=false; /* bỏ đăng nhập Google theo yêu cầu */
 
 const app=initializeApp(FB),auth=getAuth(app),db=getFirestore(app);
 export {auth,db};
@@ -46,7 +46,7 @@ const B=M.querySelector('.accb2'),er=B.querySelector('.acce');
 B.querySelectorAll('.acct button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 const gb=B.querySelector('.accg');if(gb)gb.onclick=async()=>{er.textContent='';try{const r=await signInWithPopup(auth,new GoogleAuthProvider());const p=await loadProf(r.user);if(!p||!p.phone)return form2(r.user);M.hidden=true}catch(e){er.textContent=msg(e)}};
 const fp=B.querySelector('[data-fp]');if(fp)fp.onclick=async()=>{const em=B.querySelector('[name=email]').value.trim();if(!em){er.textContent='Nhập email rồi bấm Quên mật khẩu.';return}try{await sendPasswordResetEmail(auth,em);er.style.color='#15803d';er.textContent='Đã gửi email đặt lại mật khẩu, vui lòng kiểm tra hộp thư.'}catch(e){er.textContent=msg(e)}};
-B.querySelector('form').onsubmit=async e=>{e.preventDefault();er.textContent='';const f=e.target,sb=f.querySelector('.accp');sb.disabled=true;try{const em=f.email.value.trim(),pw=f.pw.value;if(up){const nm=f.name.value.trim(),ph=f.phone.value.trim();const r=await createUserWithEmailAndPassword(auth,em,pw);await updateProfile(r.user,{displayName:nm});await saveProf(r.user,nm,ph);done()}else{await signInWithEmailAndPassword(auth,em,pw);M.hidden=true}}catch(x){er.textContent=msg(x)}sb.disabled=false}};
+B.querySelector('form').onsubmit=async e=>{e.preventDefault();er.textContent='';const f=e.target,sb=f.querySelector('.accp');sb.disabled=true;try{const em=f.email.value.trim(),pw=f.pw.value;if(up){const nm=f.name.value.trim(),ph=f.phone.value.trim();const r=await createUserWithEmailAndPassword(auth,em,pw);await updateProfile(r.user,{displayName:nm});sendEmailVerification(r.user).catch(()=>{});await saveProf(r.user,nm,ph);done()}else{await signInWithEmailAndPassword(auth,em,pw);M.hidden=true}}catch(x){er.textContent=msg(x)}sb.disabled=false}};
 const form2=u=>{body('<h3>Hoàn tất tài khoản</h3><p class="s">Anh/chị điền thêm tên và số Zalo để Nghĩa SMC Invest liên hệ.</p><form class="accf"><label>Họ và tên</label><input name="name" maxlength="80" required value="'+esc(u.displayName||'')+'"><label>Số điện thoại / Zalo</label><input name="phone" maxlength="20" required inputmode="tel"><button class="accp" type="submit">Lưu</button><div class="acce"></div></form>');
 const f=M.querySelector('form');f.onsubmit=async e=>{e.preventDefault();try{await saveProf(u,f.name.value.trim(),f.phone.value.trim());done()}catch(x){f.querySelector('.acce').textContent=msg(x)}}};
 const done=()=>body('<h3>Đã tạo tài khoản ✓</h3><p class="s">Cảm ơn anh/chị đã đăng ký. Giờ anh/chị xem được chart kỹ thuật đầy đủ: chỉ báo động lượng và dữ liệu mới nhất.</p><button class="accp" type="button" onclick="this.closest(\'.accm\').hidden=true">Xem chart</button>');
@@ -66,4 +66,4 @@ export const openLogin=()=>show('in');
 window.nsmcLogin=()=>show('up');
 
 ui();
-onAuthStateChanged(auth,async u=>{st.user=u;st.prof=null;st.adm=!!(u&&u.email&&u.emailVerified&&await sha(u.email.toLowerCase())===ADMIN_H);if(u)await loadProf(u);paint();fire()});
+onAuthStateChanged(auth,async u=>{if(u&&!u.emailVerified){try{await u.reload();if(u.emailVerified)await u.getIdToken(true)}catch(e){}}st.user=u;st.prof=null;st.adm=!!(u&&u.email&&u.emailVerified&&await sha(u.email.toLowerCase())===ADMIN_H);if(u)await loadProf(u);paint();fire()});
