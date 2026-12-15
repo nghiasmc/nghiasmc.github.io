@@ -38,6 +38,7 @@ let M,btn;
 const ui=()=>{const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
 btn=document.createElement('button');btn.type='button';btn.className='accb';btn.textContent='👤 Đăng nhập';btn.onclick=()=>st.user?show('me'):show('in');
 const nw=document.querySelector('nav .w');const ib=document.getElementById('instb');if(nw){if(ib&&ib.parentElement===nw){nw.insertBefore(btn,ib);btn.style.marginLeft='auto';ib.style.marginLeft='8px'}else{btn.style.marginLeft='auto';nw.appendChild(btn)}}
+if(nw){const tb=document.createElement('button');tb.type='button';tb.className='thb';const L=()=>{const d=document.documentElement.classList.contains('dark');tb.innerHTML=d?'☀<span> Nền sáng</span>':'🌙<span> Nền tối</span>';tb.title=d?'Chuyển sang nền sáng':'Chuyển sang nền tối'};L();tb.onclick=()=>{const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('nsmc_dark',d?'1':'0')}catch(e){}L()};nw.insertBefore(tb,btn);tb.style.marginLeft='auto';btn.style.marginLeft='8px'}
 M=document.createElement('div');M.className='accm';M.hidden=true;M.innerHTML='<div><button type="button" class="accx" aria-label="Đóng">×</button><div class="accb2"></div></div>';document.body.appendChild(M);
 M.querySelector('.accx').onclick=()=>M.hidden=true;M.onclick=e=>{if(e.target===M)M.hidden=true}};
 const body=h=>{M.querySelector('.accb2').innerHTML=h;M.hidden=false};
