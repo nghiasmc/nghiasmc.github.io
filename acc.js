@@ -59,6 +59,9 @@ const paint=()=>{if(!btn)return;if(st.user){const n=(st.prof&&st.prof.name)||st.
 export const listUsers=async()=>(await getDocs(query(collection(db,'users'),orderBy('createdAt','desc')))).docs.map(d=>({id:d.id,...d.data()}));
 export const setApproved=(id,v)=>updateDoc(doc(db,'users',id),{approved:v});
 export const removeUser=id=>deleteDoc(doc(db,'users',id));
+/* Ghi chú chăm sóc khách: collection crm chỉ quản trị đọc/ghi (khách không xem được) */
+export const listCrm=async()=>Object.fromEntries((await getDocs(collection(db,'crm'))).docs.map(d=>[d.id,d.data()]));
+export const updCrm=(id,d)=>setDoc(doc(db,'crm',id),d,{merge:true});
 export const openLogin=()=>show('in');
 window.nsmcLogin=()=>show('up');
 
