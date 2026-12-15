@@ -7,15 +7,17 @@ import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,qu
 const FB={apiKey:'AIzaSyBLCuu0FqLqkjQWdapBYQXJyR9WsUDP7ss',authDomain:'nghiasmc.firebaseapp.com',projectId:'nghiasmc',appId:'1:808962888380:web:11ddacb65e948ff573f6b9'};
 /* Email quản trị chỉ lưu dạng mã băm SHA-256 (không lộ email). Quyền thật nằm ở luật Firestore. */
 export const ADMIN_H='77c083c68ffd8cff77b77d136200c72d743431cb88dd95334c645b1a152469b8';
-/* Công tắc: true = ai cũng xem full chart (hiện tại). Đổi thành false để chỉ khách ĐÃ DUYỆT mới xem full. */
-export const FREE_FULL=true;
+/* Công tắc: FREE_FULL=true = ai cũng xem full. NEED_APPROVAL=true = khách phải được DUYỆT mới xem full (false = chỉ cần có tài khoản). */
+export const FREE_FULL=false;
+export const NEED_APPROVAL=false;
+const ADMIN_PAGE=/admin\.html$/.test(location.pathname);
 
 const app=initializeApp(FB),auth=getAuth(app),db=getFirestore(app);
 export {auth,db};
 const st={user:null,prof:null,adm:false};
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const isAdmin=u=>!!u&&u===st.user&&st.adm;
-const fire=()=>{const full=FREE_FULL||isAdmin(st.user)||!!(st.prof&&st.prof.approved);window.nsmcAccess={user:st.user,prof:st.prof,admin:isAdmin(st.user),full};document.dispatchEvent(new CustomEvent('nsmc-access',{detail:window.nsmcAccess}))};
+const fire=()=>{const full=FREE_FULL||isAdmin(st.user)||!!(st.user&&st.prof&&(!NEED_APPROVAL||st.prof.approved));window.nsmcAccess={user:st.user,prof:st.prof,admin:isAdmin(st.user),full};document.dispatchEvent(new CustomEvent('nsmc-access',{detail:window.nsmcAccess}))};
 
 /* ==== GIAO DIỆN ==== */
 const css=`.accb{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid #d1d5db;border-radius:999px;background:#fff;color:#131722;font:600 14px "Be Vietnam Pro",system-ui,sans-serif;padding:7px 12px;cursor:pointer;white-space:nowrap}.accb:hover{border-color:#16a34a;color:#16a34a}.accb i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#16a34a;color:#fff;font-size:12px}
@@ -39,15 +41,15 @@ M=document.createElement('div');M.className='accm';M.hidden=true;M.innerHTML='<d
 M.querySelector('.accx').onclick=()=>M.hidden=true;M.onclick=e=>{if(e.target===M)M.hidden=true}};
 const body=h=>{M.querySelector('.accb2').innerHTML=h;M.hidden=false};
 const show=v=>{if(v=='me')return me();const up=v=='up';
-body('<h3>'+(up?'Tạo tài khoản':'Đăng nhập')+'</h3><p class="s">Tài khoản Nghĩa SMC Invest để xem đầy đủ chart kỹ thuật và chỉ báo.</p><div class="acct"><button type="button" data-v="in" class="'+(up?'':'on')+'">Đăng nhập</button><button type="button" data-v="up" class="'+(up?'on':'')+'">Tạo tài khoản</button></div><button type="button" class="accg">'+G+'Tiếp tục với Google</button><div class="accor">hoặc dùng email</div><form class="accf">'+(up?'<label>Họ và tên</label><input name="name" maxlength="80" required autocomplete="name"><label>Số điện thoại / Zalo</label><input name="phone" maxlength="20" required inputmode="tel" autocomplete="tel">':'')+'<label>Email</label><input name="email" type="email" required autocomplete="email"><label>Mật khẩu</label><input name="pw" type="password" required minlength="6" autocomplete="'+(up?'new-password':'current-password')+'"><button class="accp" type="submit">'+(up?'Tạo tài khoản':'Đăng nhập')+'</button><div class="acce"></div></form>'+(up?'':'<button type="button" class="accl" data-fp>Quên mật khẩu?</button>'));
+body('<h3>'+(up?'Tạo tài khoản':'Đăng nhập')+'</h3><p class="s">Tạo tài khoản miễn phí để xem chart kỹ thuật đầy đủ: chỉ báo động lượng và dữ liệu mới nhất.</p><div class="acct"><button type="button" data-v="in" class="'+(up?'':'on')+'">Đăng nhập</button><button type="button" data-v="up" class="'+(up?'on':'')+'">Tạo tài khoản</button></div>'+(ADMIN_PAGE?'<button type="button" class="accg">'+G+'Tiếp tục với Google</button><div class="accor">hoặc dùng email</div>':'')+'<form class="accf">'+(up?'<label>Họ và tên</label><input name="name" maxlength="80" required autocomplete="name"><label>Số điện thoại / Zalo</label><input name="phone" maxlength="20" required inputmode="tel" autocomplete="tel">':'')+'<label>Email</label><input name="email" type="email" required autocomplete="email"><label>Mật khẩu</label><input name="pw" type="password" required minlength="6" autocomplete="'+(up?'new-password':'current-password')+'"><button class="accp" type="submit">'+(up?'Tạo tài khoản':'Đăng nhập')+'</button><div class="acce"></div></form>'+(up?'':'<button type="button" class="accl" data-fp>Quên mật khẩu?</button>'));
 const B=M.querySelector('.accb2'),er=B.querySelector('.acce');
 B.querySelectorAll('.acct button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-B.querySelector('.accg').onclick=async()=>{er.textContent='';try{const r=await signInWithPopup(auth,new GoogleAuthProvider());const p=await loadProf(r.user);if(!p||!p.phone)return form2(r.user);M.hidden=true}catch(e){er.textContent=msg(e)}};
+const gb=B.querySelector('.accg');if(gb)gb.onclick=async()=>{er.textContent='';try{const r=await signInWithPopup(auth,new GoogleAuthProvider());const p=await loadProf(r.user);if(!p||!p.phone)return form2(r.user);M.hidden=true}catch(e){er.textContent=msg(e)}};
 const fp=B.querySelector('[data-fp]');if(fp)fp.onclick=async()=>{const em=B.querySelector('[name=email]').value.trim();if(!em){er.textContent='Nhập email rồi bấm Quên mật khẩu.';return}try{await sendPasswordResetEmail(auth,em);er.style.color='#15803d';er.textContent='Đã gửi email đặt lại mật khẩu, vui lòng kiểm tra hộp thư.'}catch(e){er.textContent=msg(e)}};
 B.querySelector('form').onsubmit=async e=>{e.preventDefault();er.textContent='';const f=e.target,sb=f.querySelector('.accp');sb.disabled=true;try{const em=f.email.value.trim(),pw=f.pw.value;if(up){const nm=f.name.value.trim(),ph=f.phone.value.trim();const r=await createUserWithEmailAndPassword(auth,em,pw);await updateProfile(r.user,{displayName:nm});await saveProf(r.user,nm,ph);done()}else{await signInWithEmailAndPassword(auth,em,pw);M.hidden=true}}catch(x){er.textContent=msg(x)}sb.disabled=false}};
 const form2=u=>{body('<h3>Hoàn tất tài khoản</h3><p class="s">Anh/chị điền thêm tên và số Zalo để Nghĩa SMC Invest liên hệ.</p><form class="accf"><label>Họ và tên</label><input name="name" maxlength="80" required value="'+esc(u.displayName||'')+'"><label>Số điện thoại / Zalo</label><input name="phone" maxlength="20" required inputmode="tel"><button class="accp" type="submit">Lưu</button><div class="acce"></div></form>');
 const f=M.querySelector('form');f.onsubmit=async e=>{e.preventDefault();try{await saveProf(u,f.name.value.trim(),f.phone.value.trim());done()}catch(x){f.querySelector('.acce').textContent=msg(x)}}};
-const done=()=>body('<h3>Đã tạo tài khoản ✓</h3><p class="s">Cảm ơn anh/chị. Tài khoản đang chờ Nghĩa SMC Invest duyệt. Hiện tại anh/chị vẫn xem đầy đủ chart miễn phí.</p><button class="accp" type="button" onclick="this.closest(\'.accm\').hidden=true">Xem chart</button>');
+const done=()=>body('<h3>Đã tạo tài khoản ✓</h3><p class="s">Cảm ơn anh/chị đã đăng ký. Giờ anh/chị xem được chart kỹ thuật đầy đủ: chỉ báo động lượng và dữ liệu mới nhất.</p><button class="accp" type="button" onclick="this.closest(\'.accm\').hidden=true">Xem chart</button>');
 const me=()=>{const u=st.user,p=st.prof||{};body('<h3>'+esc(p.name||u.displayName||'Tài khoản')+'</h3><p class="s">'+esc(u.email||'')+(p.phone?' · '+esc(p.phone):'')+'</p><p>Trạng thái: '+(isAdmin(u)?'<span class="accst ok">Quản trị</span>':p.approved?'<span class="accst ok">Đã duyệt</span>':'<span class="accst wait">Chờ duyệt</span>')+'</p><div class="accmenu">'+(isAdmin(u)?'<a href="admin.html">⚙️ Quản lý khách</a>':'')+'<a href="chart.html">📈 Xem chart</a><button type="button" class="l" data-out>↩ Đăng xuất</button></div>');M.querySelector('[data-out]').onclick=async()=>{await signOut(auth);M.hidden=true}};
 
 /* ==== DỮ LIỆU ==== */
@@ -58,6 +60,7 @@ export const listUsers=async()=>(await getDocs(query(collection(db,'users'),orde
 export const setApproved=(id,v)=>updateDoc(doc(db,'users',id),{approved:v});
 export const removeUser=id=>deleteDoc(doc(db,'users',id));
 export const openLogin=()=>show('in');
+window.nsmcLogin=()=>show('up');
 
 ui();
 onAuthStateChanged(auth,async u=>{st.user=u;st.prof=null;st.adm=!!(u&&u.email&&u.emailVerified&&await sha(u.email.toLowerCase())===ADMIN_H);if(u)await loadProf(u);paint();fire()});
