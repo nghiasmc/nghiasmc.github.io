@@ -6,6 +6,7 @@ import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,qu
 /* ==== CẤU HÌNH ==== */
 const FB={apiKey:'AIzaSyBLCuu0FqLqkjQWdapBYQXJyR9WsUDP7ss',authDomain:'nghiasmc.firebaseapp.com',projectId:'nghiasmc',appId:'1:808962888380:web:11ddacb65e948ff573f6b9'};
 /* Email quản trị chỉ lưu dạng mã băm SHA-256 (không lộ email). Quyền thật nằm ở luật Firestore. */
+export const ADMIN_UID='oSLAFersw7eh2buQT6PVaZSkegw2';
 export const ADMIN_H='77c083c68ffd8cff77b77d136200c72d743431cb88dd95334c645b1a152469b8';
 /* Công tắc: FREE_FULL=true = ai cũng xem full. NEED_APPROVAL=true = khách phải được DUYỆT mới xem full (false = chỉ cần có tài khoản). */
 export const FREE_FULL=false;
@@ -50,7 +51,7 @@ B.querySelector('form').onsubmit=async e=>{e.preventDefault();er.textContent='';
 const form2=u=>{body('<h3>Hoàn tất tài khoản</h3><p class="s">Anh/chị điền thêm tên và số Zalo để Nghĩa SMC Invest liên hệ.</p><form class="accf"><label>Họ và tên</label><input name="name" maxlength="80" required value="'+esc(u.displayName||'')+'"><label>Số điện thoại / Zalo</label><input name="phone" maxlength="20" required inputmode="tel"><button class="accp" type="submit">Lưu</button><div class="acce"></div></form>');
 const f=M.querySelector('form');f.onsubmit=async e=>{e.preventDefault();try{await saveProf(u,f.name.value.trim(),f.phone.value.trim());done()}catch(x){f.querySelector('.acce').textContent=msg(x)}}};
 const done=()=>body('<h3>Đã tạo tài khoản ✓</h3><p class="s">Cảm ơn anh/chị đã đăng ký. Giờ anh/chị xem được chart kỹ thuật đầy đủ: chỉ báo động lượng và dữ liệu mới nhất.</p><button class="accp" type="button" onclick="this.closest(\'.accm\').hidden=true">Xem chart</button>');
-const me=()=>{const u=st.user,p=st.prof||{};body('<h3>'+esc(p.name||u.displayName||'Tài khoản')+'</h3><p class="s">'+esc(u.email||'')+(p.phone?' · '+esc(p.phone):'')+'</p><p>Trạng thái: '+(isAdmin(u)?'<span class="accst ok">Quản trị</span>':p.approved?'<span class="accst ok">Đã duyệt</span>':'<span class="accst wait">Chờ duyệt</span>')+'</p>'+(u.emailVerified?'':'<p class="s">Email chưa xác minh. <button type="button" class="accl" data-vr style="margin:0">Gửi lại email xác minh</button></p>')+'<div class="accmenu">'+(isAdmin(u)?'<a href="admin.html">⚙️ Quản lý khách</a>':'')+'<a href="chart.html">📈 Xem chart</a><button type="button" class="l" data-out>↩ Đăng xuất</button></div>');const vr=M.querySelector('[data-vr]');if(vr)vr.onclick=async()=>{try{await sendEmailVerification(u);vr.outerHTML='<b style="color:#15803d">Đã gửi, kiểm tra cả mục Spam.</b>'}catch(e){vr.textContent=msg(e)}};M.querySelector('[data-out]').onclick=async()=>{await signOut(auth);M.hidden=true}};
+const me=()=>{const u=st.user,p=st.prof||{};body('<h3>'+esc(p.name||u.displayName||'Tài khoản')+'</h3><p class="s">'+esc(u.email||'')+(p.phone?' · '+esc(p.phone):'')+'</p><p>Trạng thái: '+(isAdmin(u)?'<span class="accst ok">Quản trị</span>':p.approved?'<span class="accst ok">Đã duyệt</span>':'<span class="accst wait">Chờ duyệt</span>')+'</p>'+(u.emailVerified||isAdmin(u)?'':'<p class="s">Email chưa xác minh. <button type="button" class="accl" data-vr style="margin:0">Gửi lại email xác minh</button></p>')+'<div class="accmenu">'+(isAdmin(u)?'<a href="admin.html">⚙️ Quản lý khách</a>':'')+'<a href="chart.html">📈 Xem chart</a><button type="button" class="l" data-out>↩ Đăng xuất</button></div>');const vr=M.querySelector('[data-vr]');if(vr)vr.onclick=async()=>{try{await sendEmailVerification(u);vr.outerHTML='<b style="color:#15803d">Đã gửi, kiểm tra cả mục Spam.</b>'}catch(e){vr.textContent=msg(e)}};M.querySelector('[data-out]').onclick=async()=>{await signOut(auth);M.hidden=true}};
 
 /* ==== DỮ LIỆU ==== */
 const loadProf=async u=>{try{const s=await getDoc(doc(db,'users',u.uid));st.prof=s.exists()?s.data():null}catch(e){st.prof=null}return st.prof};
@@ -66,4 +67,4 @@ export const openLogin=()=>show('in');
 window.nsmcLogin=()=>show('up');
 
 ui();
-onAuthStateChanged(auth,async u=>{if(u&&!u.emailVerified){try{await u.reload();if(u.emailVerified)await u.getIdToken(true)}catch(e){}}st.user=u;st.prof=null;st.adm=!!(u&&u.email&&u.emailVerified&&await sha(u.email.toLowerCase())===ADMIN_H);if(u)await loadProf(u);paint();fire()});
+onAuthStateChanged(auth,async u=>{if(u&&!u.emailVerified){try{await u.reload();if(u.emailVerified)await u.getIdToken(true)}catch(e){}}st.user=u;st.prof=null;st.adm=!!(u&&u.uid===ADMIN_UID);if(u)await loadProf(u);paint();fire()});
