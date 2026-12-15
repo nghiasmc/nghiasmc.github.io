@@ -65,6 +65,7 @@ export const listCrm=async()=>Object.fromEntries((await getDocs(collection(db,'c
 export const updCrm=(id,d)=>setDoc(doc(db,'crm',id),d,{merge:true});
 export const openLogin=()=>show('in');
 window.nsmcLogin=()=>show('up');
+window.nsmcPub={get:async()=>{const s=await getDoc(doc(db,'pub','wl'));return s.exists()?s.data():null},set:d=>setDoc(doc(db,'pub','wl'),d)};document.dispatchEvent(new Event('nsmc-pub'));
 
 ui();
 let pT=0;const ping=()=>{const u=st.user;if(!u||!st.prof||document.visibilityState!=='visible'||Date.now()-pT<110000)return;pT=Date.now();updateDoc(doc(db,'users',u.uid),{lastSeen:serverTimestamp()}).catch(()=>{})};
