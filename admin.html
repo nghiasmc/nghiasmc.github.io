@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản lý khách - Nghĩa SMC Invest</title>
+<style>
+body{margin:0;background:#f5f7fa;color:#131722;font:15px "Be Vietnam Pro",system-ui,sans-serif}
+nav{background:#fff;border-bottom:1px solid #e0e3eb}
+nav .w{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+nav a.lg{font-weight:800;color:#14532d;text-decoration:none;font-size:18px}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:6px 0 4px}
+.sub{color:#555;margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar button,.bar input{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid #cfd4dc;background:#fff;cursor:pointer}
+.bar button.on{background:#14532d;color:#fff;border-color:#14532d}
+.bar input{cursor:text;flex:1;min-width:180px}
+.msg{padding:14px;background:#fff;border:1px solid #e0e3eb;border-radius:10px}
+.list{display:grid;gap:10px}
+.u{background:#fff;border:1px solid #e0e3eb;border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.u .i{flex:1;min-width:220px}
+.u b{font-size:16px}
+.u small{color:#666;display:block;margin-top:2px;word-break:break-all}
+.u a{color:#2962ff}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.w{background:#fff4d6;color:#8a5a00}.tag.ok{background:#dcfce7;color:#166534}
+.u button{font:700 14px inherit;font-family:inherit;padding:7px 12px;border-radius:8px;border:0;cursor:pointer}
+.ap{background:#16a34a;color:#fff}.un{background:#e5e7eb;color:#111}.rm{background:#fee2e2;color:#b91c1c}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="lg" href="/">Nghĩa SMC Invest</a><a href="/chart.html" style="color:#131722;text-decoration:none">Chart KT</a></div></nav>
+<main>
+<h1>Quản lý tài khoản khách</h1>
+<p class="sub" id="sub">Đang kiểm tra đăng nhập...</p>
+<div class="bar" id="bar" hidden>
+<button data-f="w" class="on">Chờ duyệt</button><button data-f="ok">Đã duyệt</button><button data-f="all">Tất cả</button>
+<input id="q" placeholder="Tìm tên, số điện thoại, email">
+<button id="rl">↻ Tải lại</button>
+</div>
+<div id="out"></div>
+</main>
+<script type="module">
+import {auth,listUsers,setApproved,removeUser,openLogin} from './acc.js';
+const $=s=>document.querySelector(s),out=$('#out');
+let U=[],F='w';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt=t=>{try{const d=t&&t.toDate?t.toDate():null;return d?d.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):''}catch(e){return ''}};
+const zalo=p=>{const d=String(p||'').replace(/\D/g,'');return d?'https://zalo.me/'+(d.startsWith('84')?'0'+d.slice(2):d):''};
+function draw(){
+ const q=$('#q').value.trim().toLowerCase();
+ const L=U.filter(u=>(F==='all'||(F==='ok')===!!u.approved)&&(!q||[u.name,u.phone,u.email].join(' ').toLowerCase().includes(q)));
+ const nw=U.filter(u=>!u.approved).length;
+ $('#sub').textContent=`${U.length} tài khoản, ${nw} đang chờ duyệt.`;
+ if(!L.length){out.innerHTML='<div class="msg">Chưa có tài khoản nào trong mục này.</div>';return}
+ out.innerHTML='<div class="list">'+L.map(u=>{const z=zalo(u.phone);return `<div class="u"><div class="i"><b>${esc(u.name||'(chưa có tên)')}</b> <span class="tag ${u.approved?'ok':'w'}">${u.approved?'Đã duyệt':'Chờ duyệt'}</span>
+<small>📞 ${u.phone?esc(u.phone)+(z?` · <a href="${z}" target="_blank" rel="noopener">Nhắn Zalo</a>`:''):'(chưa có SĐT)'}</small>
+<small>✉️ ${esc(u.email)} · ${u.provider==='google.com'?'Google':'Email'} · ${esc(dt(u.createdAt))}</small></div>
+${u.approved?`<button class="un" data-a="un" data-id="${esc(u.id)}">Bỏ duyệt</button>`:`<button class="ap" data-a="ap" data-id="${esc(u.id)}">✓ Duyệt</button>`}
+<button class="rm" data-a="rm" data-id="${esc(u.id)}">Xoá</button></div>`}).join('')+'</div>';
+}
+async function load(){out.innerHTML='<div class="msg">Đang tải danh sách...</div>';try{U=await listUsers();draw()}catch(e){out.innerHTML='<div class="msg">Không tải được danh sách: '+esc(e.message)+'</div>'}}
+out.addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,u=U.find(x=>x.id===id);if(!u)return;
+ if(b.dataset.a==='rm'&&!confirm('Xoá hồ sơ của "'+(u.name||u.email)+'"? Khách sẽ phải đăng ký lại.'))return;
+ b.disabled=true;try{if(b.dataset.a==='rm'){await removeUser(id);U=U.filter(x=>x.id!==id)}else{const v=b.dataset.a==='ap';await setApproved(id,v);u.approved=v}draw()}catch(err){alert('Lỗi: '+err.message);b.disabled=false}});
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;F=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+$('#q').addEventListener('input',draw);$('#rl').addEventListener('click',load);
+const onA=a=>{
+ if(!a.user){$('#bar').hidden=true;$('#sub').textContent='Anh đăng nhập bằng tài khoản quản trị để xem danh sách khách.';out.innerHTML='<div class="msg"><button class="ap" id="lg" style="font:700 15px system-ui;padding:9px 16px;border:0;border-radius:8px;background:#16a34a;color:#fff;cursor:pointer">Đăng nhập</button></div>';$('#lg').onclick=openLogin;return}
+ if(!a.admin){$('#bar').hidden=true;$('#sub').textContent='Tài khoản này không có quyền quản trị.';out.innerHTML='';return}
+ $('#bar').hidden=false;load()};
+document.addEventListener('nsmc-access',e=>onA(e.detail));if(window.nsmcAccess)onA(window.nsmcAccess);
+</script>
+</body>
+</html>
