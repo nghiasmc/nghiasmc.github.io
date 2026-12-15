@@ -4,7 +4,7 @@ const NM={VNINDEX:'Chỉ số VNINDEX',VN30:'Chỉ số VN30',HNX:'Chỉ số HN
 const KM='nsmc_wls',KC='nsmc_wlc',OPEN='nsmc_wlo';
 const $=id=>document.getElementById(id),box=document.querySelector('.tvbox');if(!box)return;
 const ls=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},lw=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let SMC=ls('nsmc_wls_smc',DEF);
+let SMC=[];
 let MINE=ls(KM,null);if(!MINE){const old=ls('nsmc_wl',[]);MINE=old.length?[{n:'List của tôi',s:old}]:[]}
 let C=ls(KC,{g:'smc',n:''});const Q={},names={};
 const adm=()=>!!(window.nsmcAccess&&window.nsmcAccess.admin);
@@ -56,10 +56,10 @@ const fmt=(v,d)=>v==null||isNaN(v)?'':v.toLocaleString('en-US',{minimumFractionD
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const stat=t=>{$('wlst').textContent=t||''};
 function menu(){const it=(g,l)=>`<button type="button" data-g="${g}" data-n="${esc(l.n)}" class="${C.g===g&&C.n===l.n?'on':''}"><span>${esc(l.n)}</span>${C.g===g&&C.n===l.n?'✓':`<small style="color:#9598a1">${l.s.length}</small>`}</button>`;
- $('wlm').innerHTML=(SMC.length||adm()?'<h6>Danh sách Nghĩa SMC</h6>':'')+SMC.map(l=>it('smc',l)).join('')+(adm()?'<button type="button" class="nw" data-new="smc">+ Tạo danh sách Nghĩa SMC</button>':'')+'<h6>Danh sách của tôi</h6>'+MINE.map(l=>it('me',l)).join('')+'<button type="button" class="nw" data-new="me">+ Tạo danh sách của tôi</button>'}
+ $('wlm').innerHTML='<h6>Danh sách của tôi</h6>'+MINE.map(l=>it('me',l)).join('')+'<button type="button" class="nw" data-new="me">+ Tạo danh sách của tôi</button>'}
 function draw(){const L=curL();$('wln').textContent=L.none?'Tạo watchlist':L.n;$('wla').hidden=!canEdit();
  const c=cur(),ll=$('wll'),ed=canEdit();
- if(L.none){ll.innerHTML='<div class="wle">Chưa có danh sách nào. Bấm ô <b>Tạo watchlist ▾</b> ở trên, chọn <b>+ Tạo danh sách</b>, đặt tên rồi thêm mã.</div>';return}
+ if(L.none){ll.innerHTML='<div class="wle">Chưa có danh sách nào. Bấm ô <b>Tạo watchlist ▾</b> ở trên, chọn <b>+ Tạo danh sách của tôi</b>, đặt tên rồi thêm mã.</div>';return}
  if(!L.s.length){ll.innerHTML=`<div class="wle">${ed?'Danh sách trống. Gõ mã vào ô trên rồi bấm "+ Thêm".':'Danh sách này đang được cập nhật.'}</div>`;return}
  ll.innerHTML=L.s.map(s=>{const q=Q[s]||{},d=q.ch==null?'':q.ch>0?'up':q.ch<0?'dn':'eq';
   return `<div class="wlr${s===c?' on':''}" data-s="${esc(s)}">${ed?'<span class="dg" title="Kéo để đổi thứ tự">⠿</span>':'<span class="nd"></span>'}<b>${esc(s)}</b><span class="p">${fmt(q.p,2)}</span><small style="grid-column:2">${esc(names[s]||NM[s]||'')}</small><span class="c ${d}">${q.ch==null?'':(q.ch>0?'+':'')+fmt(q.ch,2)+' / '+(q.ch>0?'+':'')+fmt(q.pc,2)+'%'}</span>${ed?`<button type="button" class="x" data-r="${esc(s)}" title="Bỏ mã khỏi danh sách">✕ bỏ</button>`:''}</div>`}).join('')}
@@ -86,7 +86,7 @@ $('wll').addEventListener('pointerdown',e=>{const h=e.target.closest('.dg');if(!
  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
 const q=$('tvq');if(q)q.addEventListener('submit',()=>setTimeout(draw,50));
 document.addEventListener('nsmc-access',()=>draw());
-let pubDone=false;async function pub(){if(pubDone||!window.nsmcPub)return;pubDone=true;try{const d=await window.nsmcPub.get();if(d&&Array.isArray(d.lists)&&d.lists.length){SMC=d.lists.map(l=>({n:String(l.n),s:(l.s||[]).map(String)}));lw('nsmc_wls_smc',SMC);draw();refresh()}}catch(e){}}
+let pubDone=true;async function pub(){if(pubDone||!window.nsmcPub)return;pubDone=true;try{const d=await window.nsmcPub.get();if(d&&Array.isArray(d.lists)&&d.lists.length){SMC=d.lists.map(l=>({n:String(l.n),s:(l.s||[]).map(String)}));lw('nsmc_wls_smc',SMC);draw();refresh()}}catch(e){}}
 document.addEventListener('nsmc-pub',pub);pub();
 draw();refresh(true);setInterval(()=>{if(document.visibilityState!=='visible')return;const n=new Date(Date.now()+7*3600e3),d=n.getUTCDay(),m=n.getUTCHours()*60+n.getUTCMinutes();if(d>0&&d<6&&m>=540&&m<=905)refresh(true)},30000);
 })();
