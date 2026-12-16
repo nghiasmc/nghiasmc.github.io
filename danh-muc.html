@@ -116,10 +116,10 @@ const pc=n=>n==null||isNaN(n)?'–':(n>0?'+':'')+n.toFixed(2).replace('.',',')+'
 const nums=t=>String(t||'').split(/[;\/|]+/).map(num).filter(x=>x!=null);
 const today=()=>new Date().toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric'});
 const PP={trend:['📈 Danh mục đánh trend','trend'],smc:['🎯 Danh mục bắt đáy','smc']};
-let A=null,S={my:{items:[]},nghia:{items:[]}},P={},PT={},VID={},loaded=false;
+let A=null,S={my:{items:[]},nghia:{items:[]}},P={},PT={},PB={},VID={},loaded=false;
 /* Video mới nhất theo mã: lấy từ danh sách NEW của trang chủ */
 fetch('./index.html',{cache:'no-cache'}).then(r=>r.text()).then(t=>{const m=t.match(/const NEW=(\[[\s\S]*?\}\]);/);if(!m)return;const a=new Function('return '+m[1])(),dk=x=>{if(!x.ngay)return 0;const [d,mo]=x.ngay.split('/').map(Number),n=new Date(),y=n.getFullYear()-(mo>n.getMonth()+2?1:0);return y*10000+mo*100+d};a.sort((x,y)=>dk(y)-dk(x));for(const x of a)if(x.ma&&!VID[x.ma])VID[x.ma]=x.video;if(loaded)draw()}).catch(()=>{});
-const price=async s=>{try{const to=Math.floor(Date.now()/1e3),r=await (await fetch('https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol='+encodeURIComponent(s)+'&from='+(to-25*864e2)+'&to='+to)).json();if(r&&r.c&&r.c.length){P[s]=r.c[r.c.length-1];PT[s]=r.t[r.t.length-1]}}catch(e){}};
+const price=async s=>{try{const to=Math.floor(Date.now()/1e3),r=await (await fetch('https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol='+encodeURIComponent(s)+'&from='+(to-25*864e2)+'&to='+to)).json();if(r&&r.c&&r.c.length){P[s]=r.c[r.c.length-1];PT[s]=r.t[r.t.length-1];PB[s]=r}}catch(e){}};
 const ED=k=>k==='my'||!!(A&&A.admin);
 const FI=id=>{for(const k of ['my','nghia']){const i=S[k].items.find(x=>x.id===id);if(i)return [k,i]}return [null,null]};
 const prices=async()=>{const ss=[...new Set([...S.my.items,...S.nghia.items].filter(i=>!i.dong).map(i=>i.ma))];await Promise.all(ss.map(price));await auto();draw()};
@@ -139,9 +139,14 @@ const notify=(key,txt,bad)=>{if(NS[key])return;NS[key]=Date.now();try{localStora
 const auto=async()=>{const dirty=new Set();
  for(const k of ['my','nghia'])for(const i of S[k].items){if(i.dong||sk(i)!=='nam')continue;const cur=P[i.ma];if(cur==null)continue;
   const who=k==='my'?'Danh mục của tôi':'Danh mục Nghĩa SMC',fin=AUTO==='touch'||barFinal(PT[i.ma]),dd=PT[i.ma]?fdt(PT[i.ma]):today();
+  const pd=(()=>{const b=PB[i.ma],m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(i.ngay||'');if(!b||!m)return null;const bd=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'),td=vnNow().day;
+   for(let j=0;j<b.t.length;j++){const d=new Date((b.t[j]+7*3600)*1e3).toISOString().slice(0,10);if(d<=bd||d>=td)continue;const c=b.c[j];if(i.sl!=null&&c<i.sl)return {h:'lo',c,t:b.t[j]};if(i.cl!=null&&c<i.cl)return {h:'cl',c,t:b.t[j]}}return null})();
+  if(pd){const dd2=fdt(pd.t),lv=pd.h==='lo'?i.sl:i.cl,nm=pd.h==='lo'?'⚠ '+i.ma+' đã thủng cắt lỗ '+f2(lv):'🛡 '+i.ma+' đã thủng chặn lãi '+f2(lv);
+   if(ED(k)){i.dong={ngay:dd2,gia:lv};i.kq=pd.h==='lo'||lv<i.mua?'lo':'';i.trt='';dirty.add(k)}
+   notify(i.id+'|'+pd.h+'|h|'+dd2,'<b>'+nm+'</b> phiên '+dd2.slice(0,5)+' (đóng cửa '+f2(pd.c)+') → '+(ED(k)?'đã chuyển <b>'+(pd.h==='lo'?'Cắt lỗ':'Chốt lời')+'</b> giá '+f2(lv):'cần thoát lệnh')+' <small>('+who+')</small>',pd.h==='lo');continue}
   let hit=null;if(i.sl!=null&&cur<i.sl)hit='lo';else if(i.cl!=null&&cur<i.cl)hit='cl';if(!hit)continue;
   const lv=hit==='lo'?i.sl:i.cl,nm=hit==='lo'?'⚠ '+i.ma+' thủng cắt lỗ '+f2(lv):'🛡 '+i.ma+' thủng chặn lãi '+f2(lv);
-  if(fin){if(ED(k)){i.dong={ngay:dd,gia:cur};i.kq=hit==='lo'||cur<i.mua?'lo':'';i.trt='';dirty.add(k)}
+  if(fin){if(ED(k)){i.dong={ngay:dd,gia:lv};i.kq=hit==='lo'||lv<i.mua?'lo':'';i.trt='';dirty.add(k)}
    notify(i.id+'|'+hit+'|c|'+dd,'<b>'+nm+'</b> · giá '+f2(cur)+' → '+(hit==='lo'?'chuyển <b>Cắt lỗ</b>, thoát lệnh trong ATC':'chuyển <b>Chốt lời</b>, thoát lệnh trong ATC')+' <small>('+who+')</small>',hit==='lo')}
   else if(barToday(PT[i.ma])&&vnNow().m>=865)notify(i.id+'|'+hit+'|p|'+dd,'⏰ <b>'+nm+'</b> · giá '+f2(cur)+'. Còn 5 phút vào ATC, chuẩn bị đặt lệnh bán '+i.ma+' <small>('+who+')</small>',hit==='lo');
   else if(barToday(PT[i.ma]))notify(i.id+'|'+hit+'|t|'+dd,'<b>'+nm+'</b> · giá '+f2(cur)+'. Cảnh báo trong phiên, nếu 14:30 vẫn dưới mức sẽ '+(hit==='lo'?'cắt lỗ':'chốt lời')+' trong ATC <small>('+who+')</small>',hit==='lo')}
