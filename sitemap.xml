@@ -1,6 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://nghiasmc.github.io/</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-<url><loc>https://nghiasmc.github.io/chart.html</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-<url><loc>https://nghiasmc.github.io/chart.html?m=ps</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=VNINDEX</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=VN30F1M</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=BCM</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=BID</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=BSI</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=BSR</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=CTS</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=DPM</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=FTS</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=HDG</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=HHV</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=HPG</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=KBC</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=PDR</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=SSI</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=VCB</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=VIX</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=VND</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=VSC</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://nghiasmc.github.io/chart.html?s=VTP</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 </urlset>
