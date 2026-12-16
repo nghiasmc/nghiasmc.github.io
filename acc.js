@@ -12,11 +12,11 @@ export const ADMIN_H='77c083c68ffd8cff77b77d136200c72d743431cb88dd95334c645b1a15
 export const FREE_FULL=false;
 export const NEED_APPROVAL=false;
 const ADMIN_PAGE=false;
-/* Dùng thử: 1 tháng kể từ ngày quản trị duyệt (chưa có ngày duyệt thì tính từ ngày đăng ký). Quản trị gia hạn bằng trường exp. */
+/* Dùng thử: 1 tháng kể từ ngày mở tài khoản. Quản trị đặt hạn bằng trường exp (Chuyển đổi: gia hạn N tháng; Khách hàng: không giới hạn). */
 export const TRIAL_DAYS=30;
 export const CONTACT={name:'Nghĩa SMC Invest',zalo:'0385463679',zaloTxt:'0385 463 679'};
 const ms=t=>t&&t.toMillis?t.toMillis():(t instanceof Date?t.getTime():(typeof t==='number'?t:0));
-export const expOf=p=>{if(!p)return 0;if(p.exp)return ms(p.exp);if(!p.approved)return 0;const b=ms(p.approvedAt)||ms(p.createdAt);return b?b+TRIAL_DAYS*864e5:0};
+export const expOf=p=>{if(!p)return 0;if(p.exp)return ms(p.exp);const b=ms(p.createdAt);return b?b+TRIAL_DAYS*864e5:0};
 const expired=p=>{const e=expOf(p);return !!e&&Date.now()>e};
 const ddmm=x=>x?new Date(x).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'';
 const CT='Liên hệ quản lý hệ thống: <b>'+CONTACT.name+'</b> · Zalo <a href="https://zalo.me/'+CONTACT.zalo+'" target="_blank" rel="noopener">'+CONTACT.zaloTxt+'</a>'; /* bỏ đăng nhập Google theo yêu cầu */
@@ -69,7 +69,7 @@ const loadProf=async u=>{try{const s=await getDoc(doc(db,'users',u.uid));st.prof
 const saveProf=async(u,name,phone)=>{const ref=doc(db,'users',u.uid),s=await getDoc(ref);if(s.exists())await updateDoc(ref,{name,phone});else await setDoc(ref,{name,phone,email:u.email||'',provider:(u.providerData[0]||{}).providerId||'password',approved:false,createdAt:serverTimestamp()});await loadProf(u);paint();fire()};
 const paint=()=>{if(!btn)return;if(st.user){const n=(st.prof&&st.prof.name)||st.user.displayName||st.user.email||'?';btn.innerHTML='<i>'+esc(n.trim()[0].toUpperCase())+'</i>'+esc(n.split(' ').slice(-1)[0])}else btn.textContent='👤 Đăng nhập'};
 export const listUsers=async()=>(await getDocs(query(collection(db,'users'),orderBy('createdAt','desc')))).docs.map(d=>({id:d.id,...d.data()}));
-export const setApproved=(id,v)=>updateDoc(doc(db,'users',id),v?{approved:true,approvedAt:serverTimestamp(),exp:new Date(Date.now()+TRIAL_DAYS*864e5)}:{approved:false});
+export const setApproved=(id,v)=>updateDoc(doc(db,'users',id),v?{approved:true,approvedAt:serverTimestamp()}:{approved:false});
 export const setExp=(id,d)=>updateDoc(doc(db,'users',id),{exp:d});
 export const removeUser=id=>deleteDoc(doc(db,'users',id));
 /* Ghi chú chăm sóc khách: collection crm chỉ quản trị đọc/ghi (khách không xem được) */
