@@ -146,12 +146,14 @@ footer .w{display:grid;gap:18px}
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 // ===== CẬP NHẬT HÀNG NGÀY (sửa ở đây) =====
-const TODAY={ngay:'15/12',tieuDe:'Hồi lên 1.729 hay về 1.550?',
- tomTat:'VNINDEX 1.662 dưới MA50/100/200 nhưng MACD, RSI tạo đáy: dễ hồi lên R1 1.729. Đáy trung, dài hạn 1.550. Lúc này chỉ đánh T+, dòng tiền vào KBC, HDG, ANV.',
- vung:[[1729,'Hồi lên R1 1.729','#0284c7'],[1550,'Đáy trung hạn 1.550','#16a34a']],
- video:'https://www.youtube.com/shorts/k_tOgmqBiDc'};
+const TODAY={ngay:'16/12',tieuDe:'Hồi 2 tuần, mua nhóm nào? Đáy 1.550',
+ tomTat:'Thị trường giảm chưa đủ: hồi khoảng 2 tuần rồi còn nhịp về 1.550 (giảm đủ về 1.600 mới đánh giá đi lên tốt). Xuất khẩu dẫn sóng: TCM, GIL, ANV. Bắt đáy: BID (mục tiêu 26), BCM, DPM (18.5), FTS chờ 15.5.',
+ vung:[[1600,'Vùng 1.600','#0284c7'],[1550,'Đáy 1.550','#16a34a']],
+ video:'https://www.youtube.com/shorts/UbIjg8BEwZI'};
 // Cổ phiếu mới đăng video, mới nhất trước. he: smc = bắt đáy, trend = đánh trend
 const NEW=[
+ {ma:'HPG',ngay:'16/12',he:'smc',h:'Vùng cầu, quá bán: hồi đến đâu? Vượt 21, mục tiêu 23',vung:['Vượt 21','Mục tiêu 23'],video:'https://www.youtube.com/shorts/IhW3RLsAi5U'},
+ {ma:'PDR',ngay:'16/12',he:'smc',h:'Cảnh báo: chưa nên mua, chờ vùng 9.2',vung:['Chờ 9.2'],video:'https://www.youtube.com/shorts/69cjkVomNDY'},
  {ma:'DPM',ngay:'15/12',he:'smc',h:'Quá bán tuần, MACD tạo đáy: hồi lên 18.5?',vung:['Vùng 17','Mục tiêu 18.5','Phân phối 22'],video:'https://www.youtube.com/shorts/wG5bhKuJM0U'},
  {ma:'VSC',ngay:'15/12',he:'smc',h:'Còn trend giảm, đáy đẹp quanh 10, vượt 15.5 mới mạnh',vung:['Đáy 10','Xác nhận 15.5'],video:'https://www.youtube.com/shorts/mNBg2ZC8Va8'},
  {ma:'BSR',ngay:'14/12',he:'smc',h:'Về 20.5 bắt đáy được không? Mục tiêu hồi 24',vung:['Đáy 20.5','Mục tiêu 24'],video:'https://www.youtube.com/shorts/x4J_ICL5zzw'},
@@ -166,6 +168,8 @@ const NEW=[
  {ma:'HDG',ngay:'',he:'trend',h:'T+: mua 16, vượt 17.2 mua thêm, cắt lỗ 15.3',vung:['Mua 16','Vượt 17.2','Cắt lỗ 15.3'],video:'https://www.youtube.com/shorts/DrjJ58DRWZU'},
  {ma:'BID',ngay:'',he:'trend',h:'T+: mua dưới 23.5, mục tiêu 25.8 – 26',vung:['Mua dưới 23.5','Mục tiêu 25.8 – 26'],video:'https://www.youtube.com/shorts/eS-ZO0cjs3Y'},
  // VNINDEX + Phái sinh: he:'ps'
+ {ma:'VNINDEX',ngay:'16/12',he:'ps',h:'Hồi 2 tuần, mua nhóm nào? Đáy 1.550',vung:['Vùng 1.600','Đáy 1.550'],video:'https://www.youtube.com/shorts/UbIjg8BEwZI'},
+ {ma:'VN30F1M',ngay:'16/12',he:'ps',h:'LONG hay SHORT? Ưu tiên LONG 1.795, mốc 1.763',vung:['Long 1.795','Mốc 1.763'],video:'https://www.youtube.com/shorts/rN8VE36MXtI'},
  {ma:'VNINDEX',ngay:'15/12',he:'ps',h:'Hồi lên 1.729 hay về 1.550? Chỉ đánh T+',vung:['Hồi lên 1.729','Đáy 1.550'],video:'https://www.youtube.com/shorts/k_tOgmqBiDc'},
  {ma:'VN30F1M',ngay:'15/12',he:'ps',h:'Ưu tiên LONG lên 1.800 – 1.845, SHORT chỉ ở 1.790 – 1.800',vung:['Long 1.800 – 1.845','Short 1.790 – 1.800'],video:'https://www.youtube.com/shorts/PiaAQoWMS50'},
  {ma:'VNINDEX',ngay:'14/12',he:'ps',h:'Đã có đáy chưa? Hồi 1.734 rồi về 1.550',vung:['Kháng cự 1.734','Đáy trung hạn 1.550'],video:'https://www.youtube.com/shorts/GAFakjf2ELE'},
