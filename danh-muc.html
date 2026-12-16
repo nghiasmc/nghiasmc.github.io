@@ -142,6 +142,7 @@ const auto=async()=>{const dirty=new Set();
   const lv=hit==='lo'?i.sl:i.cl,nm=hit==='lo'?'⚠ '+i.ma+' thủng cắt lỗ '+f2(lv):'🛡 '+i.ma+' thủng chặn lãi '+f2(lv);
   if(fin){if(ED(k)){i.dong={ngay:dd,gia:cur};i.kq=hit==='lo'||cur<i.mua?'lo':'';i.trt='';dirty.add(k)}
    notify(i.id+'|'+hit+'|c|'+dd,'<b>'+nm+'</b> · giá '+f2(cur)+' → '+(hit==='lo'?'chuyển <b>Cắt lỗ</b>, thoát lệnh trong ATC':'chuyển <b>Chốt lời</b>, thoát lệnh trong ATC')+' <small>('+who+')</small>',hit==='lo')}
+  else if(barToday(PT[i.ma])&&vnNow().m>=865)notify(i.id+'|'+hit+'|p|'+dd,'⏰ <b>'+nm+'</b> · giá '+f2(cur)+'. Còn 5 phút vào ATC, chuẩn bị đặt lệnh bán '+i.ma+' <small>('+who+')</small>',hit==='lo');
   else if(barToday(PT[i.ma]))notify(i.id+'|'+hit+'|t|'+dd,'<b>'+nm+'</b> · giá '+f2(cur)+'. Cảnh báo trong phiên, nếu 14:30 vẫn dưới mức sẽ '+(hit==='lo'?'cắt lỗ':'chốt lời')+' trong ATC <small>('+who+')</small>',hit==='lo')}
  for(const k of dirty)try{await save(k)}catch(e){}};
 const bell=()=>{if(!('Notification' in window)||Notification.permission==='granted'||!act)return;act.innerHTML='<button class="dbtn" id="dmbell">🔔 Bật thông báo cắt lỗ / chốt lời</button>';$('#dmbell').onclick=async()=>{try{await Notification.requestPermission()}catch(e){}act.innerHTML=''}};
