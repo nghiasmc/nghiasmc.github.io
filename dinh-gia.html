@@ -82,7 +82,7 @@ td[contenteditable]{cursor:text;border-radius:6px;outline:0}td[contenteditable]:
 .dt td.gn{color:#1d4ed8;font-weight:700}
 .dt td[data-pct]::after{content:attr(data-pct);display:block;font-size:12px;font-weight:700;color:#16a34a}td.dn[data-pct]::after{color:#dc2626}td.gn[data-pct]::after{color:#2563eb}
 .vt th,.vt td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}.vt th:first-child,.vt td:first-child{text-align:left}
-.vt th{font-size:13px;color:var(--mut);font-weight:600;background:var(--bg2);position:sticky;top:0}
+.dgh{margin:14px 0 6px;font-size:16px;font-weight:700}.dgh:first-child{margin-top:0}.dgh small{font-weight:500;color:var(--mut);font-size:13px}.dgx{border:0;background:none;color:var(--mut);font-size:15px;cursor:pointer;padding:2px 6px;border-radius:6px}.dgx:hover{color:#f23645;background:#fee2e2}@media(min-width:701px){#dmbox{overflow:auto;max-height:var(--bh,70vh);overscroll-behavior:contain}#dmbox .tw,#dmbox .sec{overflow:visible}#dmbox .vt th{z-index:2}}.vt th{font-size:13px;color:var(--mut);font-weight:600;background:var(--bg2);position:sticky;top:0}
 .tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700}
 .tag.re{background:#dcfce7;color:#15803d}.tag.hl{background:#e0f2fe;color:#0369a1}.tag.da{background:#fef3c7;color:#b45309}
 .rg{position:relative;width:120px;height:8px;border-radius:4px;background:var(--line);display:inline-block;vertical-align:middle}.rg i{position:absolute;top:-3px;width:4px;height:14px;border-radius:2px;background:var(--ink)}
@@ -101,7 +101,7 @@ td[contenteditable]{cursor:text;border-radius:6px;outline:0}td[contenteditable]:
 <div id="instg" class="instg" hidden><div><h3>Cài app Nghĩa SMC Invest</h3><div id="instt"></div><button type="button" id="instx">Đã hiểu</button></div></div>
 <script>(()=>{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});const b=document.getElementById('instb'),g=document.getElementById('instg'),t=document.getElementById('instt');const nw=document.querySelector('nav .w');if(nw&&b.parentElement!==nw)nw.appendChild(b);if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/i.test(ua),inapp=/FBAN|FBAV|Zalo|Instagram|TikTok|musical_ly|Line\//i.test(ua);let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});addEventListener('appinstalled',()=>{b.hidden=true});if(ios||and)b.hidden=false;b.onclick=async()=>{if(ev){ev.prompt();try{await ev.userChoice}catch(e){}ev=null;return}t.innerHTML=inapp?'<p>Anh/chị đang mở web trong Zalo/Facebook/TikTok. Hãy bấm nút <b>⋯</b> ở góc trên rồi chọn <b>Mở bằng trình duyệt</b> ('+(ios?'Safari':'Chrome')+'), sau đó bấm lại <b>📲 Tải app</b>.</p>':ios?'<ol><li>Mở web này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên ⬆ ở dưới màn hình).</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.</li></ol><p>Biểu tượng Nghĩa SMC sẽ nằm trên màn hình, bấm vào là mở thẳng chart.</p>':'<ol><li>Mở web này bằng <b>Chrome</b>.</li><li>Bấm nút <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>), rồi bấm <b>Cài đặt</b>.</li></ol><p>Biểu tượng Nghĩa SMC sẽ nằm trên màn hình, bấm vào là mở thẳng chart.</p>';g.hidden=false};document.getElementById('instx').onclick=()=>{g.hidden=true};g.onclick=e=>{if(e.target===g)g.hidden=true}})()</script>
 <main class="w dm" id="dm">
-<div class="dmh"><div><h1>📊 Bảng định giá cổ phiếu</h1><p class="sub">So sánh định giá hiện tại với chu kỳ 5 năm (P/B cho nhóm chu kỳ như ngân hàng, chứng khoán, thép, bất động sản, dầu khí, phân bón; P/E cho các nhóm còn lại) và vị trí giá trong vùng 52 tuần.</p></div><div class="tools" id="tools" hidden><input id="addma" maxlength="5" placeholder="Thêm mã" aria-label="Thêm mã cổ phiếu"><button class="dbtn p" id="addbt" type="button">Thêm</button></div></div>
+<div class="dmh"><div><h1>📊 Bảng định giá cổ phiếu</h1><p class="sub">So sánh P/B hiện tại với chu kỳ 5 năm và vị trí giá trong vùng 52 tuần.</p></div><div class="tools" id="tools" hidden><input id="addma" maxlength="5" placeholder="Thêm mã" aria-label="Thêm mã cổ phiếu"><button class="dbtn p" id="addbt" type="button">Thêm</button></div></div>
 <div id="dmbox"><p class="ld">Đang kiểm tra tài khoản…</p></div>
 <div class="how"><p><b>Cách đọc:</b> "So với TB 5 năm" là định giá hiện tại cao hay thấp hơn mức trung bình (trung vị) 5 năm. <b>Rẻ</b>: thấp hơn trung bình từ 20% và nằm trong 25% mức thấp nhất 5 năm. <b>Đắt</b>: cao hơn trung bình từ 20% và nằm trong 25% mức cao nhất. Còn lại là <b>Hợp lý</b>.</p><p>Vùng 52 tuần: vạch đen là giá hiện tại giữa đáy (trái) và đỉnh (phải) 52 tuần.</p></div>
 <p class="warn dmw">Bảng định giá là số liệu thống kê tham khảo, tính từ dữ liệu công khai (VNDirect), không phải khuyến nghị đầu tư. Định giá thấp không có nghĩa giá sẽ tăng. Nhà đầu tư tự chịu trách nhiệm với quyết định của mình.</p>
@@ -114,7 +114,8 @@ td[contenteditable]{cursor:text;border-radius:6px;outline:0}td[contenteditable]:
 </div></footer>
 <script type="module" src="acc.js"></script>
 <script type="module">
-import {getDM,openLogin} from './acc.js';
+import {getDM,openLogin,db} from './acc.js';
+import {doc,getDoc} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const box=document.getElementById('dmbox'),tools=document.getElementById('tools');
 const ZL='Zalo <a href="https://zalo.me/0385463679" target="_blank" rel="noopener"><b>0385 463 679</b></a>';
 const lock=h=>{box.innerHTML='<div class="warn" style="padding:24px">'+h+'</div>';tools.hidden=true};
@@ -125,10 +126,10 @@ const API='https://api-finfo.vndirect.com.vn/v4/ratios';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f=(v,d=2)=>v==null||isNaN(v)?'–':v.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const from=()=>{const d=new Date(Date.now()-5*365.25*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const cache=k=>{try{const v=JSON.parse(sessionStorage.getItem('dg_'+k));if(v&&Date.now()-v.t<6*36e5)return v.d}catch(e){}return null};
-const put=(k,d)=>{try{sessionStorage.setItem('dg_'+k,JSON.stringify({t:Date.now(),d}))}catch(e){}};
+const cache=k=>{try{const v=JSON.parse(sessionStorage.getItem('dg2_'+k));if(v&&Date.now()-v.t<6*36e5)return v.d}catch(e){}return null};
+const put=(k,d)=>{try{sessionStorage.setItem('dg2_'+k,JSON.stringify({t:Date.now(),d}))}catch(e){}};
 async function one(ma){const c=cache(ma);if(c)return c;
- const pb=PB.has(ma),code=pb?'51012':'51006';
+ const pb=true,code=pb?'51012':'51006';
  const [h,l]=await Promise.all([fetch(API+'?q=code:'+ma+'~itemCode:'+code+'~reportDate:gte:'+from()+'&size=2000&sort=reportDate:asc&fields=reportDate,value').then(r=>r.json()),fetch(API+'/latest?filter=itemCode:51001,51002&where=code:'+ma+'&order=reportDate&fields=itemCode,value').then(r=>r.json())]);
  const v=(h.data||[]).map(x=>x.value).filter(x=>x>0&&x<(pb?50:200));if(v.length<100)throw new Error('thiếu dữ liệu');
  const cur=v[v.length-1],srt=[...v].sort((a,b)=>a-b),med=srt[Math.floor(srt.length/2)],pct=Math.round(100*srt.filter(x=>x<cur).length/srt.length);
@@ -137,9 +138,16 @@ async function one(ma){const c=cache(ma);if(c)return c;
  const d={ma,m:pb?'P/B':'P/E',cur,med,min:srt[0],max:srt[srt.length-1],pct,diff:(cur/med-1)*100,hi:L['51001'],lo:L['51002'],px};put(ma,d);return d}
 const rate=d=>d.diff<=-20&&d.pct<=25?['re','Rẻ']:d.diff>=20&&d.pct>=75?['da','Đắt']:['hl','Hợp lý'];
 let LIST=[],ROWS={};
-function draw(){const r=LIST.map(m=>ROWS[m]).filter(Boolean).sort((a,b)=>(a.err?1:0)-(b.err?1:0)||a.diff-b.diff);
- box.innerHTML='<div class="sec"><div class="tw"><table class="dt vt"><thead><tr><th>Mã</th><th>Chỉ số</th><th>Hiện tại</th><th>TB 5 năm</th><th>Thấp - cao 5 năm</th><th>So với TB 5 năm</th><th>Đánh giá</th><th>Giá</th><th>Vùng 52 tuần</th><th>Cách đỉnh 52T</th><th>Cách đáy 52T</th></tr></thead><tbody>'+r.map(d=>{if(d.err)return '<tr><td class="ma">'+esc(d.ma)+'</td><td colspan="10" style="text-align:left;color:var(--mut)">Chưa đủ dữ liệu</td></tr>';const [c,t]=rate(d),pos=d.px&&d.hi>d.lo?Math.max(0,Math.min(100,(d.px-d.lo)/(d.hi-d.lo)*100)):null;
- return '<tr><td><a class="ma" href="chart.html?s='+esc(d.ma)+'">'+esc(d.ma)+'</a></td><td>'+d.m+'</td><td><b>'+f(d.cur)+'</b></td><td>'+f(d.med)+'</td><td>'+f(d.min)+' - '+f(d.max)+'</td><td><b>'+(d.diff>0?'+':'')+f(d.diff,0)+'%</b><span class="sm">rẻ hơn '+(100-d.pct)+'% số phiên</span></td><td><span class="tag '+c+'">'+t+'</span></td><td>'+f(d.px?d.px/1000:null)+'</td><td>'+(pos==null?'–':'<span class="rg" title="'+f(d.lo/1000)+' - '+f(d.hi/1000)+'"><i style="left:calc('+pos.toFixed(0)+'% - 2px)"></i></span><span class="sm">'+f(d.lo/1000)+' - '+f(d.hi/1000)+'</span>')+'</td><td>'+(d.px&&d.hi?f((d.px/d.hi-1)*100,0)+'%':'–')+'</td><td>'+(d.px&&d.lo?((d.px>=d.lo?'+':'')+f((d.px/d.lo-1)*100,0))+'%':'–')+'</td></tr>'}).join('')+'</tbody></table></div></div><p class="sm" style="margin-top:8px">Dữ liệu VNDirect, cập nhật '+new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+'. Sắp xếp từ rẻ nhất (so với trung bình 5 năm).</p>'}
+const ROW=d=>{if(d.err)return '<tr><td class="ma">'+esc(d.ma)+'</td><td colspan="10" style="text-align:left;color:var(--mut)">Chưa đủ dữ liệu</td><td><button class="dgx" data-x="'+esc(d.ma)+'" title="Bỏ mã này khỏi bảng">✕</button></td></tr>';const [c,t]=rate(d),pos=d.px&&d.hi>d.lo?Math.max(0,Math.min(100,(d.px-d.lo)/(d.hi-d.lo)*100)):null;
+ return '<tr><td><a class="ma" href="chart.html?s='+esc(d.ma)+'">'+esc(d.ma)+'</a></td><td>'+d.m+'</td><td><b>'+f(d.cur)+'</b></td><td>'+f(d.med)+'</td><td>'+f(d.min)+' - '+f(d.max)+'</td><td><b>'+(d.diff>0?'+':'')+f(d.diff,0)+'%</b><span class="sm">rẻ hơn '+(100-d.pct)+'% số phiên</span></td><td><span class="tag '+c+'">'+t+'</span></td><td>'+f(d.px?d.px/1000:null)+'</td><td>'+(pos==null?'–':'<span class="rg" title="'+f(d.lo/1000)+' - '+f(d.hi/1000)+'"><i style="left:calc('+pos.toFixed(0)+'% - 2px)"></i></span><span class="sm">'+f(d.lo/1000)+' - '+f(d.hi/1000)+'</span>')+'</td><td>'+(d.px&&d.hi?f((d.px/d.hi-1)*100,0)+'%':'–')+'</td><td>'+(d.px&&d.lo?((d.px>=d.lo?'+':'')+f((d.px/d.lo-1)*100,0))+'%':'–')+'</td><td><button class="dgx" data-x="'+esc(d.ma)+'" title="Bỏ mã này khỏi bảng">✕</button></td></tr>'};
+const srt=a=>a.map(m=>ROWS[m]).filter(Boolean).sort((a,b)=>(a.err?1:0)-(b.err?1:0)||a.diff-b.diff);
+const TB=(t,a)=>'<h2 class="dgh">'+t+'</h2><div class="sec"><div class="tw"><table class="dt vt"><thead><tr><th>Mã</th><th>Chỉ số</th><th>Hiện tại</th><th>TB 5 năm</th><th>Thấp - cao 5 năm</th><th>So với TB 5 năm</th><th>Đánh giá</th><th>Giá</th><th>Vùng 52 tuần</th><th>Cách đỉnh 52T</th><th>Cách đáy 52T</th><th></th></tr></thead><tbody>'+(a.length?a.map(ROW).join(''):'<tr><td colspan="12" style="text-align:left;color:var(--mut)">Đang tải…</td></tr>')+'</tbody></table></div></div>';
+function draw(){const V=LIST.filter(m=>!HIDE.has(m)),dm=V.filter(m=>DMS.has(m)),ot=V.filter(m=>!DMS.has(m));
+ box.innerHTML=(dm.length?TB('💼 Cổ phiếu trong danh mục <small>('+dm.length+' mã)</small>',srt(dm)):'')+TB('📊 Các mã khác <small>('+ot.length+' mã)</small>',srt(ot))+'<p class="sm" style="margin-top:8px">Dữ liệu VNDirect, cập nhật '+new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+'. Sắp xếp từ rẻ nhất (so với trung bình 5 năm). Bấm ✕ để bỏ mã khỏi bảng, gõ lại mã vào ô Thêm mã để hiện lại.</p>';fit()}
+function fit(){if(innerWidth<701){box.style.removeProperty('--bh');return}const t=box.getBoundingClientRect().top+scrollY;box.style.setProperty('--bh',Math.max(360,innerHeight-t-12)+'px')}
+addEventListener('resize',fit);
+const HIDE=new Set((()=>{try{return JSON.parse(localStorage.getItem('dg_hide')||'[]')}catch(e){return[]}})()),svH=()=>{try{localStorage.setItem('dg_hide',JSON.stringify([...HIDE]))}catch(e){}};let DMS=new Set();
+box.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const m=b.dataset.x;HIDE.add(m);svH();try{const a=JSON.parse(localStorage.getItem('dg_mine')||'[]').filter(x=>x!==m);localStorage.setItem('dg_mine',JSON.stringify(a))}catch(e){}draw()});
 async function load(ms){for(const m of ms){if(ROWS[m])continue;try{ROWS[m]=await one(m)}catch(e){ROWS[m]={ma:m,err:1}}draw()}}
 let started=false;
 async function go(a){if(!a.user)return lock('<h2>🔒 Dành riêng cho Khách hàng</h2><p>Bảng định giá chỉ mở cho tài khoản <b>Khách hàng</b> của Nghĩa SMC Invest. Vui lòng đăng nhập.</p><p><button class="dbtn p" data-li>👤 Đăng nhập</button></p><p>Chưa là Khách hàng? Liên hệ quản lý hệ thống: '+ZL+'</p>');
@@ -147,9 +155,11 @@ async function go(a){if(!a.user)return lock('<h2>🔒 Dành riêng cho Khách h�
  let dm=null;try{dm=await getDM()}catch(e){return lock('<h2>🔒 Chưa mở được bảng định giá</h2><p>Tài khoản chưa có quyền xem. Liên hệ: '+ZL+'</p>')}
  if(started)return;started=true;tools.hidden=false;
  let mine=[];try{mine=JSON.parse(localStorage.getItem('dg_mine')||'[]')}catch(e){}
- LIST=[...new Set([...((dm&&dm.items)||[]).map(x=>String(x.ma||'').toUpperCase()).filter(Boolean),...mine,...BASE])];
+ let my=null;try{const q=await getDoc(doc(db,'mydm',a.user.uid));my=q.exists()?q.data():null}catch(e){}
+ const op=[...((dm&&dm.items)||[]),...((my&&my.items)||[])].filter(x=>x&&!x.dong).map(x=>String(x.ma||'').toUpperCase().trim()).filter(x=>/^[A-Z0-9]{3,5}$/.test(x));DMS=new Set(op);
+ LIST=[...new Set([...op,...mine,...BASE])];
  box.innerHTML='<p class="ld">Đang tính định giá '+LIST.length+' mã…</p>';load(LIST)}
-document.getElementById('addbt').addEventListener('click',()=>{const i=document.getElementById('addma'),m=i.value.trim().toUpperCase();if(!/^[A-Z0-9]{3,5}$/.test(m))return;i.value='';if(!LIST.includes(m)){LIST.unshift(m);try{const a=JSON.parse(localStorage.getItem('dg_mine')||'[]');a.push(m);localStorage.setItem('dg_mine',JSON.stringify(a))}catch(e){}}load([m])});
+document.getElementById('addbt').addEventListener('click',()=>{const i=document.getElementById('addma'),m=i.value.trim().toUpperCase();if(!/^[A-Z0-9]{3,5}$/.test(m))return;i.value='';if(HIDE.delete(m)){svH();draw()}if(!LIST.includes(m)){LIST.unshift(m);try{const a=JSON.parse(localStorage.getItem('dg_mine')||'[]');a.push(m);localStorage.setItem('dg_mine',JSON.stringify(a))}catch(e){}}load([m])});
 document.getElementById('addma').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('addbt').click()});
 document.addEventListener('nsmc-access',e=>go(e.detail));if(window.nsmcAccess)go(window.nsmcAccess);
 </script>
