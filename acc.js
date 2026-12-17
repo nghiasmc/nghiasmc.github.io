@@ -20,7 +20,7 @@ export const expOf=p=>{if(!p)return 0;if(p.exp)return ms(p.exp);const b=ms(p.cre
 const expired=p=>{const e=expOf(p);return !!e&&Date.now()>e};
 /* Khách hàng (exp > 10 năm) mới xem được Danh mục khuyến nghị; quyền thật nằm ở luật Firestore pub/dm */
 export const isKh=p=>!!p&&expOf(p)-Date.now()>3650*864e5;
-const navDM=on=>{const m=document.querySelector('nav .menu');if(!m)return;let a=m.querySelector('.dmk');if(on&&!a){a=document.createElement('a');a.href='danh-muc.html';a.className='dmk';a.textContent='⭐ Danh mục';a.style.cssText='color:#15803d;font-weight:800';m.prepend(a)}else if(!on&&a)a.remove()};
+const navDM=on=>{const m=document.querySelector('nav .menu');if(!m)return;let a=m.querySelector('.dmk');if(on&&!a){a=document.createElement('a');a.href='danh-muc.html';a.className='dmk';a.textContent='⭐ Danh mục';a.style.cssText='color:#15803d;font-weight:800';m.prepend(a)}else if(!on&&a)a.remove();let g=m.querySelector('.dgk');if(on&&!g){g=document.createElement('a');g.href='dinh-gia.html';g.className='dgk dmk';g.textContent='📊 Định giá';g.style.cssText='color:#15803d;font-weight:800';a.after(g)}else if(!on&&g)g.remove()};
 const ddmm=x=>x?new Date(x).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'';
 const CT='Liên hệ quản lý hệ thống: <b>'+CONTACT.name+'</b> · Zalo <a href="https://zalo.me/'+CONTACT.zalo+'" target="_blank" rel="noopener">'+CONTACT.zaloTxt+'</a>'; /* bỏ đăng nhập Google theo yêu cầu */
 
