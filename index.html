@@ -23,7 +23,7 @@ nav .w{display:flex;align-items:center;gap:20px;height:64px}
 .hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
 h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800}
 .lead{color:var(--mut);font-size:17px;max-width:46ch;margin:0 0 22px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}.art{display:none}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
 .soc2{gap:8px}.soc2 .btn{padding:0 13px}
 .ht{margin-bottom:14px}.ht+.kick{margin:0 0 8px}.kick+.quote{margin:0 0 18px}
@@ -209,11 +209,14 @@ const NEW=[
  {ma:'VN30F1M',ngay:'',he:'ps',h:'Ưu tiên short: mất 1.757 là vào short, mục tiêu 1.745',vung:['Short dưới 1.757','Mục tiêu 1.745'],video:'https://www.youtube.com/shorts/9X9osagAeA4'}];
 </script>
 <script>
+
+{const ART={};const fill=()=>document.querySelectorAll('.art:not([data-ok])').forEach(e=>{const f=ART[e.dataset.ma];if(!f)return;e.dataset.ok=1;e.outerHTML='<a class="btn" href="bai-viet/'+f+'">📄 Bài phân tích</a>'});
+fetch('bai-viet/index.html').then(r=>r.text()).then(t=>{for(const m of t.matchAll(/<a class="row" href="([^"]+)" data-ma="([A-Z0-9]+)"/g))if(!ART[m[2]])ART[m[2]]=m[1];fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:true})}).catch(()=>{})}
 const lg=t=>String(t).replace(/[Mm]ục tiêu/g,m=>m[0]=='M'?'Kháng cự':'kháng cự').replace(/[Cc]ắt lỗ/g,m=>m[0]=='C'?'Mốc giữ':'mốc giữ').replace(/\bMua quanh\b/g,'Vùng cầu').replace(/\bmua quanh\b/g,'vùng cầu').replace(/\bMua dưới\b/g,'Vùng cầu dưới').replace(/\bMua 50%/g,'Tín hiệu tham gia 50%').replace(/\bmua 50%/g,'tín hiệu tham gia 50%').replace(/\bmua thêm\b/g,'tăng tỷ trọng').replace(/\bthì bán\b/g,'thì thoát').replace(/^Mua (?=[0-9])/,'Vùng cầu ');
 {
 const $=id=>document.getElementById(id);
 $('tdTag').textContent='VNINDEX · nhận định '+TODAY.ngay;$('tdTitle').textContent=TODAY.tieuDe;$('tdSum').textContent=TODAY.tomTat;$('tdLink').href=TODAY.video;$('todayBtn').href=TODAY.video;
-const CARD=x=>`<div class="card"><span class="tag ${x.he=='trend'?'m':x.he=='ps'?'':'c'}">Video${x.ngay?' '+x.ngay:''}</span><h3>${x.ma}: ${lg(x.h)}</h3><div class="lv">${x.vung.map(v=>`<span>${lg(v)}</span>`).join('')}</div><div class="btns"><a class="btn p" href="chart.html?s=${x.ma}${x.he=='ps'?'':'&m='+(x.he=='tp'?'trend':x.he)}">Xem chart</a><a class="btn" href="${x.video||'https://www.youtube.com/@nghiasmc/videos'}" target="_blank" rel="noopener">Xem video</a></div></div>`;
+const CARD=x=>`<div class="card"><span class="tag ${x.he=='trend'?'m':x.he=='ps'?'':'c'}">Video${x.ngay?' '+x.ngay:''}</span><h3>${x.ma}: ${lg(x.h)}</h3><div class="lv">${x.vung.map(v=>`<span>${lg(v)}</span>`).join('')}</div><div class="btns"><a class="btn p" href="chart.html?s=${x.ma}${x.he=='ps'?'':'&m='+(x.he=='tp'?'trend':x.he)}">Xem chart</a><a class="btn" href="${x.video||'https://www.youtube.com/@nghiasmc/videos'}" target="_blank" rel="noopener">Xem video</a><span class="art" data-ma="${x.ma}"></span></div></div>`;
 const dk=x=>{if(!x.ngay)return 0;const [d,m]=x.ngay.split('/').map(Number),n=new Date(),y=n.getFullYear()-(m>n.getMonth()+2?1:0);return y*10000+m*100+d};NEW.forEach((x,i)=>x.i=i);NEW.sort((a,b)=>dk(b)-dk(a)||a.i-b.i);
 const vn=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toUpperCase();$('vql').innerHTML=[...new Set(NEW.map(x=>x.ma))].map(m=>`<option value="${m}">`).join('');
 const vq=()=>{const q=vn($('vqi').value.trim());$('vqr').hidden=!q;$('vqx').hidden=!q;if(!q)return;const L=NEW.filter(x=>x.ma.startsWith(q)||vn(x.h).includes(q));$('vqh').textContent=L.length?`Video về “${$('vqi').value.trim().toUpperCase()}” (${L.length}), mới nhất trước`:`Chưa có video về “${$('vqi').value.trim().toUpperCase()}”`;$('nF').innerHTML=L.map(CARD).join('')||'<p class="sub">Anh chị xem chart mã này ở trang Chart KT, hoặc kênh YouTube.</p>'};
