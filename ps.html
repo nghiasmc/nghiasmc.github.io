@@ -104,7 +104,7 @@ td[contenteditable]{cursor:text;border-radius:6px;outline:0}td[contenteditable]:
 <div class="dmh"><div><h1>⚡ PS: Vol + nến đảo chiều</h1><p class="sub">VN30F1M khung 5 phút. Mũi tên khi giá chạm vùng OB, Vol lớn và có nến đảo chiều. Kết quả mỗi tín hiệu tính thử với cắt lỗ ngoài vùng, chốt theo R hoặc cuối phiên.</p></div><div class="tools"><span id="upd" class="sm"></span><button class="dbtn" id="snd" type="button">🔔 Tiếng: bật</button><button class="dbtn" id="rf" type="button">↻ Cập nhật</button></div></div>
 <div class="prm" id="prm">
 <label>Hệ thống<select id="p_sys"><option value="ct">Cao trào Vol (CT)</option><option value="ob">Vùng OB + Vol</option></select></label>
-<span class="pg pc"><label>Vol cao trào ≥ x lần<input id="p_cvx" type="number" step="0.1" min="1" value="2.2"></label><label>Đỉnh/đáy mới (nến)<input id="p_clb" type="number" step="1" min="2" value="12"></label><label>Chờ xác nhận (nến)<input id="p_cw" type="number" step="1" min="1" value="10"></label><label>Chốt lời (R)<input id="p_cr" type="number" step="0.5" min="0" value="1.5"></label><label>Cắt lỗ tối đa (điểm)<input id="p_cmx" type="number" step="1" min="1" value="12"></label></span>
+<span class="pg pc"><label>Vol cao trào ≥ x lần<input id="p_cvx" type="number" step="0.1" min="1" value="1.5"></label><label>Đỉnh/đáy mới (nến)<input id="p_clb" type="number" step="1" min="2" value="3"></label><label>Chờ xác nhận (nến)<input id="p_cw" type="number" step="1" min="1" value="5"></label><label>Chốt lời (R)<input id="p_cr" type="number" step="0.5" min="0" value="5"></label><label>Cắt lỗ tối đa (điểm)<input id="p_cmx" type="number" step="1" min="1" value="7"></label></span>
 <span class="pg po"><label>Vol ≥ x lần TB20<input id="p_vol" type="number" step="0.1" min="0" value="1.2"></label>
 <label>Râu ≥ x lần thân<input id="p_wick" type="number" step="0.1" min="0" value="1"></label>
 <label>Zigzag (nến)<input id="p_zz" type="number" step="1" min="3" value="9"></label>
@@ -167,7 +167,7 @@ const keep=[];for(const b of boxes){const broken=b.bull?C[i]<b.bottom:C[i]>b.top
 }
 out.boxes=boxes;return out}
 
-const SYM='VN30F1M',DAYS=30,FEE=0.4,DEF={sys:'ct',cvx:2.2,clb:12,cw:10,cr:1.5,cmx:12,vol:1.2,wick:1,zz:9,kind:'all',side:0,tf:0,r:2,mx:15};
+const SYM='VN30F1M',DAYS=30,FEE=0.4,DEF={sys:'ct',cvx:1.5,clb:3,cw:5,cr:5,cmx:7,vol:1.2,wick:1,zz:9,kind:'all',side:0,tf:0,r:2,mx:15};
 const box=document.getElementById('bbox');let K=[],ch=null,cs=null,ms=null,started=false,lastKey;
 let P=Object.assign({},DEF);try{Object.assign(P,JSON.parse(localStorage.getItem('nsmc_psob')||'{}'))}catch(e){}
 const ids=['sys','cvx','clb','cw','cr','cmx','vol','wick','zz','kind','side','tf','r','mx'];const shw=()=>{document.querySelector('.pc').hidden=P.sys!='ct';document.querySelector('.po').hidden=P.sys=='ct'};
