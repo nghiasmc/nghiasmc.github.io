@@ -205,8 +205,11 @@ function draw(){const {R,sig}=calc(),el=document.getElementById('bc')||null;
  ch=LightweightCharts.createChart(document.getElementById('bc'),{layout:{background:{color:'#fff'},textColor:'#131722'},grid:{vertLines:{color:'#f0f3fa'},horzLines:{color:'#f0f3fa'}},timeScale:{timeVisible:true,rightOffset:8},rightPriceScale:{scaleMargins:{top:.05,bottom:.2}},localization:{timeFormatter:t=>tm(t-7*3600)}});
  cs=ch.addCandlestickSeries({upColor:'#0000ff',downColor:'#ff0000',borderUpColor:'#0000ff',borderDownColor:'#ff0000',wickUpColor:'#0000ff',wickDownColor:'#ff0000'});
  const T=t=>t+7*3600;cs.setData(K.map(k=>({time:T(k.time),open:k.open,high:k.high,low:k.low,close:k.close})));
- const vs=ch.addHistogramSeries({priceScaleId:'v',priceFormat:{type:'volume'}});ch.priceScale('v').applyOptions({scaleMargins:{top:.82,bottom:0}});
- const sx=new Set(sig.map(g=>g.i));vs.setData(K.map((k,i)=>({time:T(k.time),value:k.v,color:sx.has(i)?'#a855f7':(k.close>=k.open?'#93c5fd':'#fca5a5')})));
+ const vs=ch.addHistogramSeries({priceScaleId:'v',priceFormat:{type:'volume'}});ch.priceScale('v').applyOptions({scaleMargins:{top:.75,bottom:0}});
+ const vv=K.map(k=>k.v),rm=[];{let q=NaN;for(let i=0;i<vv.length;i++){if(i<19){rm.push(NaN);continue}if(!Number.isFinite(q)){let t=0;for(let j=i-19;j<=i;j++)t+=vv[j];q=t/20}else q=(q*19+vv[i])/20;rm.push(q)}}
+ const vc=(x,m)=>!Number.isFinite(m)?'#808080':x>=m*2.2?'#a855f7':x>=m*1.8?'#ef4444':x>=m*1.2?'#fb923c':x>=m*.8?'#22c55e':x>=m*.4?'#3b82f6':'#6b7280';
+ vs.setData(K.map((k,i)=>({time:T(k.time),value:k.v,color:vc(k.v,rm[i])})));
+ const vm=ch.addLineSeries({priceScaleId:'v',color:'#131722',lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});vm.setData(K.map((k,i)=>i<19?{time:T(k.time)}:{time:T(k.time),value:vv.slice(i-19,i+1).reduce((a,b)=>a+b,0)/20}));
  R.boxes.slice(-8).forEach(b=>{const c=b.bull?'#16a34a':'#f97316';cs.createPriceLine({price:b.top,color:c,lineWidth:1,lineStyle:2,title:b.text});cs.createPriceLine({price:b.bottom,color:c,lineWidth:1,lineStyle:2,title:''})});
  cs.setMarkers(sig.map(g=>({time:T(g.t),position:g.s>0?'belowBar':'aboveBar',color:g.s>0?'#16a34a':'#f97316',shape:g.s>0?'arrowUp':'arrowDown',text:g.s>0?'OB↑':'OB↓'})));
  ch.timeScale().setVisibleLogicalRange({from:K.length-170,to:K.length+8});
