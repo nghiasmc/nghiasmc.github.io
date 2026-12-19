@@ -29,7 +29,7 @@ h1{font-size:22px;margin:6px 0 4px}
 .tag.w{background:#fff4d6;color:#8a5a00}.tag.ok{background:#dcfce7;color:#166534}
 .u button{font:700 14px inherit;font-family:inherit;padding:7px 12px;border-radius:8px;border:0;cursor:pointer}
 .ap{background:#16a34a;color:#fff}.ck{font-size:14px;display:flex;align-items:center;gap:5px;cursor:pointer}.nt{flex-basis:100%;min-height:40px;font:14px inherit;font-family:inherit;border:1px solid #e0e3eb;border-radius:8px;padding:7px 10px;resize:vertical}.nt.sv{border-color:#16a34a}.un{background:#e5e7eb;color:#111}.rm{background:#fee2e2;color:#b91c1c}
-.thb{border:1px solid #d1d4dc;border-radius:999px;background:#fff;font:600 13px system-ui;padding:6px 12px;cursor:pointer}.ex1{background:#e0f2fe;color:#0369a1}.gs{font:13px system-ui;padding:6px 8px;border:1px solid #d1d4dc;border-radius:8px;background:#fff;cursor:pointer}.tag.g1{background:#dbeafe;color:#1d4ed8}.tag.g3{background:#fef3c7;color:#92400e}.tag.g2{background:#f3e8ff;color:#7e22ce}</style>
+.thb{border:1px solid #d1d4dc;border-radius:999px;background:#fff;font:600 13px system-ui;padding:6px 12px;cursor:pointer}.ex1{background:#e0f2fe;color:#0369a1}.gs{font:13px system-ui;padding:6px 8px;border:1px solid #d1d4dc;border-radius:8px;background:#fff;cursor:pointer}.tag.g1{background:#dbeafe;color:#1d4ed8}.tag.g3{background:#fef3c7;color:#92400e}.tag.g2{background:#f3e8ff;color:#7e22ce}.pgr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0}.pgr button{min-width:38px;border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:7px 10px;font:600 14px system-ui;cursor:pointer}.pgr button.on{background:#14532d;color:#fff;border-color:#14532d}.pgr span{color:#6b7280;font-size:13px;margin-left:6px}</style>
 </head>
 <body>
 <nav><div class="w"><a class="lg" href="/">Nghĩa SMC Invest</a><a href="/chart.html" style="color:#131722;text-decoration:none">Chart KT</a></div></nav>
@@ -46,7 +46,7 @@ h1{font-size:22px;margin:6px 0 4px}
 <script type="module">
 import {auth,listUsers,setApproved,setExp,setNv,expOf,TRIAL_DAYS,removeUser,openLogin,listCrm,updCrm} from './acc.js';
 const $=s=>document.querySelector(s),out=$('#out');
-let U=[],F='all';
+let U=[],F='all',PG=0;const PS=10;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dt=t=>{try{const d=t&&t.toDate?t.toDate():null;return d?d.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):''}catch(e){return ''}};
 const ls=u=>u.lastSeen&&u.lastSeen.toMillis?u.lastSeen.toMillis():0,onl=u=>Date.now()-ls(u)<300000;
@@ -59,7 +59,8 @@ function draw(){
  const nw=U.filter(u=>!u.approved).length;
  $('#sub').textContent=`${U.length} tài khoản · ${U.filter(onl).length} đang online · ${nw} chờ duyệt.`;
  if(!L.length){out.innerHTML='<div class="msg">Chưa có tài khoản nào trong mục này.</div>';return}
- out.innerHTML='<div class="list">'+L.map(u=>{const z=zalo(u.phone);return `<div class="u"><div class="i"><b>${esc(u.name||'(chưa có tên)')}</b> <span class="tag ${u.approved?'ok':'w'}">${u.approved?'Đã duyệt':'Chờ duyệt'}</span> ${onl(u)?'<span class="tag ok">🟢 Đang online</span>':''} ${xp(u)?'<span class="tag w" style="background:#fee2e2;color:#b91c1c">⛔ Hết hạn</span>':''} ${u.grp==='nv'?'<span class="tag g1">👔 Nhân viên</span>':u.grp==='kh'?'<span class="tag g1">👤 Khách hàng</span>':u.grp==='cd'?'<span class="tag g2">🔄 Chuyển đổi</span>':u.grp==='dt'?'<span class="tag g3">⏳ Dùng thử</span>':''}
+ const NP=Math.ceil(L.length/PS);if(PG>=NP)PG=NP-1;if(PG<0)PG=0;
+ out.innerHTML='<div class="list">'+L.slice(PG*PS,PG*PS+PS).map(u=>{const z=zalo(u.phone);return `<div class="u"><div class="i"><b>${esc(u.name||'(chưa có tên)')}</b> <span class="tag ${u.approved?'ok':'w'}">${u.approved?'Đã duyệt':'Chờ duyệt'}</span> ${onl(u)?'<span class="tag ok">🟢 Đang online</span>':''} ${xp(u)?'<span class="tag w" style="background:#fee2e2;color:#b91c1c">⛔ Hết hạn</span>':''} ${u.grp==='nv'?'<span class="tag g1">👔 Nhân viên</span>':u.grp==='kh'?'<span class="tag g1">👤 Khách hàng</span>':u.grp==='cd'?'<span class="tag g2">🔄 Chuyển đổi</span>':u.grp==='dt'?'<span class="tag g3">⏳ Dùng thử</span>':''}
 <small>📞 ${u.phone?esc(u.phone)+(z?` · <a href="${z}" target="_blank" rel="noopener">Nhắn Zalo</a>`:''):'(chưa có SĐT)'}</small>
 <small>✉️ ${esc(u.email)} · ${u.provider==='google.com'?'Google':'Email'} · đăng ký ${esc(dt(u.createdAt))}</small>
 <small>🕒 Vào lần cuối: ${ls(u)?esc(dt(u.lastSeen)):'chưa ghi nhận'}</small>
@@ -69,20 +70,20 @@ ${u.approved?`<button class="un" data-a="un" data-id="${esc(u.id)}">Bỏ duyệt
 <select class="gs" data-g="${esc(u.id)}"><option value="">Phân loại...</option><option value="dt" ${u.grp==='dt'?'selected':''}>⏳ Dùng thử</option><option value="cd" ${u.grp==='cd'?'selected':''}>🔄 Chuyển đổi</option><option value="kh" ${u.grp==='kh'?'selected':''}>👤 Khách hàng</option><option value="nv" ${u.grp==='nv'?'selected':''}>👔 Nhân viên</option></select>
 <label class="ck"><input type="checkbox" data-c="${esc(u.id)}" ${u.contacted?'checked':''}> Đã hỏi thăm</label>
 <button class="rm" data-a="rm" data-id="${esc(u.id)}">Xoá</button>
-<textarea class="nt" data-n="${esc(u.id)}" placeholder="Ghi chú: khách cảm nhận hệ thống thế nào, đang đầu tư mã gì...">${esc(u.note||'')}</textarea></div>`}).join('')+'</div>';
+<textarea class="nt" data-n="${esc(u.id)}" placeholder="Ghi chú: khách cảm nhận hệ thống thế nào, đang đầu tư mã gì...">${esc(u.note||'')}</textarea></div>`}).join('')+'</div>'+(NP>1?'<div class="pgr">'+(PG>0?'<button type="button" data-pg="'+(PG-1)+'">‹ Trước</button>':'')+Array.from({length:NP},(_,k)=>'<button type="button" data-pg="'+k+'"'+(k===PG?' class="on"':'')+'>'+(k+1)+'</button>').join('')+(PG<NP-1?'<button type="button" data-pg="'+(PG+1)+'">Sau ›</button>':'')+'<span>'+(PG*PS+1)+'–'+Math.min(L.length,PG*PS+PS)+' / '+L.length+'</span></div>':'');
 }
 async function load(){out.innerHTML='<div class="msg">Đang tải danh sách...</div>';try{const [a,c]=await Promise.all([listUsers(),listCrm()]);U=a.map(u=>({...u,...(c[u.id]||{})}));draw()}catch(e){out.innerHTML='<div class="msg">Không tải được danh sách: '+esc(e.message)+'</div>'}}
 out.addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,u=U.find(x=>x.id===id);if(!u)return;
  if(b.dataset.a==='rm'&&!confirm('Xoá hồ sơ của "'+(u.name||u.email)+'"? Khách sẽ phải đăng ký lại.'))return;
  b.disabled=true;try{if(b.dataset.a==='rm'){await removeUser(id);await updCrm(id,{deleted:true}).catch(()=>{});U=U.filter(x=>x.id!==id)}else{const v=b.dataset.a==='ap';await setApproved(id,v);u.approved=v;if(v)u.approvedAt=new Date()}draw()}catch(err){alert('Lỗi: '+err.message);b.disabled=false}});
-$('#bar').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;F=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));draw()});
-$('#q').addEventListener('input',draw);
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;F=b.dataset.f;PG=0;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+$('#q').addEventListener('input',()=>{PG=0;draw()});out.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;PG=+b.dataset.pg;draw();window.scrollTo({top:out.offsetTop-10,behavior:'smooth'})});
 out.addEventListener('change',async e=>{const t=e.target;try{if(t.dataset.m){const u=U.find(x=>x.id===t.dataset.m),n=+t.value;if(!n)return;if(!confirm('Gia hạn thêm '+n+' tháng cho "'+(u.name||u.email)+'"?')){t.value='';return}const b=Math.max(Date.now(),expOf(u)),d=new Date(b);d.setMonth(d.getMonth()+n);await setExp(u.id,d);u.exp=d;draw()}else if(t.dataset.g){const u=U.find(x=>x.id===t.dataset.g),was=u.grp;if(t.value==='nv'||was==='nv'||u.nv){await setNv(u.id,t.value==='nv');u.nv=t.value==='nv';if(u.nv)u.approved=true}await updCrm(u.id,{grp:t.value});let d=null;if(t.value==='kh')d=new Date('2100-01-01T00:00:00Z');else if(t.value==='cd'){const c=expOf(u);d=new Date(c>Date.now()&&c<Date.now()+3650*864e5?Math.max(c,Date.now()+TRIAL_DAYS*864e5):Date.now()+TRIAL_DAYS*864e5)}else if(t.value==='dt'||was==='kh'){const c=(u.createdAt&&u.createdAt.toMillis?u.createdAt.toMillis():Date.now())+TRIAL_DAYS*864e5;d=new Date(c)}if(d){await setExp(u.id,d);u.exp=d}u.grp=t.value;draw()}else if(t.dataset.c){const u=U.find(x=>x.id===t.dataset.c);await updCrm(u.id,{contacted:t.checked});u.contacted=t.checked}else if(t.dataset.n){const u=U.find(x=>x.id===t.dataset.n);const v=t.value.slice(0,1000);await updCrm(u.id,{note:v});u.note=v;t.classList.add('sv');setTimeout(()=>t.classList.remove('sv'),1200)}}catch(err){alert('Lỗi lưu: '+err.message)}});
 $('#csv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[['Họ tên','SĐT/Zalo','Email','Ngày đăng ký','Vào lần cuối','Hạn dùng','Đã duyệt','Phân loại','Đã hỏi thăm','Ghi chú']].concat(U.map(u=>[u.name,u.phone,u.email,dt(u.createdAt),dt(u.lastSeen),expOf(u)?new Date(expOf(u)).toLocaleDateString('vi-VN'):'',u.approved?'Có':'',u.grp==='nv'?'Nhân viên':u.grp==='kh'?'Khách hàng':u.grp==='cd'?'Chuyển đổi':u.grp==='dt'?'Dùng thử':'',u.contacted?'Có':'',u.note]));const b=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='khach-nghiasmc-'+new Date().toISOString().slice(0,10)+'.csv';a.click()});$('#rl').addEventListener('click',load);
 const onA=a=>{
  if(!a.user){$('#bar').hidden=true;$('#sub').textContent='Anh đăng nhập bằng tài khoản quản trị để xem danh sách khách.';out.innerHTML='<div class="msg"><button class="ap" id="lg" style="font:700 15px system-ui;padding:9px 16px;border:0;border-radius:8px;background:#16a34a;color:#fff;cursor:pointer">Đăng nhập</button></div>';$('#lg').onclick=openLogin;return}
  if(!a.admin){$('#bar').hidden=true;$('#sub').textContent='Tài khoản này không có quyền quản trị.';out.innerHTML='';return}
- $('#bar').hidden=false;load();if(!window._rf)window._rf=setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement.matches('textarea,input'))load()},60000)};
+ $('#bar').hidden=false;load();if(!window._rf)window._rf=setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement.matches('textarea,input'))load()},600000)};
 document.addEventListener('nsmc-access',e=>onA(e.detail));if(window.nsmcAccess)onA(window.nsmcAccess);
 </script>
 </body>
