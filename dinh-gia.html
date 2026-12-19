@@ -152,8 +152,8 @@ box.addEventListener('click',e=>{const t=e.target.closest('[data-xt]');if(t){svT
 async function load(ms){for(const m of ms){if(ROWS[m])continue;try{ROWS[m]=await one(m)}catch(e){ROWS[m]={ma:m,err:1}}draw()}}
 let started=false;
 async function go(a){if(!a.user)return lock('<h2>🔒 Dành riêng cho Khách hàng</h2><p>Bảng định giá chỉ mở cho tài khoản <b>Khách hàng</b> của Nghĩa SMC Invest. Vui lòng đăng nhập.</p><p><button class="dbtn p" data-li>👤 Đăng nhập</button></p><p>Chưa là Khách hàng? Liên hệ quản lý hệ thống: '+ZL+'</p>');
- if(!a.kh)return lock('<h2>🔒 Dành riêng cho Khách hàng</h2><p>Tài khoản của anh/chị chưa thuộc nhóm <b>Khách hàng</b> nên chưa xem được bảng này. Liên hệ: '+ZL+'</p>');
- let dm=null;try{dm=await getDM()}catch(e){return lock('<h2>🔒 Chưa mở được bảng định giá</h2><p>Tài khoản chưa có quyền xem. Liên hệ: '+ZL+'</p>')}
+ if(!a.kh&&!a.nv)return lock('<h2>🔒 Dành riêng cho Khách hàng</h2><p>Tài khoản của anh/chị chưa thuộc nhóm <b>Khách hàng</b> nên chưa xem được bảng này. Liên hệ: '+ZL+'</p>');
+ let dm=null;try{dm=a.kh?await getDM():null}catch(e){return lock('<h2>🔒 Chưa mở được bảng định giá</h2><p>Tài khoản chưa có quyền xem. Liên hệ: '+ZL+'</p>')}
  if(started)return;started=true;tools.hidden=false;
  let mine=[];try{mine=JSON.parse(localStorage.getItem('dg_mine')||'[]')}catch(e){}
  let my=null;try{const q=await getDoc(doc(db,'mydm',a.user.uid));my=q.exists()?q.data():null}catch(e){}
