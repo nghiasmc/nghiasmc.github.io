@@ -46,6 +46,7 @@ a{color:var(--acc)}
 // ===== VIDEO HƯỚNG DẪN (thêm mới lên đầu) =====
 // {id:'YOUTUBE_ID', t:'Tiêu đề ngắn', ngay:'DD/MM/YYYY'}
 const VIDEOS=[
+{id:'GoEOzVlNWlI',t:'Cách dùng chart SMC miễn phí: cung cầu, trend, P/B',ngay:'20/12'},
 ];
 const vg=document.getElementById('vg');
 if(!VIDEOS.length)vg.style.display='block';vg.innerHTML=VIDEOS.length?VIDEOS.map(v=>'<a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/hq720.jpg" alt="'+v.t+'"><div>'+v.t+'</div></a>').join(''):'<div class="empty">Video hướng dẫn hệ thống và kiến thức SMC sắp được cập nhật. Trong lúc chờ, xem các <a href="https://www.youtube.com/@nghiasmc/shorts">video phân tích hằng ngày</a>.</div>';
