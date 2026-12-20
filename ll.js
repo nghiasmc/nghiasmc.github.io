@@ -23,7 +23,7 @@ const st=document.createElement('style');st.textContent=`
 .lll .x.b{background:#08998110}.lll .x.s{background:#f2364510}
 .lle{padding:14px 12px;color:#787b86;line-height:1.5}
 .llb{display:inline-flex;align-items:center;border:1px solid #d1d4dc;border-radius:8px;background:#fff;font:600 13px Inter,system-ui,sans-serif;padding:0 10px;min-height:36px;cursor:pointer;color:#131722}
-.llb.on{border-color:#2962ff;color:#2962ff}
+.llb[hidden]{display:none}.llb.on{border-color:#2962ff;color:#2962ff}
 @media(max-width:760px){.ll{position:fixed;inset:auto 8px 8px 8px;height:66svh;z-index:41;box-shadow:0 10px 40px #0004}}`;
 document.head.appendChild(st);
 let cw=document.querySelector('.cw');
@@ -54,7 +54,7 @@ async function fetchAll(s){
   const a=r.data||[];out.push(...a);if(p>=(r.totalPages||1)||!a.length)break}
  return out}
 async function load(force){
- const s=cur();if(as.hidden||busy)return;
+ const s=cur();if(as.hidden||busy||!OK())return;
  if(!force&&s===sym&&Date.now()-lastLoad<14000)return;
  if(s!==sym){sym=s;D=null;$('lll').innerHTML='';}
  $('llt').textContent='🦈 Lệnh lớn '+(s||'');
@@ -79,8 +79,10 @@ ${ac?`<div class="r"><span>Lệnh lớn ATO/ATC</span><b class="ac">${ty(ac)} t�
 <div class="nt">Mỗi dòng là một lần khớp lệnh. M = mua chủ động, B = bán chủ động. Lệnh lớn có thể bị chia nhỏ nên đây là ước tính, chỉ để tham khảo.</div>`;
  $('lll').innerHTML=big.slice(0,400).map(x=>{const k=x.side==='PB'?'b':x.side==='PS'?'s':'',lb=x.side==='PB'?'<b class="up">M</b>':x.side==='PS'?'<b class="dn">B</b>':`<b class="ac">${x.side==='ATC'?'ATC':'ATO'}</b>`;
   return `<div class="x ${k}"><span>${x.time}</span>${lb}<span>${nf(x.last,2)}</span><span>${nf(x.lastVol)}</span><span>${nf(v(x)/1e9,2)}</span></div>`}).join('')||'<div class="lle">Chưa có lệnh nào vượt ngưỡng.</div>'}
-setOpen(mob()?false:localStorage.getItem(OPEN)==='1');
-tb.onclick=()=>setOpen(as.hidden);$('llx').onclick=()=>setOpen(false);
+const OK=()=>{const a=window.nsmcAccess;return !!(a&&(a.kh||a.nv))};
+const gate=()=>{const ok=OK();tb.hidden=!ok;if(!ok){as.hidden=true;tb.classList.remove('on');D=null;$('lll').innerHTML='';$('lls').innerHTML=''}else if(as.hidden&&!mob()&&localStorage.getItem(OPEN)==='1')setOpen(true)};
+tb.hidden=true;as.hidden=true;document.addEventListener('nsmc-access',gate);if(window.nsmcAccess)gate();
+tb.onclick=()=>{if(OK())setOpen(as.hidden)};$('llx').onclick=()=>setOpen(false);
 const inSess=()=>{const n=new Date(Date.now()+7*3600e3),d=n.getUTCDay(),m=n.getUTCHours()*60+n.getUTCMinutes();return d>0&&d<6&&m>=540&&m<=905};
 setInterval(()=>{if(as.hidden||document.hidden)return;const s=cur();if(s!==sym)load(true);else if(inSess())load(false)},1000);
 })();
