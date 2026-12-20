@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://nghiasmc.github.io/sitemap.xml
+Sitemap: https://nghiasmc.vn/sitemap.xml
