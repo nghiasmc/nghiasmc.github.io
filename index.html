@@ -150,12 +150,16 @@ footer .w{display:grid;gap:18px}
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 // ===== CẬP NHẬT HÀNG NGÀY (sửa ở đây) =====
-const TODAY={ngay:'20/12',tieuDe:'Bắt đáy hay đánh trend? Tích lũy tại MA100 tuần',
- tomTat:'VNINDEX đóng tuần quanh 1.643, tích lũy ngay MA100 tuần (~1.623). Dải Bollinger chưa mở nên xác suất hồi lên rồi mới điều chỉnh tiếp khá cao. Xu hướng dài hạn vẫn giảm, chưa có đáy dài hạn: ưu tiên cổ phiếu đã giảm đủ (như VCB, BID) hơn cổ phiếu trend. VN30F1M về hỗ trợ mạnh 1.730.',
- vung:[[1662,'MA20 ngày 1.662','#dc2626'],[1623,'MA100 tuần 1.623','#16a34a'],[1612,'Đáy gần 1.612','#0284c7']],
- video:'https://www.youtube.com/shorts/U24feCRnDw0'};
+const TODAY={ngay:'21/12',tieuDe:'Chỉnh về 1.590 rồi hồi? Vùng cầu',
+ tomTat:'VNINDEX đóng phiên gần nhất 1.643, dưới MA20 ngày (~1.662). Trung hạn cân bằng, có thể chỉnh nhẹ về vùng cầu 1.590 rồi hồi. Dài hạn còn yếu: ưu tiên mã đã giảm đủ như VCB, BID; TCB có thể còn yếu. Nhóm chứng khoán: FTS, VPX giảm đủ và bắt đầu nổ volume, SSI chờ thêm một nhịp.',
+ vung:[[1662,'MA20 ngày 1.662','#dc2626'],[1612,'Đáy gần 1.612','#0284c7'],[1590,'Vùng cầu 1.590','#16a34a']],
+ video:'https://www.youtube.com/shorts/NqV6VPBBvcs'};
 // Cổ phiếu mới đăng video, mới nhất trước. he: smc = bắt đáy, trend = đánh trend
 const NEW=[
+ {ma:'VNINDEX',ngay:'21/12',he:'ps',h:'Chỉnh về vùng cầu 1.590 rồi hồi? Trung hạn cân bằng',vung:['Vùng cầu 1.590','Kháng cự MA20 1.662'],video:'https://www.youtube.com/shorts/NqV6VPBBvcs'},
+ {ma:'FTS',ngay:'21/12',he:'smc',h:'Giảm đủ, về vùng cầu 15.65, bắt đầu nổ volume',vung:['Vùng cầu 15.65','Kháng cự MA20 17.2'],video:'https://www.youtube.com/shorts/lhlOMcnfUGc'},
+ {ma:'SSI',ngay:'21/12',he:'smc',h:'Chờ thêm một nhịp giảm 4-5% về vùng cầu ~17.3',vung:['Vùng cầu 17.3','Kháng cự MA20 18.8'],video:'https://www.youtube.com/shorts/lhlOMcnfUGc'},
+ {ma:'VPX',ngay:'21/12',he:'smc',h:'Cân bằng nền quanh đáy 13.9, bắt đầu nổ volume',vung:['Nền 13.9 - 14.1','Kháng cự MA20 14.5'],video:'https://www.youtube.com/shorts/lhlOMcnfUGc'},
  {ma:'VNINDEX',ngay:'20/12',he:'ps',h:'Bắt đáy hay đánh trend? Tích lũy tại MA100 tuần ~1.623',vung:['MA100 tuần 1.623','Ưu tiên mã giảm đủ'],video:'https://www.youtube.com/shorts/U24feCRnDw0'},
  {ma:'VN30F1M',ngay:'20/12',he:'ps',h:'Giữ được 1.730 tuần tới? Khung tuần muốn đảo chiều',vung:['Hỗ trợ mạnh 1.730','Đáy cũ'],video:'https://www.youtube.com/shorts/q85qzcnjNNw'},
  {ma:'PCB',ngay:'20/12',he:'trend',h:'Tăng mạnh, động lượng cao: chờ điều chỉnh về MA20 ~10.7',vung:['MA20 ~10.7','Chờ điều chỉnh'],video:'https://www.youtube.com/shorts/j47EIvkt8Ro'},
