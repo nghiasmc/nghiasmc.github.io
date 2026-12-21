@@ -115,25 +115,25 @@ div.tvrow{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:5p
 <div id="instg" class="instg" hidden><div><h3>Cài app Nghĩa SMC Invest</h3><div id="instt"></div><button type="button" id="instx">Đã hiểu</button></div></div>
 <script>(()=>{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});const b=document.getElementById('instb'),g=document.getElementById('instg'),t=document.getElementById('instt');const nw=document.querySelector('nav .w');if(nw&&b.parentElement!==nw)nw.appendChild(b);if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/i.test(ua),inapp=/FBAN|FBAV|Zalo|Instagram|TikTok|musical_ly|Line\//i.test(ua);let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});addEventListener('appinstalled',()=>{b.hidden=true});if(ios||and)b.hidden=false;b.onclick=async()=>{if(ev){ev.prompt();try{await ev.userChoice}catch(e){}ev=null;return}t.innerHTML=inapp?'<p>Anh/chị đang mở web trong Zalo/Facebook/TikTok. Hãy bấm nút <b>⋯</b> ở góc trên rồi chọn <b>Mở bằng trình duyệt</b> ('+(ios?'Safari':'Chrome')+'), sau đó bấm lại <b>📲 Tải app</b>.</p>':ios?'<ol><li>Mở web này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên ⬆ ở dưới màn hình).</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.</li></ol><p>Biểu tượng Nghĩa SMC sẽ nằm trên màn hình, bấm vào là mở thẳng chart.</p>':'<ol><li>Mở web này bằng <b>Chrome</b>.</li><li>Bấm nút <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>), rồi bấm <b>Cài đặt</b>.</li></ol><p>Biểu tượng Nghĩa SMC sẽ nằm trên màn hình, bấm vào là mở thẳng chart.</p>';g.hidden=false};document.getElementById('instx').onclick=()=>{g.hidden=true};g.onclick=e=>{if(e.target===g)g.hidden=true}})()</script>
 <style>
-.ssbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 10px}
+.ssbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
 .ssbar form{display:flex;gap:6px}.ssbar input{width:110px;min-height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);font:600 15px "Be Vietnam Pro",system-ui,sans-serif;text-transform:uppercase}
 .ssbar button,.ssbar a.bt{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .ssbar form button{background:var(--g);color:#fff;border:0}.ssbar button.on{background:#16a34a;color:#fff;border-color:#16a34a}
-.ssb{position:relative;border:1px solid var(--line);border-radius:12px;margin:0 0 10px;overflow:hidden;background:#fff}
-.ssp{position:relative;height:max(240px,calc(50vh - 150px))}.ssv{height:max(70px,11vh);border-top:1px solid var(--line)}
-.ssh{padding:6px 12px 2px;font:italic 700 clamp(15px,1.7vw,24px)/1.2 "Times New Roman",serif;color:#000;border-bottom:1px solid var(--line)}
+.ssb{position:relative;border:1px solid var(--line);border-radius:12px;margin:0 0 6px;overflow:hidden;background:#fff}
+.ssp{position:relative;height:max(200px,calc((100vh - 146px - 12vh)/2))}.ssv{height:max(42px,6vh);border-top:1px solid var(--line)}
+.ssh{position:absolute;right:96px;top:22px;white-space:nowrap;z-index:3;pointer-events:none;text-align:right;font:italic 700 clamp(15px,1.6vw,24px)/1.2 "Times New Roman",serif;color:#000;background:#ffffffb0;padding:0 6px;border-radius:6px}
 .ssh b{font-size:1.35em;margin-right:18px}
 .ssl{position:absolute;left:8px;top:4px;z-index:3;font:12px/1.5 system-ui,sans-serif;color:#333;pointer-events:none;background:#ffffffcc;padding:0 4px;border-radius:4px;max-width:calc(100% - 100px)}
 .ssl i{font-style:normal;font-weight:600}
 .ssvl{position:absolute;left:8px;z-index:3;font:12px system-ui,sans-serif;color:#333;pointer-events:none;background:#ffffffcc;padding:0 4px}
 svg.cl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-@media(max-width:760px){.ssh{font-size:16px}.ssh b{margin-right:8px}.ssl{font-size:10px}}
+@media(max-width:760px){.ssp{height:max(230px,34vh)}.ssh{right:auto;left:6px;top:2px;text-align:left;font-size:13px}.ssl{top:22px;max-width:calc(100% - 80px)!important}.ssbar input{width:80px}.ssbar button,.ssbar a.bt{padding:0 9px}.ssh b{margin-right:8px}.ssl{font-size:10px}}
 </style>
 <section style="border-top:0;padding-top:6px"><div class="w">
-<h1 style="font-size:20px;margin:6px 0 0">So sánh cổ phiếu với VNINDEX</h1>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">So sánh cổ phiếu với VNINDEX</h1>
 <div class="ssbar"><form id="sq"><input id="ssym" placeholder="Nhập mã" maxlength="10" autocomplete="off" aria-label="Mã cổ phiếu"><button type="submit">Xem</button></form><span id="stf"></span><a class="bt" id="tochart" href="chart.html">↩ Chart KT</a><span class="tiny" id="sinfo" style="font-size:13px;color:var(--mut)"></span></div>
-<div class="ssb"><div class="ssh" id="hA"></div><div class="ssp" id="pA"><div class="ssl" id="lA"></div></div><div class="ssv" id="vA" style="position:relative"><div class="ssvl" id="vlA" style="top:2px"></div></div></div>
-<div class="ssb"><div class="ssh" id="hB"></div><div class="ssp" id="pB"><div class="ssl" id="lB"></div></div><div class="ssv" id="vB" style="position:relative"><div class="ssvl" id="vlB" style="top:2px"></div></div></div>
+<div class="ssb"><div class="ssp" id="pA"><div class="ssh" id="hA"></div><div class="ssl" id="lA"></div></div><div class="ssv" id="vA" style="position:relative"><div class="ssvl" id="vlA" style="top:2px"></div></div></div>
+<div class="ssb"><div class="ssp" id="pB"><div class="ssh" id="hB"></div><div class="ssl" id="lB"></div></div><div class="ssv" id="vB" style="position:relative"><div class="ssvl" id="vlB" style="top:2px"></div></div></div>
 <p class="tiny" style="font-size:13px;color:var(--mut)">MA20 xanh dương, MA50 đen, MA100 xanh lá, MA200 tím nét đứt, dải BB(20,2) xám, mây Ichimoku (9, 26, 52) đẩy trước 26 phiên: xanh lá = Span A trên Span B, cam = dưới. Góc nhìn kỹ thuật, không phải khuyến nghị.</p>
 </div></section>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
