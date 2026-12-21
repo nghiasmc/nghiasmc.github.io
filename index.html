@@ -150,13 +150,14 @@ footer .w{display:grid;gap:18px}
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 // ===== CẬP NHẬT HÀNG NGÀY (sửa ở đây) =====
-const TODAY={ngay:'21/12',tieuDe:'Chỉnh về 1.590 rồi hồi? Vùng cầu',
- tomTat:'VNINDEX đóng phiên gần nhất 1.643, dưới MA20 ngày (~1.662). Trung hạn cân bằng, có thể chỉnh nhẹ về vùng cầu 1.590 rồi hồi. Dài hạn còn yếu: ưu tiên mã đã giảm đủ như VCB, BID; TCB có thể còn yếu. Nhóm chứng khoán: FTS, VPX giảm đủ và bắt đầu nổ volume, SSI chờ thêm một nhịp.',
- vung:[[1662,'MA20 ngày 1.662','#dc2626'],[1612,'Đáy gần 1.612','#0284c7'],[1590,'Vùng cầu 1.590','#16a34a']],
- video:'https://www.youtube.com/shorts/NqV6VPBBvcs'};
+const TODAY={ngay:'21/12 tối',tieuDe:'Thủng đáy 1.622, vùng cầu sâu 1.550?',
+ tomTat:'VNINDEX đóng cửa 21/12 ở 1.618,66 (-1,5%), thủng đáy 1.622. Vùng cầu sâu nhất quanh 1.550 - 1.554 (S1 1.550,76, S2 1.544,89, pivot tuần 1.554,66). Chờ phiên nổ volume kèm nến đảo chiều rồi thêm 2-3 phiên mới xác nhận đáy. Phần lớn trụ VN30 đã phá đáy; BID và VCB là mã đã đáy, giảm ít.',
+ vung:[[1622,'Đáy cũ 1.622 (kháng cự)','#dc2626'],[1554,'Pivot tuần 1.554','#0284c7'],[1550,'Vùng cầu 1.550','#16a34a']],
+ video:'https://www.youtube.com/shorts/oSvGc-1_msk'};
 // Cổ phiếu mới đăng video, mới nhất trước. he: smc = bắt đáy, trend = đánh trend
 const NEW=[
  {ma:'BID',ngay:'21/12',he:'smc',h:'Về vùng cầu, RSI tuần quá bán, 2 đáy phân kỳ dương',vung:['Vùng cầu 24 - 24.85','Kháng cự 26 / 27.2'],video:'https://www.youtube.com/shorts/qA1bTfdxHL4'},
+ {ma:'VNINDEX',ngay:'21/12',he:'ps',h:'Tối 21/12: thủng đáy 1.622, chờ vùng cầu 1.550 - 1.554',vung:['Vùng cầu 1.550','Kháng cự 1.622'],video:'https://www.youtube.com/shorts/oSvGc-1_msk'},
  {ma:'VNINDEX',ngay:'21/12',he:'ps',h:'Chỉnh về vùng cầu 1.590 rồi hồi? Trung hạn cân bằng',vung:['Vùng cầu 1.590','Kháng cự MA20 1.662'],video:'https://www.youtube.com/shorts/NqV6VPBBvcs'},
  {ma:'FTS',ngay:'21/12',he:'smc',h:'Giảm đủ, về vùng cầu 15.65, bắt đầu nổ volume',vung:['Vùng cầu 15.65','Kháng cự MA20 17.2'],video:'https://www.youtube.com/shorts/lhlOMcnfUGc'},
  {ma:'SSI',ngay:'21/12',he:'smc',h:'Chờ thêm một nhịp giảm 4-5% về vùng cầu ~17.3',vung:['Vùng cầu 17.3','Kháng cự MA20 18.8'],video:'https://www.youtube.com/shorts/lhlOMcnfUGc'},
