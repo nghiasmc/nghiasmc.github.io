@@ -101,7 +101,7 @@ td[contenteditable]{cursor:text;border-radius:6px;outline:0}td[contenteditable]:
 <div id="instg" class="instg" hidden><div><h3>Cài app Nghĩa SMC Invest</h3><div id="instt"></div><button type="button" id="instx">Đã hiểu</button></div></div>
 <script>(()=>{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});const b=document.getElementById('instb'),g=document.getElementById('instg'),t=document.getElementById('instt');const nw=document.querySelector('nav .w');if(nw&&b.parentElement!==nw)nw.appendChild(b);if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/i.test(ua),inapp=/FBAN|FBAV|Zalo|Instagram|TikTok|musical_ly|Line\//i.test(ua);let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});addEventListener('appinstalled',()=>{b.hidden=true});if(ios||and)b.hidden=false;b.onclick=async()=>{if(ev){ev.prompt();try{await ev.userChoice}catch(e){}ev=null;return}t.innerHTML=inapp?'<p>Anh/chị đang mở web trong Zalo/Facebook/TikTok. Hãy bấm nút <b>⋯</b> ở góc trên rồi chọn <b>Mở bằng trình duyệt</b> ('+(ios?'Safari':'Chrome')+'), sau đó bấm lại <b>📲 Tải app</b>.</p>':ios?'<ol><li>Mở web này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên ⬆ ở dưới màn hình).</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.</li></ol><p>Biểu tượng Nghĩa SMC sẽ nằm trên màn hình, bấm vào là mở thẳng chart.</p>':'<ol><li>Mở web này bằng <b>Chrome</b>.</li><li>Bấm nút <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>), rồi bấm <b>Cài đặt</b>.</li></ol><p>Biểu tượng Nghĩa SMC sẽ nằm trên màn hình, bấm vào là mở thẳng chart.</p>';g.hidden=false};document.getElementById('instx').onclick=()=>{g.hidden=true};g.onclick=e=>{if(e.target===g)g.hidden=true}})()</script>
 <main class="w dm" id="dm">
-<div class="dmh"><div><h1>⚡ PS: Vol + nến đảo chiều</h1><p class="sub">VN30F1M, chọn khung H1 / 15p / 5p / 1p (hệ thống được tối ưu cho khung 5 phút; khung khác để tham khảo, nhật ký và thống kê tính theo khung đang chọn). 3 kiểu vào lệnh chạy song song, mỗi lúc 1 lệnh: <b>3N</b> = 3 nến nhấn chìm xác nhận tại đỉnh/đáy 18 nến (cắt lỗ ngoài cụm); <b>BO</b> = phá hộp tích lũy 9 nến hẹp (≤ 2 lần biên độ TB50) với Vol ≥ 1,5 lần TB20, nến đóng ở 30% đầu (cắt lỗ giữa hộp); <b>NC</b> = nến nhấn chìm 2 cây tại đỉnh/đáy 24 nến (cắt lỗ ngoài cặp nến). Vào giá mở nến sau, đóng lệnh 14:15. Vẫn giữ vùng OB, Vol và Volume Profile để tham khảo.</p></div><div class="tools"><span id="upd" class="sm"></span><button class="dbtn" id="snd" type="button">🔔 Tiếng: bật</button><button class="dbtn" id="rf" type="button">↻ Cập nhật</button></div></div>
+<div class="dmh"><div><h1>⚡ PS: Vol + nến đảo chiều</h1><p class="sub">VN30F1M, chọn khung H1 / 15p / 5p / 1p (hệ thống được tối ưu cho khung 5 phút; khung khác để tham khảo, nhật ký và thống kê tính theo khung đang chọn). 3 kiểu vào lệnh chạy song song, mỗi lúc 1 lệnh: <b>3N</b> = 3 nến nhấn chìm xác nhận tại đỉnh/đáy 18 nến (cắt lỗ ngoài cụm); <b>BO</b> = phá hộp tích lũy 9 nến hẹp (≤ 2 lần biên độ TB50) với Vol ≥ 1,5 lần TB20, nến đóng ở 30% đầu (cắt lỗ giữa hộp); <b>NC</b> = nến nhấn chìm 2 cây tại đỉnh/đáy 24 nến (cắt lỗ ngoài cặp nến). Vào giá mở nến sau, đóng lệnh lúc 14:25 (trước ATC). Vẫn giữ vùng OB, Vol và Volume Profile để tham khảo.</p></div><div class="tools"><span id="upd" class="sm"></span><button class="dbtn" id="snd" type="button">🔔 Tiếng: bật</button><button class="dbtn" id="rf" type="button">↻ Cập nhật</button></div></div>
 <div class="prm" id="prm">
 <label>Khung<span class="tfb" id="tfb"><button type="button" data-r="60">H1</button><button type="button" data-r="15">15p</button><button type="button" data-r="5">5p</button><button type="button" data-r="1">1p</button></span></label>
 <label>Hệ thống<select id="p_sys" style="min-width:330px"><option value="3n">3N nhấn chìm xác nhận + BO phá tích lũy có Vol + NC nhấn chìm 2 nến</option></select></label>
@@ -118,6 +118,8 @@ td[contenteditable]{cursor:text;border-radius:6px;outline:0}td[contenteditable]:
 <button class="dbtn" id="rs" type="button">Mặc định</button>
 </div>
 <div id="bbox"><p class="ld">Đang kiểm tra tài khoản…</p></div>
+<section id="btw" hidden><h2 class="h">🧪 Test theo thời gian</h2><p class="sm">Chọn khoảng ngày rồi bấm Chạy test: hệ thống chạy lại đúng quy tắc trên trang (khung đang chọn, phí 0,4đ/lệnh). Nguồn dữ liệu trong phiên chỉ có từ khoảng 22/06/2026, chọn sớm hơn sẽ không có lệnh.</p>
+<div class="prm" style="margin:0 0 10px"><label>Từ ngày<input type="date" id="bt_a"></label><label>Đến ngày<input type="date" id="bt_b"></label><span class="tfb" id="bt_q"><button type="button" data-m="1">1 tháng</button><button type="button" data-m="3">3 tháng</button><button type="button" data-m="6">6 tháng</button></span><button class="dbtn" id="bt_go" type="button">▶ Chạy test</button></div><div id="bt_out"></div></section>
 <div class="how"><p><b>Tín hiệu Long (OB↑):</b> nến 5 phút chạm vùng cầu (Bu-OB/Bu-BB) đang còn hiệu lực, Vol ≥ mức đặt × trung bình 20 nến, nến tăng có râu dưới dài (≥ mức đặt × thân) hoặc nhấn chìm tăng, đóng cửa ở nửa trên nến. <b>Short (OB↓)</b> ngược lại ở vùng cung.</p><p><b>Tính thử:</b> vào ở giá mở nến sau, cắt lỗ dưới/trên vùng 1 điểm (bỏ qua nếu xa hơn mức tối đa), chốt lời theo R (0 = giữ tới cuối phiên), luôn đóng cuối phiên, phí 0,4 điểm. Chỉ để tham khảo, không phải khuyến nghị.</p></div>
 </main>
 
@@ -215,11 +217,11 @@ function calc(){const n=K.length,R=msbob(K,P.sys=='tr'?P.tzz:P.zz,.33,true),S=R.
     if(s){kd='eng';zz=[eh,el];SL=+(s>0?el-.3:eh+.3).toFixed(1)}}
    if(!s){i++;continue}
    const g={i,s,vx:c.v/va,z:zz,p:c.close,t:c.time,d:D[i],k:kd};sig.push(g);
-   if(i+1>=n){g.pe=c.close;g.sp=SL;g.tp=null;g.note='Vào ở giá mở nến sau (~'+c.close+'), cắt lỗ '+SL+', đóng lúc 14:15';break}
+   if(i+1>=n){g.pe=c.close;g.sp=SL;g.tp=null;g.note='Vào ở giá mở nến sau (~'+c.close+'), cắt lỗ '+SL+', đóng lúc 14:25';break}
    if(D[i+1]!=D[i]){g.note='Hết phiên, bỏ qua';i++;continue}
    const e=K[i+1].open;if((e-SL)*s<=0.3){g.note='Giá mở đã qua mức cắt lỗ, bỏ qua';i++;continue}
    g.ep=+e.toFixed(1);g.sp=SL;g.tp=null;g.ft=K[i+1].time;let x=i+1;
-   for(;x<n;x++){const k=K[x];if(s>0?k.low<=SL:k.high>=SL){g.xp=SL;g.why='Cắt lỗ';break}if(M[x]>=855||(x<n-1&&D[x+1]!=D[x])){g.xp=k.close;g.why='Đóng 14:15';break}}
+   for(;x<n;x++){const k=K[x];if(s>0?k.low<=SL:k.high>=SL){g.xp=SL;g.why='Cắt lỗ';break}if(M[x]+(+TFR||5)>=865||(x<n-1&&D[x+1]!=D[x])){g.xp=k.close;g.why='Đóng 14:25';break}}
    if(g.xp!=null){g.xt=K[x].time;g.pnl=(g.xp-e)*s-FEE;i=x+1}else{g.open=(K[n-1].close-e)*s;g.last=K[n-1].time;break}}
   return {R,sig}}
  if(P.sys=='tr'){sig.length=0;const rm=[];{let q=NaN;for(let i=0;i<n;i++){if(i<19){rm.push(NaN);continue}if(!Number.isFinite(q)){let t=0;for(let j=i-19;j<=i;j++)t+=K[j].v;q=t/20}else q=(q*19+K[i].v)/20;rm.push(q)}}
@@ -305,6 +307,28 @@ const tb=document.getElementById('tfb'),mk=()=>tb.querySelectorAll('button').for
 tb.onclick=async e=>{const b=e.target.closest('button');if(!b||b.dataset.r==TFR)return;TFR=b.dataset.r;localStorage.setItem('nsmc_pstf',TFR);mk();if(!started)return;K=[];lastKey=undefined;box.innerHTML='<p class="ld">Đang tải VN30F1M '+TFN[TFR]+'…</p>';try{await load(true);draw()}catch(x){box.innerHTML='<p>Không tải được dữ liệu, bấm Cập nhật để thử lại.</p>'}}}
 document.getElementById('rf').onclick=()=>started?tick():go(window.nsmcAccess);
 document.addEventListener('nsmc-access',e=>go(e.detail));if(window.nsmcAccess)go(window.nsmcAccess);
+(()=>{const $=id=>document.getElementById(id),W=$('btw'),fd=d=>new Date(d.getTime()+25200000).toISOString().slice(0,10);
+const setM=m=>{const b=new Date(),a=new Date(Date.now()-m*30.4*864e5);$('bt_a').value=fd(a);$('bt_b').value=fd(b)};setM(3);
+$('bt_q').onclick=e=>{const b=e.target.closest('button');if(b)setM(+b.dataset.m)};
+const chk=setInterval(()=>{if(started&&K.length){W.hidden=false;clearInterval(chk)}},1000);
+$('bt_go').onclick=async()=>{const o=$('bt_out'),a=Math.floor(Date.parse($('bt_a').value+'T00:00:00+07:00')/1000),b=Math.floor(Date.parse($('bt_b').value+'T23:59:59+07:00')/1000);
+ if(!(a<b)){o.innerHTML='<p>Chọn lại ngày (từ ngày phải trước đến ngày).</p>';return}
+ o.innerHTML='<p class="ld">Đang tải dữ liệu '+TFN[TFR]+' và chạy test…</p>';$('bt_go').disabled=true;
+ try{const a0=a-5*86400,ps=[];for(let x=a0;x<b;x+=10*86400)ps.push(get(x,Math.min(x+10*86400,b)));const m=new Map();(await Promise.all(ps)).flat().forEach(k=>m.set(k.time,k));const TK=[...m.values()].sort((x,y)=>x.time-y.time);
+  if(TK.length<60){o.innerHTML='<p>Không có dữ liệu trong khoảng này (nguồn chỉ có từ khoảng 22/06/2026).</p>';return}
+  const K0=K;let r;try{K=TK;r=calc()}finally{K=K0}
+  const T=r.sig.filter(g=>g.pnl!=null&&g.t>=a),nm=g=>({'3n':'3N','bo':'BO','eng':'NC'}[g.k]||g.k||'?');
+  if(!T.length){o.innerHTML='<p>Không có lệnh nào trong khoảng này.</p>';return}
+  const sm=L=>{let e=0,pk=0,dd=0,st=0,mx=0,g=0,l=0;L.forEach(x=>{e+=x.pnl;pk=Math.max(pk,e);dd=Math.min(dd,e-pk);if(x.pnl>0){g+=x.pnl;st=0}else{l-=x.pnl;st++;mx=Math.max(mx,st)}});return {n:L.length,w:L.filter(x=>x.pnl>0).length,e,dd,mx,pf:l?g/l:99}};
+  const S=sm(T),c=x=>x>=0?'pp':'pn',f=x=>(x>=0?'+':'')+x.toFixed(1),pf=x=>x>=99?'∞':x.toFixed(2);
+  const mo={};T.forEach(g=>{const k=dk(g.t).slice(0,7);(mo[k]=mo[k]||[]).push(g)});const ty={};T.forEach(g=>{(ty[nm(g)]=ty[nm(g)]||[]).push(g)});
+  const tr=(k,L)=>{const q=sm(L);return `<tr><td style="text-align:left">${k}</td><td>${q.n}</td><td>${q.w} / ${q.n-q.w}</td><td>${Math.round(100*q.w/q.n)}%</td><td class="${c(q.e)}">${f(q.e)}</td><td>${pf(q.pf)}</td><td class="pn">${q.dd.toFixed(1)}</td></tr>`},hd='<tr><th></th><th>Lệnh</th><th>Thắng / thua</th><th>Tỉ lệ thắng</th><th>Tổng điểm</th><th>PF</th><th>Sụt tối đa</th></tr>';
+  o.innerHTML=`<div class="st"><div><small>Số lệnh</small><b>${S.n}</b></div><div><small>Thắng / thua</small><b>${S.w} / ${S.n-S.w} (${Math.round(100*S.w/S.n)}%)</b></div><div><small>Tổng điểm</small><b class="${c(S.e)}">${f(S.e)}</b></div><div><small>PF (lãi/lỗ)</small><b>${pf(S.pf)}</b></div><div><small>Sụt tối đa</small><b class="pn">${S.dd.toFixed(1)}</b></div><div><small>Thua liên tiếp dài nhất</small><b>${S.mx}</b></div></div>
+<div class="tw"><table class="tb"><tr><th style="text-align:left">Theo kiểu lệnh</th>${hd.slice(13)}${Object.entries(ty).map(([k,L])=>tr(k,L)).join('')}</table></div>
+<div class="tw" style="margin-top:10px"><table class="tb"><tr><th style="text-align:left">Theo tháng</th>${hd.slice(13)}${Object.keys(mo).sort().map(k=>tr(k.slice(5)+'/'+k.slice(0,4),mo[k])).join('')}</table></div>
+<details style="margin-top:10px"><summary>Xem ${S.n} lệnh</summary><div class="tw"><table class="tb"><tr><th>Ngày giờ</th><th>Lệnh</th><th>Vào</th><th>Cắt lỗ</th><th>Ra</th><th>Điểm</th></tr>${T.slice().reverse().map(g=>`<tr><td>${ds(dk(g.t))} ${tm(g.t)}</td><td><b style="color:${g.s>0?'#16a34a':'#f97316'}">${nm(g)}${g.s>0?'↑ Long':'↓ Short'}</b></td><td>${g.ep}</td><td>${g.sp}</td><td>${tm(g.xt)} @ ${+g.xp.toFixed(1)} (${g.why})</td><td class="${c(g.pnl)}">${f(g.pnl)}</td></tr>`).join('')}</table></div></details>
+<p class="sm">Kết quả quá khứ chỉ để tham khảo, không đảm bảo tương lai, không phải khuyến nghị.</p>`}
+ catch(x){o.innerHTML='<p>Lỗi tải dữ liệu, thử lại.</p>';console.log(x)}finally{$('bt_go').disabled=false}}})();
 </script>
 
 </body></html>
