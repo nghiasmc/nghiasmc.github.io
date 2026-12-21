@@ -64,7 +64,7 @@ function draw(){
 <small>📞 ${u.phone?esc(u.phone)+(z?` · <a href="${z}" target="_blank" rel="noopener">Nhắn Zalo</a>`:''):'(chưa có SĐT)'}</small>
 <small>✉️ ${esc(u.email)} · ${u.provider==='google.com'?'Google':'Email'} · đăng ký ${esc(dt(u.createdAt))}</small>
 <small>🕒 Vào lần cuối: ${ls(u)?esc(dt(u.lastSeen)):'chưa ghi nhận'}</small>
-<small>⏳ Hạn dùng: ${hd(u)}${u.grp==='dt'||!u.grp?' · dùng thử 1 tháng từ ngày mở tài khoản':''}</small></div>
+<small>⏳ Hạn dùng: ${hd(u)}${u.grp==='dt'||!u.grp?' · dùng thử 15 ngày từ ngày duyệt':''}</small></div>
 ${u.grp==='cd'?`<select class="gs ex1" data-m="${esc(u.id)}"><option value="">➕ Gia hạn...</option>${[1,2,3,4,5,6,9,12].map(n=>`<option value="${n}">+${n} tháng</option>`).join('')}</select>`:''}
 ${u.approved?`<button class="un" data-a="un" data-id="${esc(u.id)}">Bỏ duyệt</button>`:`<button class="ap" data-a="ap" data-id="${esc(u.id)}">✓ Duyệt</button>`}
 <select class="gs" data-g="${esc(u.id)}"><option value="">Phân loại...</option><option value="dt" ${u.grp==='dt'?'selected':''}>⏳ Dùng thử</option><option value="cd" ${u.grp==='cd'?'selected':''}>🔄 Chuyển đổi</option><option value="kh" ${u.grp==='kh'?'selected':''}>👤 Khách hàng</option><option value="nv" ${u.grp==='nv'?'selected':''}>👔 Nhân viên</option></select>
