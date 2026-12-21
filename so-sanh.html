@@ -121,7 +121,7 @@ div.tvrow{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:5p
 .ssbar form button{background:var(--g);color:#fff;border:0}.ssbar button.on{background:#16a34a;color:#fff;border-color:#16a34a}
 .ssb{position:relative;border:1px solid var(--line);border-radius:12px;margin:0 0 6px;overflow:hidden;background:#fff}
 .ssp{position:relative;height:max(220px,calc((100vh - 140px)/2))}.ssv{height:max(42px,6vh);border-top:1px solid var(--line)}
-.ssh{position:absolute;right:96px;top:22px;white-space:nowrap;z-index:3;pointer-events:none;text-align:right;font:italic 700 clamp(15px,1.6vw,24px)/1.2 "Times New Roman",serif;color:#000;background:#ffffffb0;padding:0 6px;border-radius:6px}
+.ssh{position:absolute;right:92px;top:0;white-space:nowrap;z-index:3;pointer-events:none;text-align:right;font:italic 700 clamp(15px,1.6vw,24px)/1.2 "Times New Roman",serif;color:#000;background:#ffffffb0;padding:0 6px;border-radius:6px}
 .ssh b{font-size:1.35em;margin-right:18px}
 .ssl{position:absolute;left:8px;top:4px;z-index:3;font:12px/1.5 system-ui,sans-serif;color:#333;pointer-events:none;background:#ffffffcc;padding:0 4px;border-radius:4px;max-width:calc(100% - 100px)}
 .ssl i{font-style:normal;font-weight:600}
@@ -163,6 +163,7 @@ let h='';for(let s=0;s<pts.length;){if(!pts[s]){s++;continue}let e=s;while(e+1<p
 const leg=(o,i)=>{const d=o.d;if(!d)return;const n=d.t.length;if(i==null||i<0||i>=n)i=n-1;const k=o.k,g=x=>f2(x[i]);
 o.l.innerHTML=o.sym+' · '+tf[0]+' · O '+f2(d.o[i])+' H '+f2(d.h[i])+' L '+f2(d.l[i])+' C '+f2(d.c[i])+' · <i style="color:#0000ff">MA20 '+g(k.m20)+'</i> · <i>MA50 '+g(k.m50)+'</i> · <i style="color:#16a34a">MA100 '+g(k.m100)+'</i> · <i style="color:#ff00ff">MA200 '+g(k.m200)+'</i> · <i style="color:#888">BB '+g(k.bt)+' / '+g(k.bb)+'</i>';
 o.vl.textContent='Vol '+fv(d.v[i])+' · Vol 20 phiên '+fv(Math.round(k.vm[i]||0))};
+const fitL=o=>{o.l.style.maxWidth=innerWidth>760?Math.max(200,o.pe.clientWidth-o.h.offsetWidth-110)+'px':''};
 const home=o=>{if(!o.d)return;const n=o.d.t.length,vis=Math.min(n,tf[1]=='D'?130:tf[1]=='60'?150:100);lock=true;o.c.timeScale().setVisibleLogicalRange({from:n-vis,to:n+30});lock=false;o.c.priceScale('right').applyOptions({autoScale:true})};
 const set=(o,s,d)=>{o.c.applyOptions({timeScale:{timeVisible:tf[1]=='60'}});o.d=d;o.sym=s;const n=d.t.length,t=d.t.map(T),C=d.c,k={m20:sma(C,20),m50:sma(C,50),m100:sma(C,100),m200:sma(C,200),vm:sma(d.v,20)};const sdv=sd(C,20,k.m20);k.bt=k.m20.map((m,i)=>m+2*sdv[i]);k.bb=k.m20.map((m,i)=>m-2*sdv[i]);o.k=k;
 const ts=mid(d.h,d.l,9),kj=mid(d.h,d.l,26);o.A=ts.map((x,i)=>(x+kj[i])/2);o.B=mid(d.h,d.l,52);
@@ -170,7 +171,7 @@ o.cs.setData(t.map((x,i)=>({time:x,open:d.o[i],high:d.h[i],low:d.l[i],close:C[i]
 for(const nm of ['m20','m50','m100','m200','bt','bb'])o[nm].setData(t.map((x,i)=>isFinite(k[nm][i])?{time:x,value:k[nm][i]}:{time:x}));
 const vr=rma(d.v,20),vc=d.v.map((x,i)=>{const m=vr[i];if(!isFinite(m))return'#808080';return x>=m*2.2?'#a855f7':x>=m*1.8?'#ef4444':x>=m*1.2?'#fb923c':x>=m*.8?'#22c55e':x>=m*.4?'#3b82f6':'#6b7280'});o.vs.setData(t.map((x,i)=>({time:x,value:d.v[i],color:vc[i]})));o.vm.setData(t.map((x,i)=>isFinite(k.vm[i])?{time:x,value:k.vm[i]}:{time:x}));
 const L=C[n-1],P=n>1?C[n-2]:L,dd=L-P,pc=P?dd/P*100:0;o.h.innerHTML='<b>'+s+'</b>Giá : '+f2(L)+' &nbsp; - % T/G : '+(dd>=0?'+':'')+f2(+dd.toFixed(2))+' ('+(pc>=0?'+':'')+pc.toFixed(2)+'%)';
-home(o);leg(o,null);draw(o)};
+home(o);leg(o,null);draw(o);fitL(o)};
 const get=async s=>{const to=Math.floor(Date.now()/1000),from=to-86400*tf[2],ag=tf[1]=='W'||tf[1]=='M';let d=await(await fetch('https://dchart-api.vndirect.com.vn/dchart/history?resolution='+(ag?'D':tf[1])+'&symbol='+s+'&from='+from+'&to='+to)).json();if(d.s!=='ok'||!d.t||!d.t.length)throw s;return ag?agg(d,tf[1]):d};
 let busy=false;const load=async()=>{if(busy)return;busy=true;$('sinfo').textContent='Đang tải '+sym+' và VNINDEX...';$('ssym').value=sym;$('tochart').href='chart.html?s='+sym;document.title=sym+' so với VNINDEX | Nghĩa SMC Invest';
 try{const [a,b]=await Promise.all([get(sym),get('VNINDEX')]);set(A,sym,a);set(B,'VNINDEX',b);$('sinfo').textContent='';history.replaceState(null,'','?s='+sym+(tf[1]=='D'?'':'&tf='+tf[0]))}catch(e){$('sinfo').textContent='Không tải được mã '+sym+'. Thử lại hoặc nhập mã khác.'}busy=false};
@@ -178,7 +179,7 @@ const tb=$('stf');for(const x of TF){const b=document.createElement('button');b.
 const q=TF.find(x=>x[0]==Q.get('tf'));if(q){tf=q;for(const y of tb.children)y.classList.toggle('on',y.textContent==q[0])}
 $('srst').onclick=()=>{home(A);home(B)};
 $('sq').onsubmit=e=>{e.preventDefault();const v=$('ssym').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v){sym=v;load()}};
-const rs=()=>{for(const o of [A,B]){o.c.applyOptions({width:o.pe.clientWidth,height:o.pe.clientHeight});draw(o)}};new ResizeObserver(rs).observe(document.body);
+const rs=()=>{for(const o of [A,B]){o.c.applyOptions({width:o.pe.clientWidth,height:o.pe.clientHeight});fitL(o);draw(o)}};new ResizeObserver(rs).observe(document.body);
 load()})();
 </script>
 
