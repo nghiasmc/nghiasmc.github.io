@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>relay</title></head>
+<body><p id="s">...</p>
+<script>
+// Chuyển file video của kênh sang tab đăng bài (TikTok/Facebook/YouTube) đã mở trang này.
+const OK_ORIGINS=['https://www.tiktok.com','https://www.facebook.com','https://business.facebook.com','https://studio.youtube.com'];
+const PREFIX='https://raw.githubusercontent.com/nghiasmc/nghiasmc.github.io/';
+const q=new URLSearchParams(location.search);const u=q.get('u')||'';const to=q.get('to')||'';
+const s=document.getElementById('s');
+(async()=>{
+ if(!u.startsWith(PREFIX)||!OK_ORIGINS.includes(to)||!window.opener){s.textContent='bad request';return;}
+ s.textContent='downloading';
+ const r=await fetch(u);const buf=await r.arrayBuffer();
+ const name=u.split('/').pop();
+ window.opener.postMessage({nsmcRelay:1,name,buf},to,[buf]);
+ s.textContent='sent '+name;setTimeout(()=>window.close(),1500);
+})().catch(e=>s.textContent='err '+e);
+</script></body></html>
