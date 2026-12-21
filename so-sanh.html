@@ -120,20 +120,20 @@ div.tvrow{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:5p
 .ssbar button,.ssbar a.bt{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .ssbar form button{background:var(--g);color:#fff;border:0}.ssbar button.on{background:#16a34a;color:#fff;border-color:#16a34a}
 .ssb{position:relative;border:1px solid var(--line);border-radius:12px;margin:0 0 6px;overflow:hidden;background:#fff}
-.ssp{position:relative;height:max(200px,calc((100vh - 146px - 12vh)/2))}.ssv{height:max(42px,6vh);border-top:1px solid var(--line)}
+.ssp{position:relative;height:max(220px,calc((100vh - 140px)/2))}.ssv{height:max(42px,6vh);border-top:1px solid var(--line)}
 .ssh{position:absolute;right:96px;top:22px;white-space:nowrap;z-index:3;pointer-events:none;text-align:right;font:italic 700 clamp(15px,1.6vw,24px)/1.2 "Times New Roman",serif;color:#000;background:#ffffffb0;padding:0 6px;border-radius:6px}
 .ssh b{font-size:1.35em;margin-right:18px}
 .ssl{position:absolute;left:8px;top:4px;z-index:3;font:12px/1.5 system-ui,sans-serif;color:#333;pointer-events:none;background:#ffffffcc;padding:0 4px;border-radius:4px;max-width:calc(100% - 100px)}
 .ssl i{font-style:normal;font-weight:600}
-.ssvl{position:absolute;left:8px;z-index:3;font:12px system-ui,sans-serif;color:#333;pointer-events:none;background:#ffffffcc;padding:0 4px}
+.ssvl{position:absolute;left:8px;bottom:calc(16% + 24px);z-index:3;font:12px system-ui,sans-serif;color:#333;pointer-events:none;background:#ffffffcc;padding:0 4px}
 svg.cl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-@media(max-width:760px){.ssp{height:max(230px,34vh)}.ssh{right:auto;left:6px;top:2px;text-align:left;font-size:13px}.ssl{top:22px;max-width:calc(100% - 80px)!important}.ssbar input{width:80px}.ssbar button,.ssbar a.bt{padding:0 9px}.ssh b{margin-right:8px}.ssl{font-size:10px}}
+@media(max-width:760px){.ssp{height:max(260px,40vh)}.ssh{right:auto;left:6px;top:2px;text-align:left;font-size:13px}.ssl{top:22px;max-width:calc(100% - 80px)!important}.ssbar input{width:80px}.ssbar button,.ssbar a.bt{padding:0 9px}.ssh b{margin-right:8px}.ssl{font-size:10px}}
 </style>
 <section style="border-top:0;padding-top:6px"><div class="w">
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">So sánh cổ phiếu với VNINDEX</h1>
 <div class="ssbar"><form id="sq"><input id="ssym" placeholder="Nhập mã" maxlength="10" autocomplete="off" aria-label="Mã cổ phiếu"><button type="submit">Xem</button></form><span id="stf"></span><a class="bt" id="tochart" href="chart.html">↩ Chart KT</a><span class="tiny" id="sinfo" style="font-size:13px;color:var(--mut)"></span></div>
-<div class="ssb"><div class="ssp" id="pA"><div class="ssh" id="hA"></div><div class="ssl" id="lA"></div></div><div class="ssv" id="vA" style="position:relative"><div class="ssvl" id="vlA" style="top:2px"></div></div></div>
-<div class="ssb"><div class="ssp" id="pB"><div class="ssh" id="hB"></div><div class="ssl" id="lB"></div></div><div class="ssv" id="vB" style="position:relative"><div class="ssvl" id="vlB" style="top:2px"></div></div></div>
+<div class="ssb"><div class="ssp" id="pA"><div class="ssh" id="hA"></div><div class="ssl" id="lA"></div><div class="ssvl" id="vlA"></div></div></div>
+<div class="ssb"><div class="ssp" id="pB"><div class="ssh" id="hB"></div><div class="ssl" id="lB"></div><div class="ssvl" id="vlB"></div></div></div>
 <p class="tiny" style="font-size:13px;color:var(--mut)">MA20 xanh dương, MA50 đen, MA100 xanh lá, MA200 tím nét đứt, dải BB(20,2) xám, mây Ichimoku (9, 26, 52) đẩy trước 26 phiên: xanh lá = Span A trên Span B, cam = dưới. Góc nhìn kỹ thuật, không phải khuyến nghị.</p>
 </div></section>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
@@ -147,20 +147,20 @@ const rma=(a,n)=>{const o=[];let p=NaN;for(let i=0;i<a.length;i++){if(i<n-1){o.p
 const sd=(a,p,m)=>a.map((_,i)=>{if(i<p-1)return NaN;let s=0;for(let j=i-p+1;j<=i;j++)s+=(a[j]-m[i])**2;return Math.sqrt(s/p)});
 const mid=(H,L,p)=>H.map((_,i)=>{if(i<p-1)return NaN;let h=-Infinity,l=Infinity;for(let j=i-p+1;j<=i;j++){h=Math.max(h,H[j]);l=Math.min(l,L[j])}return(h+l)/2});
 const opt=(el,h)=>({width:el.clientWidth,height:h||el.clientHeight,layout:{background:{color:'#fff'},textColor:'#131722',fontFamily:'system-ui,sans-serif'},grid:{vertLines:{color:'#f0f2f5'},horzLines:{color:'#f0f2f5'}},rightPriceScale:{borderColor:'#e0e3eb',minimumWidth:86},timeScale:{borderColor:'#e0e3eb',timeVisible:true,rightOffset:30},crosshair:{mode:0},localization:{priceFormatter:p=>f2(p)}});
-const mk=(pid,vid,hid,lid,vlid)=>{const pe=$(pid),ve=$(vid);const c=LightweightCharts.createChart(pe,opt(pe)),v=LightweightCharts.createChart(ve,opt(ve));v.applyOptions({localization:{priceFormatter:x=>fv(Math.round(x))},timeScale:{visible:false},rightPriceScale:{minimumWidth:86,scaleMargins:{top:.15,bottom:0}}});
+const mk=(pid,vid,hid,lid,vlid)=>{const pe=$(pid),ve=null;const c=LightweightCharts.createChart(pe,opt(pe)),v=c;c.priceScale('right').applyOptions({scaleMargins:{top:.06,bottom:.2}});
 const L=(color,w,st,nl)=>c.addLineSeries({color,lineWidth:w||1,lineStyle:st||0,priceLineVisible:false,lastValueVisible:!nl,crosshairMarkerVisible:false});
 const o={c,v,pe,ve,h:$(hid),l:$(lid),vl:$(vlid),bt:L('#b0b0b0',1,0,1),bb:L('#b0b0b0',1,0,1),m200:L('#ff00ff',1,2),m100:L('#16a34a'),m50:L('#000000',2),m20:L('#0000ff'),
 cs:c.addCandlestickSeries({upColor:'#0000ff',downColor:'#ff0000',borderUpColor:'#0000ff',borderDownColor:'#ff0000',wickUpColor:'#0000ff',wickDownColor:'#ff0000'}),
-vs:v.addHistogramSeries({priceFormat:{type:'custom',formatter:x=>fv(Math.round(x))},priceLineVisible:false}),vm:v.addLineSeries({color:'#131722',lineWidth:1,lineStyle:0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false}),d:null,A:null,B:null};
+vs:v.addHistogramSeries({priceScaleId:'v',priceFormat:{type:'custom',formatter:x=>fv(Math.round(x))},priceLineVisible:false,lastValueVisible:false}),vm:v.addLineSeries({priceScaleId:'v',color:'#131722',lineWidth:1,lineStyle:0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false}),d:null,A:null,B:null};
 o.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');o.svg.setAttribute('class','cl');pe.appendChild(o.svg);
-c.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(r)v.timeScale().setVisibleLogicalRange(r);draw(o)});
+c.priceScale('v').applyOptions({scaleMargins:{top:.84,bottom:0}});c.timeScale().subscribeVisibleLogicalRangeChange(()=>draw(o));
 c.subscribeCrosshairMove(p=>leg(o,p&&p.logical!=null?Math.round(p.logical):null));return o};
 const A=mk('pA','vA','hA','lA','vlA'),B=mk('pB','vB','hB','lB','vlB');
 const draw=o=>{const d=o.d;if(!d||!o.A){o.svg.innerHTML='';return}const ts=o.c.timeScale(),Y=p=>o.cs.priceToCoordinate(p),n=d.t.length,pts=[];for(let i=0;i<n;i++){const a=o.A[i],b=o.B[i];if(!isFinite(a)||!isFinite(b)){pts.push(null);continue}const x=ts.logicalToCoordinate(i+26),ya=Y(a),yb=Y(b);pts.push(x==null||ya==null||yb==null?null:[x,ya,yb,a>b])}
 let h='';for(let s=0;s<pts.length;){if(!pts[s]){s++;continue}let e=s;while(e+1<pts.length&&pts[e+1]&&pts[e+1][3]==pts[s][3])e++;const p=pts.slice(s,Math.min(e+2,pts.length)).filter(Boolean);if(p.length>1)h+='<polygon points="'+p.map(q=>q[0]+','+q[1]).join(' ')+' '+p.slice().reverse().map(q=>q[0]+','+q[2]).join(' ')+'" fill="'+(pts[s][3]?'#33dd33':'#ffa65c')+'" fill-opacity=".55"/>';s=e+1}o.svg.innerHTML=h};
 const leg=(o,i)=>{const d=o.d;if(!d)return;const n=d.t.length;if(i==null||i<0||i>=n)i=n-1;const k=o.k,g=x=>f2(x[i]);
 o.l.innerHTML=o.sym+' · '+tf[0]+' · O '+f2(d.o[i])+' H '+f2(d.h[i])+' L '+f2(d.l[i])+' C '+f2(d.c[i])+' · <i style="color:#0000ff">MA20 '+g(k.m20)+'</i> · <i>MA50 '+g(k.m50)+'</i> · <i style="color:#16a34a">MA100 '+g(k.m100)+'</i> · <i style="color:#ff00ff">MA200 '+g(k.m200)+'</i> · <i style="color:#888">BB '+g(k.bt)+' / '+g(k.bb)+'</i>';
-o.vl.textContent='Volume '+fv(d.v[i])+' · Vol 20 phiên '+fv(Math.round(k.vm[i]||0))};
+o.vl.textContent='Vol '+fv(d.v[i])+' · Vol 20 phiên '+fv(Math.round(k.vm[i]||0))};
 const set=(o,s,d)=>{o.d=d;o.sym=s;const n=d.t.length,t=d.t.map(T),C=d.c,k={m20:sma(C,20),m50:sma(C,50),m100:sma(C,100),m200:sma(C,200),vm:sma(d.v,20)};const sdv=sd(C,20,k.m20);k.bt=k.m20.map((m,i)=>m+2*sdv[i]);k.bb=k.m20.map((m,i)=>m-2*sdv[i]);o.k=k;
 const ts=mid(d.h,d.l,9),kj=mid(d.h,d.l,26);o.A=ts.map((x,i)=>(x+kj[i])/2);o.B=mid(d.h,d.l,52);
 o.cs.setData(t.map((x,i)=>({time:x,open:d.o[i],high:d.h[i],low:d.l[i],close:C[i]})));
@@ -174,7 +174,7 @@ try{const [a,b]=await Promise.all([get(sym),get('VNINDEX')]);set(A,sym,a);set(B,
 const tb=$('stf');for(const x of TF){const b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=()=>{tf=x;for(const y of tb.children)y.classList.toggle('on',y===b);load()};tb.appendChild(b);if(x===tf)b.classList.add('on')}
 const q=TF.find(x=>x[0]==Q.get('tf'));if(q){tf=q;for(const y of tb.children)y.classList.toggle('on',y.textContent==q[0])}
 $('sq').onsubmit=e=>{e.preventDefault();const v=$('ssym').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v){sym=v;load()}};
-const rs=()=>{for(const o of [A,B]){o.c.applyOptions({width:o.pe.clientWidth,height:o.pe.clientHeight});o.v.applyOptions({width:o.ve.clientWidth,height:o.ve.clientHeight});draw(o)}};new ResizeObserver(rs).observe(document.body);
+const rs=()=>{for(const o of [A,B]){o.c.applyOptions({width:o.pe.clientWidth,height:o.pe.clientHeight});draw(o)}};new ResizeObserver(rs).observe(document.body);
 load()})();
 </script>
 
