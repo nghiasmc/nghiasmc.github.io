@@ -491,5 +491,11 @@ document.querySelectorAll('.pw').forEach(w=>{const b=document.createElement('but
 </script>
 <script src="wl.js?v=5"></script>
 <script src="ll.js?v=2"></script>
+<script>
+// Điện thoại: đưa Watchlist / Chỉ số / Lệnh lớn lên một hàng riêng dễ thấy (hàng công cụ cuộn ngang thường che mất)
+(()=>{const mq=matchMedia('(max-width:760px)');const st=document.createElement('style');st.textContent='.mtools{display:flex;gap:6px;margin:0 0 6px;flex-wrap:wrap}.mtools[hidden]{display:none}.mtools>button{min-height:32px!important;font-size:13px!important;padding:0 10px!important;flex:0 0 auto}';document.head.appendChild(st);
+let box=null;const place=()=>{const row=document.querySelector('.tvrow');if(!row)return;const els=['.wlb','.fab','.llb'].map(q=>document.querySelector(q)).filter(Boolean);if(mq.matches){if(!box){box=document.createElement('div');box.className='mtools'}if(box.parentNode!==row.parentNode)row.before(box);els.forEach(e=>{if(e.parentNode!==box)box.append(e)});box.hidden=!els.some(e=>!e.hidden)}else if(box){els.forEach(e=>row.append(e));box.remove();box=null}};
+document.addEventListener('nsmc-access',()=>setTimeout(place,50));mq.addEventListener('change',place);[0,800,2000,5000].forEach(t=>setTimeout(place,t));new MutationObserver(()=>{if(box)box.hidden=![...box.children].some(e=>!e.hidden)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']})})();
+</script>
 <script type="module" src="acc.js"></script>
 </body></html>
