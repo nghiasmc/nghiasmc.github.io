@@ -115,6 +115,7 @@ div.tvrow{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:5p
 <div id="instg" class="instg" hidden><div><h3>Cài app Nghĩa SMC Invest</h3><div id="instt"></div><button type="button" id="instx">Đã hiểu</button></div></div>
 <script>(()=>{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});const b=document.getElementById('instb'),g=document.getElementById('instg'),t=document.getElementById('instt');const nw=document.querySelector('nav .w');if(nw&&b.parentElement!==nw)nw.appendChild(b);if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/i.test(ua),inapp=/FBAN|FBAV|Zalo|Instagram|TikTok|musical_ly|Line\//i.test(ua);let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});addEventListener('appinstalled',()=>{b.hidden=true});if(ios||and)b.hidden=false;b.onclick=async()=>{if(ev){ev.prompt();try{await ev.userChoice}catch(e){}ev=null;return}t.innerHTML=inapp?'<p>Anh/chị đang mở web trong Zalo/Facebook/TikTok. Hãy bấm nút <b>⋯</b> ở góc trên rồi chọn <b>Mở bằng trình duyệt</b> ('+(ios?'Safari':'Chrome')+'), sau đó bấm lại <b>📲 Tải app</b>.</p>':ios?'<ol><li>Mở web này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên ⬆ ở dưới màn hình).</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.</li></ol><p>Biểu tượng Nghĩa SMC sẽ nằm trên màn hình, bấm vào là mở thẳng chart.</p>':'<ol><li>Mở web này bằng <b>Chrome</b>.</li><li>Bấm nút <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>), rồi bấm <b>Cài đặt</b>.</li></ol><p>Biểu tượng Nghĩa SMC sẽ nằm trên màn hình, bấm vào là mở thẳng chart.</p>';g.hidden=false};document.getElementById('instx').onclick=()=>{g.hidden=true};g.onclick=e=>{if(e.target===g)g.hidden=true}})()</script>
 <style>
+.tvbox.ssw{height:auto!important;border:0!important;border-radius:0!important;overflow:visible!important;background:none!important}.ssw .ssb:last-child{margin-bottom:0}
 .ssbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
 .ssbar form{display:flex;gap:6px}.ssbar input{width:110px;min-height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);font:600 15px "Be Vietnam Pro",system-ui,sans-serif;text-transform:uppercase}
 .ssbar button,.ssbar a.bt{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
@@ -131,9 +132,10 @@ svg.cl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
 </style>
 <section style="border-top:0;padding-top:6px"><div class="w">
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">So sánh cổ phiếu với VNINDEX</h1>
-<div class="ssbar"><form id="sq"><input id="ssym" placeholder="Nhập mã" maxlength="10" autocomplete="off" aria-label="Mã cổ phiếu"><button type="submit">Xem</button></form><span id="stf"></span><button type="button" id="srst" title="Đưa cả hai chart về vị trí ban đầu">↺ Đặt lại</button><a class="bt" id="tochart" href="chart.html">↩ Chart KT</a><span class="tiny" id="sinfo" style="font-size:13px;color:var(--mut)"></span></div>
-<div class="ssb"><div class="ssp" id="pA"><div class="ssh" id="hA"></div><div class="ssl" id="lA"></div><div class="ssvl" id="vlA"></div></div></div>
+<div class="ssbar tvrow"><form id="tvq"><input id="tvsym" placeholder="Nhập mã" maxlength="10" autocomplete="off" aria-label="Mã cổ phiếu"><button type="submit">Xem</button></form><span id="stf"></span><button type="button" id="tvreset" title="Đưa cả hai chart về vị trí ban đầu">↺ Đặt lại</button><a class="bt" id="tochart" href="chart.html">↩ Chart KT</a><span class="tiny" id="sinfo" style="font-size:13px;color:var(--mut)"></span></div>
+<div class="tvbox ssw"><div class="ssb"><div class="ssp" id="pA"><div class="ssh" id="hA"></div><div class="ssl" id="lA"></div><div class="ssvl" id="vlA"></div></div></div>
 <div class="ssb"><div class="ssp" id="pB"><div class="ssh" id="hB"></div><div class="ssl" id="lB"></div><div class="ssvl" id="vlB"></div></div></div>
+</div>
 <p class="tiny" style="font-size:13px;color:var(--mut)">MA20 xanh dương, MA50 đen, MA100 xanh lá, MA200 tím nét đứt, dải BB(20,2) xám, mây Ichimoku (9, 26, 52) đẩy trước 26 phiên: xanh lá = Span A trên Span B, cam = dưới. Góc nhìn kỹ thuật, không phải khuyến nghị.</p>
 </div></section>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
@@ -173,13 +175,13 @@ const vr=rma(d.v,20),vc=d.v.map((x,i)=>{const m=vr[i];if(!isFinite(m))return'#80
 const L=C[n-1],P=n>1?C[n-2]:L,dd=L-P,pc=P?dd/P*100:0;o.h.innerHTML='<b>'+s+'</b>Giá : '+f2(L)+' &nbsp; - % T/G : '+(dd>=0?'+':'')+f2(+dd.toFixed(2))+' ('+(pc>=0?'+':'')+pc.toFixed(2)+'%)';
 home(o);leg(o,null);draw(o);fitL(o)};
 const get=async s=>{const to=Math.floor(Date.now()/1000),from=to-86400*tf[2],ag=tf[1]=='W'||tf[1]=='M';let d=await(await fetch('https://dchart-api.vndirect.com.vn/dchart/history?resolution='+(ag?'D':tf[1])+'&symbol='+s+'&from='+from+'&to='+to)).json();if(d.s!=='ok'||!d.t||!d.t.length)throw s;return ag?agg(d,tf[1]):d};
-let busy=false;const load=async()=>{if(busy)return;busy=true;$('sinfo').textContent='Đang tải '+sym+' và VNINDEX...';$('ssym').value=sym;$('tochart').href='chart.html?s='+sym;document.title=sym+' so với VNINDEX | Nghĩa SMC Invest';
+let busy=false;const load=async()=>{if(busy)return;busy=true;$('sinfo').textContent='Đang tải '+sym+' và VNINDEX...';$('tvsym').value=sym;$('tochart').href='chart.html?s='+sym;document.title=sym+' so với VNINDEX | Nghĩa SMC Invest';
 try{const [a,b]=await Promise.all([get(sym),get('VNINDEX')]);set(A,sym,a);set(B,'VNINDEX',b);$('sinfo').textContent='';history.replaceState(null,'','?s='+sym+(tf[1]=='D'?'':'&tf='+tf[0]))}catch(e){$('sinfo').textContent='Không tải được mã '+sym+'. Thử lại hoặc nhập mã khác.'}busy=false};
 const tb=$('stf');for(const x of TF){const b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=()=>{tf=x;for(const y of tb.children)y.classList.toggle('on',y===b);load()};tb.appendChild(b);if(x===tf)b.classList.add('on')}
 const q=TF.find(x=>x[0]==Q.get('tf'));if(q){tf=q;for(const y of tb.children)y.classList.toggle('on',y.textContent==q[0])}
-$('srst').onclick=()=>{home(A);home(B)};
-$('sq').onsubmit=e=>{e.preventDefault();const v=$('ssym').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v){sym=v;load()}};
-const rs=()=>{for(const o of [A,B]){o.c.applyOptions({width:o.pe.clientWidth,height:o.pe.clientHeight});fitL(o);draw(o)}};new ResizeObserver(rs).observe(document.body);
+$('tvreset').onclick=()=>{home(A);home(B)};
+$('tvq').onsubmit=e=>{e.preventDefault();const v=$('tvsym').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v){sym=v;load()}};
+const rs=()=>{for(const o of [A,B]){o.c.applyOptions({width:o.pe.clientWidth,height:o.pe.clientHeight});fitL(o);draw(o)}};{const ro=new ResizeObserver(rs);ro.observe(document.body);for(const e of document.querySelectorAll('.ssb'))ro.observe(e)}
 load()})();
 </script>
 
@@ -189,4 +191,6 @@ load()})();
 <div class="warn">Nội dung trên trang là góc nhìn cá nhân phục vụ mục đích chia sẻ kiến thức, không phải khuyến nghị đầu tư. Nhà đầu tư tự chịu trách nhiệm với quyết định của mình.</div>
 <div>© 2026 Nghĩa SMC Invest</div>
 </div></footer>
+<script src="wl.js?v=5"></script>
+<script type="module" src="acc.js"></script>
 </body></html>
