@@ -18,7 +18,7 @@ export const CONTACT={name:'Nghĩa SMC Invest',zalo:'0385463679',zaloTxt:'0385 4
 const ms=t=>t&&t.toMillis?t.toMillis():(t instanceof Date?t.getTime():(typeof t==='number'?t:0));
 export const expOf=p=>{if(!p)return 0;if(p.exp)return ms(p.exp);const b=ms(p.approvedAt)||ms(p.createdAt);return b?b+TRIAL_DAYS*864e5:0};
 const expired=p=>{const e=expOf(p);return !!e&&Date.now()>e};
-/* Khách hàng (exp > 10 năm) mới xem được Danh mục khuyến nghị; quyền thật nằm ở luật Firestore pub/dm */
+/* Khách hàng (exp > 10 năm) mới xem được Danh mục theo dõi; quyền thật nằm ở luật Firestore pub/dm */
 export const isKh=p=>!!p&&expOf(p)-Date.now()>3650*864e5;
 /* Nhân viên (users.nv=true, chỉ quản trị đặt): xem full mọi tính năng, KHÔNG xem Danh mục theo dõi */
 export const isNv=p=>!!p&&p.nv===true;
