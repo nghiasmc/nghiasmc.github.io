@@ -150,12 +150,13 @@ footer .w{display:grid;gap:18px}
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 // ===== CẬP NHẬT HÀNG NGÀY (sửa ở đây) =====
-const TODAY={ngay:'21/12 tối',tieuDe:'Thủng đáy 1.622, vùng cầu sâu 1.550?',
- tomTat:'VNINDEX đóng cửa 21/12 ở 1.618,66 (-1,5%), thủng đáy 1.622. Vùng cầu sâu nhất quanh 1.550 - 1.554 (S1 1.550,76, S2 1.544,89, pivot tuần 1.554,66). Chờ phiên nổ volume kèm nến đảo chiều rồi thêm 2-3 phiên mới xác nhận đáy. Phần lớn trụ VN30 đã phá đáy; BID và VCB là mã đã đáy, giảm ít.',
- vung:[[1622,'Đáy cũ 1.622 (kháng cự)','#dc2626'],[1554,'Pivot tuần 1.554','#0284c7'],[1550,'Vùng cầu 1.550','#16a34a']],
- video:'https://www.youtube.com/shorts/oSvGc-1_msk'};
+const TODAY={ngay:'23/12',tieuDe:'Đã có đáy chưa? Vượt 1.645 mới xác nhận',
+ tomTat:'VNINDEX đóng cửa 22/12 ở 1.619,59, có lúc xuống 1.593,94 rồi rút chân. Cần một nến tăng vượt 1.645 để xác nhận đáy, khi đó kháng cự tiếp theo là 1.730 - 1.755. Nếu không vượt được 1.645, chỉ số có thể về vùng cầu 1.555. Theo dõi VCB, BID (giảm ít), FTS (kháng cự 18,5), BSI và nhóm chứng khoán.',
+ vung:[[1730,'Kháng cự 1.730 - 1.755','#dc2626'],[1645,'Mốc xác nhận đáy 1.645','#0284c7'],[1555,'Vùng cầu 1.555','#16a34a']],
+ video:'https://www.youtube.com/shorts/CtoZIHSs7LA'};
 // Cổ phiếu mới đăng video, mới nhất trước. he: smc = bắt đáy, trend = đánh trend
 const NEW=[
+ {ma:'VNINDEX',ngay:'23/12',he:'ps',h:'Đã có đáy chưa? Cần nến tăng vượt 1.645 để xác nhận',vung:['Vùng cầu 1.555','Kháng cự 1.730 - 1.755'],video:'https://www.youtube.com/shorts/CtoZIHSs7LA'},
  {ma:'BID',ngay:'21/12',he:'smc',h:'Về vùng cầu, RSI tuần quá bán, 2 đáy phân kỳ dương',vung:['Vùng cầu 24 - 24.85','Kháng cự 26 / 27.2'],video:'https://www.youtube.com/shorts/qA1bTfdxHL4'},
  {ma:'VCB',ngay:'22/12',he:'smc',h:'Giảm ít, vùng cầu quanh 44',vung:['Vùng cầu 44','Giá 21/12 45,3'],video:'https://www.youtube.com/shorts/KNBIeMZswo0'},
  {ma:'BID',ngay:'22/12',he:'smc',h:'Giảm ít, vùng cầu 23 - 23,5',vung:['Vùng cầu 23 - 23,5','Giá 21/12 24,1'],video:'https://www.youtube.com/shorts/KNBIeMZswo0'},
