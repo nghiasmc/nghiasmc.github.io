@@ -40,7 +40,7 @@ a{color:var(--acc)}
 <main class="w">
 <div class="box"><b>Trả lời nhanh:</b> <b>Order block</b> là vùng giá của <b>cây nến ngược chiều cuối cùng</b> trước một cú chạy mạnh làm <b>phá vỡ cấu trúc thị trường</b>. Ví dụ: nến giảm cuối cùng trước cú tăng mạnh vượt đỉnh là <b>order block tăng</b> (vùng cầu). Khi giá quay lại vùng này, thường có phản ứng vì đó là nơi dòng tiền lớn đã đặt lệnh.</div>
 <h2>Vì sao order block có ý nghĩa</h2>
-<p>Dòng tiền lớn không thể mua hết lượng cần mua trong một phiên. Họ thường gom ở một vùng giá, rồi đẩy giá đi. Phần lệnh chưa khớp hết còn nằm lại ở vùng đó. Khi giá quay về, lực mua cũ xuất hiện lại, nên vùng order block hay trở thành vùng cầu (hoặc vùng cung với order block giảm).</p>
+<p>Dòng tiền lớn không thể gom đủ lượng cần thiết trong một phiên. Họ thường gom ở một vùng giá, rồi đẩy giá đi. Phần lệnh chưa khớp hết còn nằm lại ở vùng đó. Khi giá quay về, lực cầu cũ xuất hiện lại, nên vùng order block hay trở thành vùng cầu (hoặc vùng cung với order block giảm).</p>
 <h2>Cách xác định order block qua 4 bước</h2>
 <ol>
 <li><b>Tìm cú phá vỡ cấu trúc (MSB/BOS):</b> giá vượt đỉnh gần nhất (tăng) hoặc thủng đáy gần nhất (giảm). Không có phá cấu trúc thì chưa có order block đáng tin. Xem thêm <a href="msb-bos-choch-la-gi.html">MSB, BOS, CHoCH là gì</a>.</li>
@@ -51,7 +51,7 @@ a{color:var(--acc)}
 <h2>Order block tăng, giảm và breaker block</h2>
 <table><tr><th>Loại</th><th>Nhận diện</th><th>Ý nghĩa</th></tr>
 <tr><td><b>Order block tăng</b> (Bu-OB)</td><td>Nến giảm cuối cùng trước cú tăng phá đỉnh</td><td>Vùng cầu, theo dõi phản ứng khi giá quay về</td></tr>
-<tr><td><b>Order block giảm</b> (Be-OB)</td><td>Nến tăng cuối cùng trước cú giảm thủng đáy</td><td>Vùng cung, giá dễ gặp lực bán</td></tr>
+<tr><td><b>Order block giảm</b> (Be-OB)</td><td>Nến tăng cuối cùng trước cú giảm thủng đáy</td><td>Vùng cung, giá dễ gặp lực cung</td></tr>
 <tr><td><b>Breaker block</b> (BB)</td><td>Order block đã bị giá phá qua hẳn</td><td>Đổi vai: vùng cầu cũ bị thủng thành vùng cung, và ngược lại</td></tr></table>
 <p>Trên <a href="../chart.html?s=VNINDEX">chart miễn phí</a> (hệ thống "SMC bắt đáy"), các hộp xanh là Bu-OB / Bu-BB, hộp đỏ là Be-OB / Be-BB. Hộp ngừng kéo dài khi giá đi vào bên trong, để bạn thấy vùng nào còn hiệu lực.</p>
 <h2>Dùng order block thế nào cho an toàn</h2>

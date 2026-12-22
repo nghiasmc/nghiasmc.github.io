@@ -71,12 +71,12 @@ function render(){
  const net=mb-bb,sum=mb+bb||1,day=a[0].tradingDate.split('-').reverse().slice(0,2).join('/');
  $('lls').innerHTML=`<div class="r"><span>Phiên ${day} · ngưỡng ${ty(thr)} tỷ</span><span>${big.length} lệnh</span></div>
 <div class="bar"><i style="width:${mb/sum*100}%;background:#089981"></i><i style="width:${bb/sum*100}%;background:#f23645"></i></div>
-<div class="r"><span>Mua chủ động lớn</span><b class="up">${ty(mb)} tỷ · ${nm}</b></div>
-<div class="r"><span>Bán chủ động lớn</span><b class="dn">${ty(bb)} tỷ · ${nb}</b></div>
+<div class="r"><span>Cầu chủ động lớn</span><b class="up">${ty(mb)} tỷ · ${nm}</b></div>
+<div class="r"><span>Cung chủ động lớn</span><b class="dn">${ty(bb)} tỷ · ${nb}</b></div>
 <div class="r"><span>Ròng lệnh lớn</span><b class="${net>=0?'up':'dn'}">${net>=0?'+':''}${ty(net)} tỷ</b></div>
 ${ac?`<div class="r"><span>Lệnh lớn ATO/ATC</span><b class="ac">${ty(ac)} tỷ</b></div>`:''}
 <div class="r"><span>Tỷ trọng lệnh lớn / tổng GT</span><b>${nf((mb+bb+ac)/(tot||1)*100)}%</b></div>
-<div class="nt">Mỗi dòng là một lần khớp lệnh. M = mua chủ động, B = bán chủ động. Lệnh lớn có thể bị chia nhỏ nên đây là ước tính, chỉ để tham khảo.</div>`;
+<div class="nt">Mỗi dòng là một lần khớp lệnh. M = cầu chủ động, B = cung chủ động. Lệnh lớn có thể bị chia nhỏ nên đây là ước tính, chỉ để tham khảo.</div>`;
  $('lll').innerHTML=big.slice(0,400).map(x=>{const k=x.side==='PB'?'b':x.side==='PS'?'s':'',lb=x.side==='PB'?'<b class="up">M</b>':x.side==='PS'?'<b class="dn">B</b>':`<b class="ac">${x.side==='ATC'?'ATC':'ATO'}</b>`;
   return `<div class="x ${k}"><span>${x.time}</span>${lb}<span>${nf(x.last,2)}</span><span>${nf(x.lastVol)}</span><span>${nf(v(x)/1e9,2)}</span></div>`}).join('')||'<div class="lle">Chưa có lệnh nào vượt ngưỡng.</div>'}
 const OK=()=>{const a=window.nsmcAccess;return !!(a&&(a.kh||a.nv||a.tr))};
