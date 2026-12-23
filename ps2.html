@@ -64,7 +64,7 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <section><h2>Cách đọc</h2><ul>
 <li><b>L / S:</b> lần chạm đầu vùng cầu thì L ở mép trên, vùng cung thì S ở mép dưới. SL ngoài vùng 1 điểm, TP = 2 lần SL. Chỉ L khi giá trên VWAP, chỉ S khi giá dưới VWAP; bỏ qua nếu SL quá 4 điểm.</li>
 <li><b>Test 23/6 - 23/12/2026:</b> 196 lệnh, thắng 50%, PF 1,58, sụt sâu nhất 19đ (phí 0,3đ). Quá khứ không đảm bảo tương lai.</li>
-<li><b>Vùng volume lớn:</b> cột có KL từ 2 lần trung bình 20 cột trước.</li>
+<li><b>Vùng volume lớn:</b> cột có KL từ 2 lần trung bình 20 cột trước. Vùng xám nét đứt: vùng cầu và vùng cung gần nhất vừa bị phá (giá đóng cửa xuyên qua).</li>
 <li><b>Mất cân bằng:</b> ô đậm, một bên gấp 3 lần ô chéo. <b>Vạch vàng:</b> mức giá có KL dồn lớn.</li>
 <li><b>Delta</b> = cầu trừ cung (ước lượng từ nến 1 phút). <b>CVD</b> = Delta cộng dồn trong phiên.</li></ul></section>
 </div>
@@ -105,10 +105,10 @@ function compute(bars,closedTo,tf=5){
     if(!c||c.t!==t){c={t,day:dy(t),o:b.o,h:b.h,l:b.l,c:b.c,v:0,lv:new Map(),atc:isATC(t),i:cols.length};cols.push(c)}
     c.h=Math.max(c.h,b.h);c.l=Math.min(c.l,b.l);c.c=b.c;c.v+=b.v;spread(c.lv,b,pc);pc=b.c;
   }
-  let zones=[],lines=[],cont=[];
+  let zones=[],lines=[],cont=[],broken=[];
   for(const c of cols){
     if(!D||D.day!==c.day){
-      if(D&&rolled(D.day,c.day)){zones=[];lines.forEach(l=>{if(l.b==null)l.b=c.i});cont=[]}
+      if(D&&rolled(D.day,c.day)){zones=[];broken=[];lines.forEach(l=>{if(l.b==null)l.b=c.i});cont=[]}
       D={day:c.day,a:c.i,lv:new Map(),V:0,P:0,Q:0,cvd:0};days.push(D)}
     D.b=c.i;let sell=0,buy=0,m=-1;
     for(const [p,r] of c.lv){sell+=r[0];buy+=r[1];const v=r[0]+r[1];if(v>m)m=v;
@@ -126,7 +126,7 @@ function compute(bars,closedTo,tf=5){
     if(c.ratio>=2.1)lines.push({p:c.poc,a:c.i,b:null});
     for(const z of zones)if(!c.atc&&z.a<c.i&&(z.role===1&&c.l<=z.hi||z.role===-1&&c.h>=z.lo))z.tested=true;
     if(c.done)zones=zones.filter(z=>{
-      if(c.c<z.lo){if(z.role===1)return false;z.role=-1}else if(c.c>z.hi){if(z.role===-1)return false;z.role=1}return true});
+      if(c.c<z.lo){if(z.role===1){broken.push({...z,was:1,b:c.i});return false}z.role=-1}else if(c.c>z.hi){if(z.role===-1){broken.push({...z,was:-1,b:c.i});return false}z.role=1}return true});
     if(!c.atc){
       if(cont.length===20&&c.done){const av=cont.reduce((s,x)=>s+x.v,0)/20,rg=cont.reduce((s,x)=>s+x.h-x.l,0)/20;
         c.volx=av?c.v/av:0;
@@ -136,7 +136,8 @@ function compute(bars,closedTo,tf=5){
   }
   const show=[];for(const z of [...zones].reverse()){if(show.length===4)break;if(!show.some(q=>z.lo<=q.hi&&q.lo<=z.hi))show.push(z)}
   for(const d of days)Object.assign(d,valueArea(d.lv));
-  return{cols,days,zones:show,lines};
+  const brk=[1,-1].map(w=>broken.filter(z=>z.was===w).pop()).filter(Boolean);
+  return{cols,days,zones:show,lines,broken:brk};
 }
 /*END*/
 {
@@ -172,6 +173,7 @@ function draw(){
   g.save();g.beginPath();g.rect(0,0,W-AX,mh);g.clip();
   for(let p=Math.ceil(bot/step)*step;p<=top;p+=step)seg(0,Y(p),W-AX,Y(p),P.line);
   g.restore();g.save();g.beginPath();g.rect(0,0,pl,mh);g.clip();
+  if(on.zone&&M.broken)for(const z of M.broken){const x=Math.max(-2,X(z.a)),x2=Math.min(pl,X(z.b)+cw),y=Y(z.hi+.5),h=(z.hi-z.lo+1)*rh;if(x2<=x)continue;g.fillStyle='rgba(120,120,120,.08)';g.fillRect(x,y,x2-x,h);g.strokeStyle='rgba(120,120,120,.7)';g.lineWidth=1;g.setLineDash([4,3]);g.strokeRect(x,y,x2-x,h);g.setLineDash([]);if(y>-4&&y<mh)text((z.was===1?'Đã phá cầu ':'Đã phá cung ')+f1(z.mid),x+4,y-7,P.mut,'left',600,11)}
   if(on.zone)for(const z of M.zones){const c=z.role===1?P.sup:z.role===-1?P.res:P.sup,x=Math.max(-2,X(z.a)),y=Y(z.hi+.5),h=(z.hi-z.lo+1)*rh;
     g.fillStyle=`rgba(${c},.13)`;g.fillRect(x,y,pl-x,h);g.strokeStyle=`rgba(${c},.8)`;g.lineWidth=1.5;g.strokeRect(x,y,pl-x+4,h)}
   const digits=cw>=62&&rh>=10;
@@ -225,7 +227,7 @@ function cell(t,r){const e=document.createElement(t);e.textContent=r;return e}
 function rows(id,a){$(id).replaceChildren(...a.map(r=>{const tr=document.createElement('tr');tr.append(...r.map(x=>cell('td',x)));return tr}))}
 function side(){const d=dayAt(),e=M.cols[d.b];
   $('kpi').replaceChildren(...[['Giá '+hm(lastT(d)),f1(e.c)],['VWAP',f1(e.vwap)],['POC',f1(d.poc)],['VAH',f1(d.vah)],['VAL',f1(d.val)],['KL phiên',n0(d.V)],['CVD ước lượng',sg(d.cvd)]].map(([a,b])=>{const v=document.createElement('div');v.append(cell('dt',a),cell('dd',b));return v}));
-  rows('zt',M.zones.length?M.zones.map(z=>{const t=LS(z)[0];return[f1(z.hi),f1(z.lo),z.role===1?'Hỗ trợ':z.role===-1?'Kháng cự':'Trong vùng',t?t.k+' '+f1(t.e):'–',t?f1(t.sl)+' ('+f1(t.r)+'đ)':'–',t?f1(t.tp):'–']}):[['Chưa có vùng nào','','','','','']]);
+  const ZR=M.zones.map(z=>{const t=LS(z)[0];return[f1(z.hi),f1(z.lo),z.role===1?'Hỗ trợ':z.role===-1?'Kháng cự':'Trong vùng',t?t.k+' '+f1(t.e):'–',t?f1(t.sl)+' ('+f1(t.r)+'đ)':'–',t?f1(t.tp):'–']}).concat((M.broken||[]).map(z=>[f1(z.hi),f1(z.lo),(z.was===1?'Đã phá cầu ':'Đã phá cung ')+hm(M.cols[z.b].t),'–','–','–']));rows('zt',ZR.length?ZR:[['Chưa có vùng nào','','','','','']]);
   rows('ct',M.cols.slice(d.a,d.b+1).reverse().map(c=>[hm(c.t),f1(c.c),f1(c.poc),n0(c.v),sg(c.delta),sg(c.cvd)]))}
 const lastT=d=>{let t=0;for(let i=bars.length-1;i>=0;i--)if(dy(bars[i].t)===d.day){t=bars[i].t;break}return t};
 function load(live){const last=bars[bars.length-1].t;isLive=live;M=compute(bars,live?Date.now()/1e3:last+60,TF);
