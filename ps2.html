@@ -67,6 +67,7 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <li><b>Test 23/6 - 23/12/2026:</b> 196 lệnh, thắng 50%, PF 1,58, sụt sâu nhất 19đ (phí 0,3đ). Quá khứ không đảm bảo tương lai.</li>
 <li><b>Vùng volume lớn:</b> cột có KL từ 2 lần trung bình 20 cột trước. Vùng xám nét đứt: vùng cầu và vùng cung gần nhất vừa bị phá (giá đóng cửa xuyên qua).</li>
 <li><b>Mất cân bằng:</b> ô đậm, một bên gấp 3 lần ô chéo. <b>Vạch vàng:</b> mức giá có KL dồn lớn.</li>
+<li><b>Cây Vol màu VSA</b> (so với trung bình 20 cột): tím ≥ 2,2 lần, đỏ ≥ 1,8, cam ≥ 1,2, xanh lá ≥ 0,8, xanh dương ≥ 0,4, xám thấp hơn.</li>
 <li><b>Delta</b> = cầu trừ cung (ước lượng từ nến 1 phút). <b>CVD</b> = Delta cộng dồn trong phiên.</li></ul></section>
 </div>
 <details style="margin-bottom:32px"><summary>Bảng số liệu các cột trong phiên</summary><div class="scroll"><table><thead><tr><th>Giờ</th><th>Đóng cửa</th><th>POC cột</th><th>KL</th><th>Delta</th><th>CVD</th></tr></thead><tbody id="ct"></tbody></table></div></details>
@@ -173,7 +174,7 @@ function draw(){
   const step=[5,10,20,50,100,200].find(s=>s*rh>=38)||500;
   g.save();g.beginPath();g.rect(0,0,W-AX,mh);g.clip();
   for(let p=Math.ceil(bot/step)*step;p<=top;p+=step)seg(0,Y(p),W-AX,Y(p),P.line);
-  if(on.vol){let mv=1;for(let i=i0;i<=i1;i++)mv=Math.max(mv,C[i].v);const vh=mh*.16;for(let i=i0;i<=i1;i++){const c=C[i],h=vh*c.v/mv,x=X(i)+cw*.12;g.fillStyle=`rgba(${c.c>=c.o?P.buy:P.sell},.2)`;g.fillRect(x,mh-h,Math.max(1,cw*.76),h)}}
+  if(on.vol){if(!M.vsa){const n=20;let pm=NaN,sm=0;M.vsa=C.map((c,i)=>{if(i<n-1){sm+=c.v;return'#808080'}if(!Number.isFinite(pm))pm=(sm+c.v)/n;else pm=(pm*(n-1)+c.v)/n;const x=c.v,m=pm;return x>=m*2.2?'#a855f7':x>=m*1.8?'#ef4444':x>=m*1.2?'#fb923c':x>=m*.8?'#22c55e':x>=m*.4?'#3b82f6':'#6b7280'})}let mv=1;for(let i=i0;i<=i1;i++)mv=Math.max(mv,C[i].v);const vh=mh*.12;for(let i=i0;i<=i1;i++){const c=C[i],h=vh*c.v/mv,x=X(i)+cw*.32;g.globalAlpha=.6;g.fillStyle=M.vsa[i];g.fillRect(x,mh-h,Math.max(1,cw*.36),h)}g.globalAlpha=1}
   g.restore();g.save();g.beginPath();g.rect(0,0,pl,mh);g.clip();
   if(on.zone&&M.broken)for(const z of M.broken){const x=Math.max(-2,X(z.a)),x2=Math.min(pl,X(z.b)+cw),y=Y(z.hi+.5),h=(z.hi-z.lo+1)*rh;if(x2<=x)continue;g.fillStyle='rgba(120,120,120,.08)';g.fillRect(x,y,x2-x,h);g.strokeStyle='rgba(120,120,120,.7)';g.lineWidth=1;g.setLineDash([4,3]);g.strokeRect(x,y,x2-x,h);g.setLineDash([]);if(y>-4&&y<mh)text((z.was===1?'Đã phá cầu ':'Đã phá cung ')+f1(z.mid),x+4,y-7,P.mut,'left',600,11)}
   if(on.zone)for(const z of M.zones){const c=z.role===1?P.sup:z.role===-1?P.res:P.sup,x=Math.max(-2,X(z.a)),y=Y(z.hi+.5),h=(z.hi-z.lo+1)*rh;
