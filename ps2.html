@@ -54,7 +54,7 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <div class="bar"><select id="day" aria-label="Chọn phiên"></select>
 <span class="tf" id="tf" role="group" aria-label="Khung thời gian"><button id="tf1" data-m="1">1 phút</button><button id="tf5" data-m="5">5 phút</button><button id="tf15" data-m="15">15 phút</button></span>
 <button id="read">Đọc số</button><button id="fit">Toàn phiên</button><button id="now">Mới nhất</button>
-<button id="zo" aria-label="Thu nhỏ">−</button><button id="zi" aria-label="Phóng to">+</button></div>
+<button id="zo" aria-label="Thu nhỏ">−</button><button id="zi" aria-label="Phóng to">+</button><button id="reset">↻ Reset</button></div>
 <div class="bar lay" id="lay" role="group" aria-label="Lớp hiển thị" style="padding-top:0"></div>
 <div id="wrap"><canvas id="cv" tabindex="0" role="img" aria-label="Biểu đồ footprint, số liệu từng cột có trong bảng bên dưới"></canvas><div id="tip" hidden></div></div>
 <p class="hint">Mỗi ô: bán | mua. Kéo để di chuyển, lăn chuột hoặc chụm hai ngón để phóng. Phím mũi tên và +/− cũng dùng được.</p>
@@ -235,6 +235,12 @@ $('tf').onclick=e=>{const m=+e.target.dataset?.m;if(!m||m===TF)return;const a=M.
   TF=m;try{localStorage.setItem('fp-tf',m)}catch(x){}tfPaint();load(isLive);
   let i=M.cols.length-1;while(i>0&&M.cols[i].t>=end)i--;view.x=at||i===M.cols.length-1?M.cols.length+.2:i+1;if(full)fit();else read();side()};
 tfPaint();
+// Reset: khung 5 phút, bật hết các lớp, về cột mới nhất và tải lại giá
+$('reset').onclick=()=>{const b=$('reset');TF=5;LAY.forEach(([k])=>{on[k]=true;$('l-'+k).setAttribute('aria-pressed',true)});
+  try{localStorage.removeItem('fp-tf');localStorage.removeItem('fp-layers')}catch(x){}
+  const home=()=>{follow=true;cur=null;tip.hidden=true;view.x=M.cols.length+.2;read();side()};
+  tfPaint();load(isLive);home();b.disabled=true;b.textContent='Đang tải…';
+  refresh().then(home).catch(()=>{if(isLive)$('st').textContent='Chưa tải được giá mới. Dữ liệu đến '+hm(bars[bars.length-1].t)}).then(()=>{b.disabled=false;b.textContent='↻ Reset'})};
 $('read').onclick=read;$('fit').onclick=()=>fit();$('now').onclick=latest;$('zi').onclick=()=>zoom(1.25);$('zo').onclick=()=>zoom(.8);
 $('day').onchange=e=>{const d=M.days.find(d=>d.day===e.target.value);follow=d===M.days[M.days.length-1];view.x=edge(d);if(view.rh<8)fit(d);else{const c=M.cols[d.b];view.cy=(c.h+c.l)/2;draw()}side()};
 const pts=new Map();let pin=0;
