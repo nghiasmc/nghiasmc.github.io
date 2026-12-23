@@ -41,6 +41,7 @@ summary{cursor:pointer;min-height:44px;font-weight:600}
 nav{border-bottom:1px solid var(--line);padding-inline:max(16px,2.5vw)}nav .w{display:flex;align-items:center;gap:20px;min-height:60px}
 nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{font-weight:700}.menu{display:flex;gap:18px;overflow-x:auto;font-size:15px}
 #gate{padding:48px max(16px,2.5vw);min-height:50vh}[hidden]{display:none!important}
+@media(max-width:700px){h1{font-size:21px}#st{font-size:12px}.est{font-size:12px;margin:6px 0 8px}header{padding-block:10px}dl{grid-template-columns:repeat(4,1fr);gap:6px 10px;padding-top:8px}dt{font-size:11px}dd{font-size:14px}.bar{gap:5px;padding-block:8px}button,select{font-size:13px;min-height:32px;min-width:32px;padding:0 9px}.lay button{font-size:12px;padding:0 8px}#tip{font-size:11px;padding:5px 7px}.hint{font-size:12px}nav{font-size:13px}.menu{font-size:13px}}
 </style></head><body>
 <nav><div class="w"><a class="brand" href="./">Nghĩa SMC Invest</a><div class="menu"><a href="ps.html">PS Bot 1</a><a href="ps2.html" aria-current="page"><b>PS Bot 2: Footprint</b></a><a href="chart.html">Chart KT</a></div></div></nav>
 <div id="gate" role="status">Đang kiểm tra tài khoản…</div>
@@ -149,7 +150,7 @@ let bars,M,view={x:0,cw:92,rh:13,cy:0},W=0,H=0,follow=true,cur=null;
 const PAL={light:{bg:'#ffffff',ink:'#10201d',mut:'#53645f',line:'#e3eae7',buy:'0,134,106',sell:'214,57,43',gold:'#c79200',sup:'33,98,201',res:'139,63,176',vw:'#10201d'},
 dark:{bg:'#071d19',ink:'#e8f2ee',mut:'#9db5ae',line:'#17362f',buy:'38,176,150',sell:'240,100,82',gold:'#f0c02e',sup:'98,156,245',res:'200,130,235',vw:'#e8f2ee'}};
 let P=PAL.light;const pick=()=>{const r=document.documentElement.dataset.theme;P=PAL[r||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')]};
-const AX=58,pw=()=>on.prof?Math.min(150,W*.16):0,plot=()=>W-AX-pw(),RH=24,mainH=()=>H-RH*4;
+let AX=58,RH=24,FS=1;const pw=()=>on.prof?Math.min(150,W*.16):0,plot=()=>W-AX-pw(),mainH=()=>H-RH*4;
 const X=i=>plot()-(view.x-i)*view.cw,Y=p=>mainH()/2-(p-view.cy)*view.rh;
 const dayAt=()=>{const i=Math.max(0,Math.min(M.cols.length-1,Math.ceil(view.x)-1));return M.days.find(d=>i>=d.a&&i<=d.b)};
 const edge=d=>d.b+1+(d.b===M.cols.length-1?.4:0);
@@ -157,7 +158,7 @@ function clamp(){view.cw=Math.max(2,Math.min(220,view.cw));view.rh=Math.max(1,Ma
 function read(){view.cw=W<560?84:92;view.rh=13;const i=Math.min(M.cols.length-1,Math.ceil(view.x)-1);view.cy=(M.cols[i].h+M.cols[i].l)/2;draw()}
 function fit(d){d=d||dayAt();const n=Math.max(d.b-d.a+1,12);view.cw=plot()/(n+1);view.x=edge(d);const k=[...d.lv.keys()],lo=Math.min(...k),hi=Math.max(...k);view.rh=mainH()/(hi-lo+12);view.cy=(lo+hi)/2;draw()}
 function latest(){follow=true;view.x=M.cols.length+.2;const c=M.cols[M.cols.length-1];if(view.rh<8)fit(M.days[M.days.length-1]);else{view.cy=(c.h+c.l)/2;draw()}}
-function text(s,x,y,col,al='left',w=500,sz=11){g.font=`${w} ${sz}px Inter,system-ui,sans-serif`;g.textAlign=al;g.fillStyle=col;g.fillText(s,x,y)}
+function text(s,x,y,col,al='left',w=500,sz=11){g.font=`${w} ${Math.round(sz*FS)}px Inter,system-ui,sans-serif`;g.textAlign=al;g.fillStyle=col;g.fillText(s,x,y)}
 function seg(x1,y1,x2,y2,col,w=1,dash=[]){g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([])}
 function draw(){
   if(!M||!W)return;clamp();const d=dayAt(),pl=plot(),mh=mainH(),{cw,rh}=view,C=M.cols;
@@ -183,19 +184,19 @@ function draw(){
   if(on.vwap)for(const k of [0,1,-1,2,-2]){g.strokeStyle=P.vw;g.globalAlpha=k?.55:1;g.lineWidth=k?1.2:2.2;g.setLineDash(k?(Math.abs(k)===1?[6,4]:[2,4]):[]);g.beginPath();let pd=null;
     for(let i=i0;i<=i1;i++){const c=C[i],y=Y(c.vwap+k*c.sd),x=X(i)+cw/2;if(pd!==c.day)g.moveTo(x,y);else g.lineTo(x,y);pd=c.day}g.stroke();g.setLineDash([]);g.globalAlpha=1}
   if(on.va&&d){const a=Math.max(0,X(d.a)),b=Math.min(pl,X(d.b+1));seg(a,Y(d.poc),b,Y(d.poc),`rgb(${P.sell})`,1.5);for(const p of [d.vah,d.val])seg(a,Y(p),b,Y(p),P.mut,1.3,[8,4])}
-  if(on.zone)for(const z of M.zones){const y=Y(z.hi+.5),s=(z.role===1?'Hỗ trợ ':z.role===-1?'Kháng cự ':'Trong vùng ')+f1(z.mid);g.font='600 12px Inter,system-ui,sans-serif';const w=g.measureText(s).width+10,c=z.role===-1?P.res:P.sup,x=Math.max(2,Math.min(X(z.a)+2,pl-w-2));
+  if(on.zone)for(const z of M.zones){const y=Y(z.hi+.5),s=(z.role===1?'Hỗ trợ ':z.role===-1?'Kháng cự ':'Trong vùng ')+f1(z.mid);g.font=`600 ${Math.round(12*FS)}px Inter,system-ui,sans-serif`;const w=g.measureText(s).width+10,c=z.role===-1?P.res:P.sup,x=Math.max(2,Math.min(X(z.a)+2,pl-w-2));
     if(y>-16&&y<mh){g.fillStyle=`rgb(${c})`;g.fillRect(x,y-17,w,17);text(s,x+5,y-8,P.bg,'left',600,12)}}
   g.restore();
   if(on.prof&&d){const w=pw(),x1=W-AX;g.save();g.beginPath();g.rect(pl,0,w,mh);g.clip();seg(pl+.5,0,pl+.5,mh,P.line);
     for(const [p,r] of d.lv){if(p>top+1||p<bot-1)continue;const a=p>=d.val&&p<=d.vah?.8:.35,k=(w-8)/d.max,b=r[1]*k,s=r[0]*k,h=Math.max(1,rh-(rh>3?1:0)),y=Y(p+.5);
       g.fillStyle=`rgba(${P.buy},${a})`;g.fillRect(x1-b,y,b,h);g.fillStyle=`rgba(${P.sell},${a})`;g.fillRect(x1-b-s,y,s,h)}
-    const s='Cung | Cầu '+d.day.slice(8)+'/'+d.day.slice(5,7);g.font='600 12px Inter';if(g.measureText(s).width<w-6){g.fillStyle=P.bg;g.fillRect(pl+1,0,w,20);text(s,pl+6,10,P.ink,'left',600,12)}g.restore()}
+    const s='Cung | Cầu '+d.day.slice(8)+'/'+d.day.slice(5,7);g.font=`600 ${Math.round(12*FS)}px Inter`;if(g.measureText(s).width<w-6){g.fillStyle=P.bg;g.fillRect(pl+1,0,w,20);text(s,pl+6,10,P.ink,'left',600,12)}g.restore()}
   // trục giá và nhãn mức
   g.fillStyle=P.bg;g.fillRect(W-AX,0,AX,mh);for(let p=Math.ceil(bot/step)*step;p<=top;p+=step)if(Y(p)>8&&Y(p)<mh-8)text(f1(p),W-5,Y(p),P.mut,'right',500,12);
   const L=[],last=C[C.length-1],e=C[d.b];if(on.va)L.push(['POC',d.poc],['VAH',d.vah],['VAL',d.val]);if(on.vwap)L.push(['VWAP',e.vwap],['+1σ',e.vwap+e.sd],['−1σ',e.vwap-e.sd],['+2σ',e.vwap+2*e.sd],['−2σ',e.vwap-2*e.sd]);
   const T=L.map(([n,p])=>({n,p,y:Y(p)})).filter(o=>o.y>8&&o.y<mh-8).sort((a,b)=>a.y-b.y);
   for(let i=1;i<T.length;i++)T[i].y=Math.max(T[i].y,T[i-1].y+16);
-  for(const o of T){if(o.y>mh-8)continue;const s=o.n+' '+f1(o.p);g.font='600 12px Inter';const w=g.measureText(s).width+8;g.globalAlpha=.9;g.fillStyle=P.bg;g.fillRect(W-AX-w-2,o.y-8,w,16);g.globalAlpha=1;text(s,W-AX-6,o.y,P.ink,'right',600,12)}
+  for(const o of T){if(o.y>mh-8)continue;const s=o.n+' '+f1(o.p);g.font=`600 ${Math.round(12*FS)}px Inter`;const w=g.measureText(s).width+8;g.globalAlpha=.9;g.fillStyle=P.bg;g.fillRect(W-AX-w-2,o.y-8,w,16);g.globalAlpha=1;text(s,W-AX-6,o.y,P.ink,'right',600,12)}
   const ly=Y(last.c);if(ly>0&&ly<mh){g.fillStyle=P.ink;g.fillRect(W-AX,ly-10,AX,20);text(f1(last.c),W-5,ly,P.bg,'right',700,13)}
   // hàng KL, Delta, CVD, giờ
   let mv=1,md=1,mc=1;for(let i=i0;i<=i1;i++){mv=Math.max(mv,C[i].v);md=Math.max(md,Math.abs(C[i].delta));mc=Math.max(mc,Math.abs(C[i].cvd))}
@@ -261,7 +262,7 @@ cv.onpointermove=e=>{const q=pos(e),o=pts.get(e.pointerId);if(!o){cv.style.curso
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);pin=0;mode=''};cv.ondblclick=e=>{const z=zone(pos(e));if(z)fit()};cv.onpointerleave=()=>{cur=null;tip.hidden=true;draw()};
 cv.addEventListener('wheel',e=>{e.preventDefault();const q=pos(e),z=zone(q);if(z==='py')return zy(Math.exp(-e.deltaY*.0015));if(z==='tx')return zx(Math.exp(-(e.deltaY||e.deltaX)*.0015));if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){view.x+=(e.deltaX||e.deltaY)/view.cw;follow=view.x>=M.cols.length;draw()}else zoom(Math.exp(-e.deltaY*.0015),q.x,q.y)},{passive:false});
 cv.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];if(k){view.x+=k[0];view.cy+=k[1];follow=view.x>=M.cols.length}else if(e.key==='+'||e.key==='=')return zoom(1.2);else if(e.key==='-')return zoom(.83);else return;e.preventDefault();draw()};
-let first=true;const size=()=>{W=wrap.clientWidth;H=wrap.clientHeight;cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;if(first){first=false;view.x=M.cols.length+.2;read();side()}else draw()};
+let first=true;const size=()=>{W=wrap.clientWidth;H=wrap.clientHeight;FS=W<700?.78:1;AX=W<700?46:58;RH=W<700?19:24;cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;if(first){first=false;view.x=M.cols.length+.2;read();side()}else draw()};
 // Chỉ tài khoản quản trị (acc.js) mới tải dữ liệu và hiện màn hình
 pick();const ro=new ResizeObserver(()=>{if(wrap.clientWidth)size()}),gate=$('gate'),app=$('app');let started=false;
 async function go(a){
