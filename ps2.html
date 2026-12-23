@@ -46,8 +46,8 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <div id="gate" role="status">Đang kiểm tra tài khoản…</div>
 <div id="app" hidden>
 <header>
-<div class="top"><h1>PS Bot 2: Footprint VN30F1M</h1><span id="st" role="status"></span></div>
-<p class="est"><b>Mua/bán là ước lượng</b> từ nến 1 phút, không phải chiều chủ động thật. Mọi con số là khối lượng đã khớp, không phải lệnh chờ.</p>
+<div class="top"><h1>PS Bot 2: Footprint VN30F1M</h1><span id="st" role="status"></span></div><p style="margin:6px 0 0;font-size:13px;color:#5d606b">Công cụ nghiên cứu, thống kê lịch sử và nhật ký mô phỏng. Góc nhìn cá nhân, không phải khuyến nghị; không đặt lệnh thật. Mỗi người tự chịu trách nhiệm với quyết định của mình.</p>
+<p class="est"><b>Cầu/cung chủ động là ước lượng</b> từ nến 1 phút, không phải chiều chủ động thật. Mọi con số là khối lượng đã khớp, không phải lệnh chờ.</p>
 <dl id="kpi"></dl>
 </header>
 <main>
@@ -57,7 +57,7 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <button id="zo" aria-label="Thu nhỏ">−</button><button id="zi" aria-label="Phóng to">+</button><button id="reset">↻ Reset</button></div>
 <div class="bar lay" id="lay" role="group" aria-label="Lớp hiển thị" style="padding-top:0"></div>
 <div id="wrap"><canvas id="cv" tabindex="0" role="img" aria-label="Biểu đồ footprint, số liệu từng cột có trong bảng bên dưới"></canvas><div id="tip" hidden></div></div>
-<p class="hint">Mỗi ô: bán | mua. Kéo để di chuyển, lăn chuột hoặc chụm hai ngón để phóng. Phím mũi tên và +/− cũng dùng được.</p>
+<p class="hint">Mỗi ô: cung | cầu. Kéo để di chuyển, lăn chuột hoặc chụm hai ngón để phóng. Phím mũi tên và +/− cũng dùng được.</p>
 <div class="two">
 <section><h2>Vùng volume lớn đang còn</h2><div class="scroll"><table><thead><tr><th>Vùng</th><th>Vai trò</th><th>Tạo lúc</th><th>KL so TB</th></tr></thead><tbody id="zt"></tbody></table></div></section>
 <section><h2>Cách đọc</h2><ul>
@@ -65,7 +65,7 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <li><b>Bong bóng:</b> mức giá lớn nhất của cột từ 3 lần mức trung bình.</li>
 <li><b>Vạch vàng:</b> từ 2,1 lần, kéo đến khi giá quay lại.</li>
 <li><b>Vùng volume lớn:</b> cột có KL từ 2 lần trung bình 20 cột trước, không tính ATC. Cột đóng cửa xuyên qua thì vùng bị xóa. Vùng tính riêng theo khung đang chọn.</li>
-<li><b>Ước lượng:</b> nến tăng đi O-L-H-C, nến giảm đi O-H-L-C; đoạn lên tính mua, đoạn xuống tính bán. ATC và nến đứng giá chia đôi. KL ATC vẫn tính vào VWAP, POC và profile phiên.</li>
+<li><b>Ước lượng:</b> nến tăng đi O-L-H-C, nến giảm đi O-H-L-C; đoạn lên tính cầu, đoạn xuống tính cung. ATC và nến đứng giá chia đôi. KL ATC vẫn tính vào VWAP, POC và profile phiên.</li>
 <li><b>Đáo hạn:</b> sau ngày đáo hạn, vùng và vạch vàng của hợp đồng cũ được xóa.</li></ul></section>
 </div>
 <details style="margin-bottom:32px"><summary>Bảng số liệu các cột trong phiên</summary><div class="scroll"><table><thead><tr><th>Giờ</th><th>Đóng cửa</th><th>POC cột</th><th>KL</th><th>Delta</th><th>CVD</th></tr></thead><tbody id="ct"></tbody></table></div></details>
@@ -189,7 +189,7 @@ function draw(){
   if(on.prof&&d){const w=pw(),x1=W-AX;g.save();g.beginPath();g.rect(pl,0,w,mh);g.clip();seg(pl+.5,0,pl+.5,mh,P.line);
     for(const [p,r] of d.lv){if(p>top+1||p<bot-1)continue;const a=p>=d.val&&p<=d.vah?.8:.35,k=(w-8)/d.max,b=r[1]*k,s=r[0]*k,h=Math.max(1,rh-(rh>3?1:0)),y=Y(p+.5);
       g.fillStyle=`rgba(${P.buy},${a})`;g.fillRect(x1-b,y,b,h);g.fillStyle=`rgba(${P.sell},${a})`;g.fillRect(x1-b-s,y,s,h)}
-    const s='Bán | Mua '+d.day.slice(8)+'/'+d.day.slice(5,7);g.font='600 12px Inter';if(g.measureText(s).width<w-6){g.fillStyle=P.bg;g.fillRect(pl+1,0,w,20);text(s,pl+6,10,P.ink,'left',600,12)}g.restore()}
+    const s='Cung | Cầu '+d.day.slice(8)+'/'+d.day.slice(5,7);g.font='600 12px Inter';if(g.measureText(s).width<w-6){g.fillStyle=P.bg;g.fillRect(pl+1,0,w,20);text(s,pl+6,10,P.ink,'left',600,12)}g.restore()}
   // trục giá và nhãn mức
   g.fillStyle=P.bg;g.fillRect(W-AX,0,AX,mh);for(let p=Math.ceil(bot/step)*step;p<=top;p+=step)if(Y(p)>8&&Y(p)<mh-8)text(f1(p),W-5,Y(p),P.mut,'right',500,12);
   const L=[],last=C[C.length-1],e=C[d.b];if(on.va)L.push(['POC',d.poc],['VAH',d.vah],['VAL',d.val]);if(on.vwap)L.push(['VWAP',e.vwap],['+1σ',e.vwap+e.sd],['−1σ',e.vwap-e.sd],['+2σ',e.vwap+2*e.sd],['−2σ',e.vwap-2*e.sd]);
@@ -247,7 +247,7 @@ const pts=new Map();let pin=0;
 const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
 function hover(q){const i=Math.floor(view.x-(plot()-q.x)/view.cw),c=M.cols[i];if(!c||q.x>plot()||q.y>mainH()){cur=null;tip.hidden=true;return draw()}
   cur=q;draw();const p=Math.round(view.cy+(mainH()/2-q.y)/view.rh),r=c.lv.get(p),f=c.imb.get(p)||0;
-  tip.textContent=`${hm(c.t)} ${c.day.slice(8)}/${c.day.slice(5,7)}   giá ${f1(p)}\n`+(r?`Bán ${n0(r[0])} | Mua ${n0(r[1])}${f?'\nMất cân bằng '+(f===3?'hai bên':f&1?'bán':'mua'):''}\n`:'')+`KL cột ${n0(c.v)}, Delta ${sg(c.delta)}\nO ${f1(c.o)}  H ${f1(c.h)}  L ${f1(c.l)}  C ${f1(c.c)}`;
+  tip.textContent=`${hm(c.t)} ${c.day.slice(8)}/${c.day.slice(5,7)}   giá ${f1(p)}\n`+(r?`Cung ${n0(r[0])} | Cầu ${n0(r[1])}${f?'\nMất cân bằng '+(f===3?'hai bên':f&1?'cung':'cầu'):''}\n`:'')+`KL cột ${n0(c.v)}, Delta ${sg(c.delta)}\nO ${f1(c.o)}  H ${f1(c.h)}  L ${f1(c.l)}  C ${f1(c.c)}`;
   tip.hidden=false;tip.style.left=Math.max(0,q.x+tip.offsetWidth+20>W?q.x-tip.offsetWidth-14:q.x+14)+'px';tip.style.top=Math.max(0,Math.min(H-tip.offsetHeight,q.y+14))+'px'}
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,pos(e));pin=0;if(e.pointerType!=='mouse')hover(pos(e))};
 cv.onpointermove=e=>{const q=pos(e),o=pts.get(e.pointerId);if(!o)return hover(q);
@@ -260,7 +260,7 @@ let first=true;const size=()=>{W=wrap.clientWidth;H=wrap.clientHeight;cv.width=W
 // Chỉ tài khoản quản trị (acc.js) mới tải dữ liệu và hiện màn hình
 pick();const ro=new ResizeObserver(()=>{if(wrap.clientWidth)size()}),gate=$('gate'),app=$('app');let started=false;
 async function go(a){
-  if(!a||!a.admin){app.hidden=true;gate.hidden=false;gate.textContent=a&&a.user?'Trang này chỉ dành cho quản trị.':'Trang riêng, cần đăng nhập tài khoản quản trị.';return}
+  if(!a||!(a.admin||a.ps)){app.hidden=true;gate.hidden=false;gate.textContent=a&&a.user?'Trang này dành cho nhóm 💎 Khách hàng PS. Liên hệ Zalo 0385 463 679.':'Trang riêng, cần đăng nhập tài khoản 💎 Khách hàng PS.';return}
   if(started){gate.hidden=true;app.hidden=false;return}
   started=true;gate.hidden=false;gate.textContent='Đang tải VN30F1M…';
   try{bars=await grab();load(true);gate.hidden=true;app.hidden=false;ro.observe(wrap);tick()}
