@@ -55,7 +55,7 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <button id="read">Đọc số</button><button id="fit">Toàn phiên</button><button id="now">Mới nhất</button>
 <button id="zo" aria-label="Thu nhỏ">−</button><button id="zi" aria-label="Phóng to">+</button></div>
 <div class="bar lay" id="lay" role="group" aria-label="Lớp hiển thị" style="padding-top:0"></div>
-<div id="wrap"><button id="reset" style="position:absolute;top:6px;left:6px;z-index:3;min-height:30px;padding:0 10px;font-size:13px;opacity:.9">↻ Reset</button><canvas id="cv" tabindex="0" role="img" aria-label="Biểu đồ footprint, số liệu từng cột có trong bảng bên dưới"></canvas><div id="tip" hidden></div></div>
+<div id="wrap"><button id="reset" style="position:absolute;bottom:102px;left:6px;z-index:3;min-height:30px;padding:0 10px;font-size:13px;opacity:.9">↻ Reset</button><canvas id="cv" tabindex="0" role="img" aria-label="Biểu đồ footprint, số liệu từng cột có trong bảng bên dưới"></canvas><div id="tip" hidden></div></div>
 <div class="kbox"><dl id="kpi"></dl></div>
 <p class="hint">Ô: cung | cầu. Kéo để di chuyển, lăn chuột để phóng. Kéo trục giá: phóng dọc. Kéo hàng dưới: phóng ngang. Bấm đúp trục: về toàn phiên.</p>
 <div class="two">
@@ -290,7 +290,7 @@ cv.onpointermove=e=>{const q=pos(e),o=pts.get(e.pointerId);if(!o){cv.style.curso
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);pin=0;mode=''};cv.ondblclick=e=>{const z=zone(pos(e));if(z)fit()};cv.onpointerleave=()=>{cur=null;tip.hidden=true;draw()};
 cv.addEventListener('wheel',e=>{e.preventDefault();const q=pos(e),z=zone(q);if(z==='py')return zy(Math.exp(-e.deltaY*.0015));if(z==='tx')return zx(Math.exp(-(e.deltaY||e.deltaX)*.0015));if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){view.x+=(e.deltaX||e.deltaY)/view.cw;follow=view.x>=M.cols.length;draw()}else zoom(Math.exp(-e.deltaY*.0015),q.x,q.y)},{passive:false});
 cv.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];if(k){view.x+=k[0];view.cy+=k[1];follow=view.x>=M.cols.length}else if(e.key==='+'||e.key==='=')return zoom(1.2);else if(e.key==='-')return zoom(.83);else return;e.preventDefault();draw()};
-let first=true;const size=()=>{W=wrap.clientWidth;H=wrap.clientHeight;FS=W<700?.78:1;AX=W<700?46:58;RH=W<700?19:24;cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;if(first){first=false;view.x=M.cols.length+.2;many();side()}else draw()};
+let first=true;const size=()=>{W=wrap.clientWidth;H=wrap.clientHeight;FS=W<700?.78:1;AX=W<700?46:58;RH=W<700?19:24;$('reset').style.bottom=(RH*4+6)+'px';cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;if(first){first=false;view.x=M.cols.length+.2;many();side()}else draw()};
 // Chỉ tài khoản quản trị (acc.js) mới tải dữ liệu và hiện màn hình
 pick();const ro=new ResizeObserver(()=>{if(wrap.clientWidth)size()}),gate=$('gate'),app=$('app');let started=false;
 async function go(a){
