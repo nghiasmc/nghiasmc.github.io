@@ -156,6 +156,8 @@ const dayAt=()=>{const i=Math.max(0,Math.min(M.cols.length-1,Math.ceil(view.x)-1
 const edge=d=>d.b+1+(d.b===M.cols.length-1?.4:0);
 function clamp(){view.cw=Math.max(2,Math.min(220,view.cw));view.rh=Math.max(1,Math.min(30,view.rh));view.x=Math.max(1,Math.min(M.cols.length+Math.max(1,plot()/view.cw*.5),view.x))}
 function read(){view.cw=W<560?84:92;view.rh=13;const i=Math.min(M.cols.length-1,Math.ceil(view.x)-1);view.cy=(M.cols[i].h+M.cols[i].l)/2;draw()}
+/* Mặc định: xem nhiều nến gần nhất (máy tính ~24, điện thoại ~8), vừa khít khoảng giá của các nến đó */
+function many(){const n=W<700?8:24,e=Math.min(M.cols.length,Math.ceil(view.x)),b=Math.max(0,e-n);view.cw=plot()/(n+.6);let lo=1e12,hi=-1e12;for(let i=b;i<e;i++){lo=Math.min(lo,M.cols[i].l);hi=Math.max(hi,M.cols[i].h)}view.rh=Math.max(1,Math.min(30,mainH()/(hi-lo+6)));view.cy=(lo+hi)/2;draw()}
 function fit(d){d=d||dayAt();const n=Math.max(d.b-d.a+1,12);view.cw=plot()/(n+1);view.x=edge(d);const k=[...d.lv.keys()],lo=Math.min(...k),hi=Math.max(...k);view.rh=mainH()/(hi-lo+12);view.cy=(lo+hi)/2;draw()}
 function latest(){follow=true;view.x=M.cols.length+.2;const c=M.cols[M.cols.length-1];if(view.rh<8)fit(M.days[M.days.length-1]);else{view.cy=(c.h+c.l)/2;draw()}}
 function text(s,x,y,col,al='left',w=500,sz=11){g.font=`${w} ${Math.round(sz*FS)}px Inter,system-ui,sans-serif`;g.textAlign=al;g.fillStyle=col;g.fillText(s,x,y)}
@@ -238,12 +240,12 @@ const zoom=(f,x,y)=>{const pl=plot(),mh=mainH();x=x??pl;y=y??mh/2;const i=view.x
 const tfPaint=()=>document.querySelectorAll('#tf button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===TF));
 $('tf').onclick=e=>{const m=+e.target.dataset?.m;if(!m||m===TF)return;const a=M.cols[Math.max(0,Math.min(M.cols.length-1,Math.ceil(view.x)-1))],end=a.t+TF*60,full=view.rh<8,at=follow;
   TF=m;try{localStorage.setItem('fp-tf',m)}catch(x){}tfPaint();load(isLive);
-  let i=M.cols.length-1;while(i>0&&M.cols[i].t>=end)i--;view.x=at||i===M.cols.length-1?M.cols.length+.2:i+1;if(full)fit();else read();side()};
+  let i=M.cols.length-1;while(i>0&&M.cols[i].t>=end)i--;view.x=at||i===M.cols.length-1?M.cols.length+.2:i+1;if(full)fit();else many();side()};
 tfPaint();
 // Reset: khung 5 phút, bật hết các lớp, về cột mới nhất và tải lại giá
 $('reset').onclick=()=>{const b=$('reset');TF=5;LAY.forEach(([k])=>{on[k]=true;$('l-'+k).setAttribute('aria-pressed',true)});
   try{localStorage.removeItem('fp-tf');localStorage.removeItem('fp-layers')}catch(x){}
-  const home=()=>{follow=true;cur=null;tip.hidden=true;view.x=M.cols.length+.2;read();side()};
+  const home=()=>{follow=true;cur=null;tip.hidden=true;view.x=M.cols.length+.2;many();side()};
   tfPaint();load(isLive);home();b.disabled=true;b.textContent='Đang tải…';
   refresh().then(home).catch(()=>{if(isLive)$('st').textContent='Chưa tải được giá mới. Dữ liệu đến '+hm(bars[bars.length-1].t)}).then(()=>{b.disabled=false;b.textContent='↻ Reset'})};
 $('read').onclick=read;$('fit').onclick=()=>fit();$('now').onclick=latest;$('zi').onclick=()=>zoom(1.25);$('zo').onclick=()=>zoom(.8);
@@ -266,7 +268,7 @@ cv.onpointermove=e=>{const q=pos(e),o=pts.get(e.pointerId);if(!o){cv.style.curso
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);pin=0;mode=''};cv.ondblclick=e=>{const z=zone(pos(e));if(z)fit()};cv.onpointerleave=()=>{cur=null;tip.hidden=true;draw()};
 cv.addEventListener('wheel',e=>{e.preventDefault();const q=pos(e),z=zone(q);if(z==='py')return zy(Math.exp(-e.deltaY*.0015));if(z==='tx')return zx(Math.exp(-(e.deltaY||e.deltaX)*.0015));if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){view.x+=(e.deltaX||e.deltaY)/view.cw;follow=view.x>=M.cols.length;draw()}else zoom(Math.exp(-e.deltaY*.0015),q.x,q.y)},{passive:false});
 cv.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];if(k){view.x+=k[0];view.cy+=k[1];follow=view.x>=M.cols.length}else if(e.key==='+'||e.key==='=')return zoom(1.2);else if(e.key==='-')return zoom(.83);else return;e.preventDefault();draw()};
-let first=true;const size=()=>{W=wrap.clientWidth;H=wrap.clientHeight;FS=W<700?.78:1;AX=W<700?46:58;RH=W<700?19:24;cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;if(first){first=false;view.x=M.cols.length+.2;read();side()}else draw()};
+let first=true;const size=()=>{W=wrap.clientWidth;H=wrap.clientHeight;FS=W<700?.78:1;AX=W<700?46:58;RH=W<700?19:24;cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;if(first){first=false;view.x=M.cols.length+.2;many();side()}else draw()};
 // Chỉ tài khoản quản trị (acc.js) mới tải dữ liệu và hiện màn hình
 pick();const ro=new ResizeObserver(()=>{if(wrap.clientWidth)size()}),gate=$('gate'),app=$('app');let started=false;
 async function go(a){
