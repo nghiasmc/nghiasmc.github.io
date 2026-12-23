@@ -143,7 +143,7 @@ function compute(bars,closedTo,tf=5){
 {
 const $=i=>document.getElementById(i),cv=$('cv'),g=cv.getContext('2d'),wrap=$('wrap'),tip=$('tip');
 const f1=p=>(p/10).toFixed(1).replace('.',','),n0=v=>Math.round(v).toLocaleString('vi-VN'),sg=v=>(Math.round(v)>0?'+':'')+n0(v).replace('-','−');
-const LAY=[['imb','Mất cân bằng'],['bub','Bong bóng'],['gold','Vạch vàng'],['zone','Vùng volume'],['vwap','VWAP ±1, ±2σ'],['va','POC, VAH, VAL'],['prof','Profile phiên']];
+const LAY=[['imb','Mất cân bằng'],['bub','Bong bóng'],['gold','Vạch vàng'],['zone','Vùng volume'],['vwap','VWAP ±1, ±2σ'],['va','POC, VAH, VAL'],['prof','Profile phiên'],['vol','Cây Vol']];
 const on={};let saved={};try{saved=JSON.parse(localStorage.getItem('fp-layers')||'{}')}catch(e){}
 LAY.forEach(([k])=>on[k]=saved[k]!==false);
 let TF=5,isLive=false;try{const v=+localStorage.getItem('fp-tf');if([1,5,15].includes(v))TF=v}catch(e){}
@@ -172,6 +172,7 @@ function draw(){
   const step=[5,10,20,50,100,200].find(s=>s*rh>=38)||500;
   g.save();g.beginPath();g.rect(0,0,W-AX,mh);g.clip();
   for(let p=Math.ceil(bot/step)*step;p<=top;p+=step)seg(0,Y(p),W-AX,Y(p),P.line);
+  if(on.vol){let mv=1;for(let i=i0;i<=i1;i++)mv=Math.max(mv,C[i].v);const vh=mh*.16;for(let i=i0;i<=i1;i++){const c=C[i],h=vh*c.v/mv,x=X(i)+cw*.12;g.fillStyle=`rgba(${c.c>=c.o?P.buy:P.sell},.2)`;g.fillRect(x,mh-h,Math.max(1,cw*.76),h)}}
   g.restore();g.save();g.beginPath();g.rect(0,0,pl,mh);g.clip();
   if(on.zone&&M.broken)for(const z of M.broken){const x=Math.max(-2,X(z.a)),x2=Math.min(pl,X(z.b)+cw),y=Y(z.hi+.5),h=(z.hi-z.lo+1)*rh;if(x2<=x)continue;g.fillStyle='rgba(120,120,120,.08)';g.fillRect(x,y,x2-x,h);g.strokeStyle='rgba(120,120,120,.7)';g.lineWidth=1;g.setLineDash([4,3]);g.strokeRect(x,y,x2-x,h);g.setLineDash([]);if(y>-4&&y<mh)text((z.was===1?'Đã phá cầu ':'Đã phá cung ')+f1(z.mid),x+4,y-7,P.mut,'left',600,11)}
   if(on.zone)for(const z of M.zones){const c=z.role===1?P.sup:z.role===-1?P.res:P.sup,x=Math.max(-2,X(z.a)),y=Y(z.hi+.5),h=(z.hi-z.lo+1)*rh;
