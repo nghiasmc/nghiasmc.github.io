@@ -55,9 +55,9 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <div class="bar"><select id="day" aria-label="Chọn phiên"></select>
 <span class="tf" id="tf" role="group" aria-label="Khung thời gian"><button id="tf1" data-m="1">1 phút</button><button id="tf5" data-m="5">5 phút</button><button id="tf15" data-m="15">15 phút</button></span>
 <button id="read">Đọc số</button><button id="fit">Toàn phiên</button><button id="now">Mới nhất</button>
-<button id="zo" aria-label="Thu nhỏ">−</button><button id="zi" aria-label="Phóng to">+</button><button id="reset">↻ Reset</button></div>
+<button id="zo" aria-label="Thu nhỏ">−</button><button id="zi" aria-label="Phóng to">+</button></div>
 <div class="bar lay" id="lay" role="group" aria-label="Lớp hiển thị" style="padding-top:0"></div>
-<div id="wrap"><canvas id="cv" tabindex="0" role="img" aria-label="Biểu đồ footprint, số liệu từng cột có trong bảng bên dưới"></canvas><div id="tip" hidden></div></div>
+<div id="wrap"><button id="reset" style="position:absolute;top:6px;left:6px;z-index:3;min-height:30px;padding:0 10px;font-size:13px;opacity:.9">↻ Reset</button><canvas id="cv" tabindex="0" role="img" aria-label="Biểu đồ footprint, số liệu từng cột có trong bảng bên dưới"></canvas><div id="tip" hidden></div></div>
 <div class="kbox"><dl id="kpi"></dl></div>
 <p class="hint">Ô: cung | cầu. Kéo để di chuyển, lăn chuột để phóng. Kéo trục giá: phóng dọc. Kéo hàng dưới: phóng ngang. Bấm đúp trục: về toàn phiên.</p>
 <div class="two">
@@ -158,10 +158,10 @@ let AX=58,RH=24,FS=1;const pw=()=>on.prof?Math.min(150,W*.16):0,plot=()=>W-AX-pw
 const X=i=>plot()-(view.x-i)*view.cw,Y=p=>mainH()/2-(p-view.cy)*view.rh;
 const dayAt=()=>{const i=Math.max(0,Math.min(M.cols.length-1,Math.ceil(view.x)-1));return M.days.find(d=>i>=d.a&&i<=d.b)};
 const edge=d=>d.b+1+(d.b===M.cols.length-1?.4:0);
-function clamp(){view.cw=Math.max(2,Math.min(220,view.cw));view.rh=Math.max(1,Math.min(30,view.rh));view.x=Math.max(1,Math.min(M.cols.length+Math.max(1,plot()/view.cw*.5),view.x))}
-function read(){view.cw=W<560?84:92;view.rh=13;const i=Math.min(M.cols.length-1,Math.ceil(view.x)-1);view.cy=(M.cols[i].h+M.cols[i].l)/2;draw()}
+function clamp(){view.cw=Math.max(2,Math.min(CWX(),view.cw));view.rh=Math.max(1,Math.min(RHX(),view.rh));view.x=Math.max(1,Math.min(M.cols.length+Math.max(1,plot()/view.cw*.5),view.x))}
+function read(){view.cw=Math.min(CWX(),W<560?84:92);view.rh=Math.min(RHX(),13);const i=Math.min(M.cols.length-1,Math.ceil(view.x)-1);view.cy=(M.cols[i].h+M.cols[i].l)/2;draw()}
 /* Mặc định: xem nhiều nến gần nhất (máy tính ~24, điện thoại ~8), vừa khít khoảng giá của các nến đó */
-function many(){const n=W<700?8:24,e=Math.min(M.cols.length,Math.ceil(view.x)),b=Math.max(0,e-n);view.cw=plot()/(n+.6);let lo=1e12,hi=-1e12;for(let i=b;i<e;i++){lo=Math.min(lo,M.cols[i].l);hi=Math.max(hi,M.cols[i].h)}view.rh=Math.max(1,Math.min(30,mainH()/(hi-lo+6)));view.cy=(lo+hi)/2;draw()}
+function many(){const n=W<700?8:24,e=Math.min(M.cols.length,Math.ceil(view.x)),b=Math.max(0,e-n);view.cw=plot()/(n+.6);let lo=1e12,hi=-1e12;for(let i=b;i<e;i++){lo=Math.min(lo,M.cols[i].l);hi=Math.max(hi,M.cols[i].h)}view.rh=Math.max(1,Math.min(RHX(),mainH()/(hi-lo+6)));view.cy=(lo+hi)/2;draw()}
 function fit(d){d=d||dayAt();const n=Math.max(d.b-d.a+1,12);view.cw=plot()/(n+1);view.x=edge(d);const k=[...d.lv.keys()],lo=Math.min(...k),hi=Math.max(...k);view.rh=mainH()/(hi-lo+12);view.cy=(lo+hi)/2;draw()}
 function latest(){follow=true;view.x=M.cols.length+.2;const c=M.cols[M.cols.length-1];if(view.rh<8)fit(M.days[M.days.length-1]);else{view.cy=(c.h+c.l)/2;draw()}}
 function text(s,x,y,col,al='left',w=500,sz=11){g.font=`${w} ${Math.round(sz*FS)}px Inter,system-ui,sans-serif`;g.textAlign=al;g.fillStyle=col;g.fillText(s,x,y)}
@@ -171,6 +171,8 @@ const LS=z=>{const o=[];if(z.tested||!M||!M.cols.length)return o;const lc=M.cols
   /* TP: mép vùng đối diện kế tiếp ∓ 0,5 điểm; không có vùng thì 2R; bỏ nếu TP < 1R */
   if(z.role!==-1&&up){const e=z.hi,sl=Math.max(Math.floor(z.lo/10)*10-2,e-40),r=e-sl,nx=Math.min(...M.zones.filter(q=>q!==z&&q.role===-1&&q.lo>z.hi).map(q=>q.lo)),tp=Number.isFinite(nx)?nx-5:e+2*r;if(tp-e>=r)o.push({k:'L',e,sl,tp,r})}
   if(z.role!==1&&dn){const e=z.lo,sl=Math.min(Math.ceil(z.hi/10)*10+2,e+40),r=sl-e,nx=Math.max(...M.zones.filter(q=>q!==z&&q.role===1&&q.hi<z.lo).map(q=>q.hi)),tp=Number.isFinite(nx)?nx+5:e-2*r;if(e-tp>=r)o.push({k:'S',e,sl,tp,r})}return o};
+/* giới hạn phóng to: vừa đủ đọc số, không quá to */
+const CWX=()=>W<700?70:120,RHX=()=>W<700?12:18;
 function seg(x1,y1,x2,y2,col,w=1,dash=[]){g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([])}
 function draw(){
   if(!M||!W)return;clamp();const d=dayAt(),pl=plot(),mh=mainH(),{cw,rh}=view,C=M.cols;
@@ -253,7 +255,7 @@ const trading=()=>{const n=new Date(Date.now()+VN*1e3),d=n.getUTCDay(),h=n.toISO
 let everLive=false;
 const tick=()=>refresh().then(()=>{everLive=true}).catch(()=>{if(everLive)$('st').textContent='Mất kết nối, đang thử lại. Dữ liệu đến '+hm(bars[bars.length-1].t)}).then(()=>{if(everLive)setTimeout(function w(){trading()&&!document.hidden?tick():setTimeout(w,15e3)},15e3)});
 $('lay').replaceChildren(...LAY.map(([k,n])=>{const b=cell('button',n);b.id='l-'+k;b.setAttribute('aria-pressed',on[k]);b.onclick=()=>{on[k]=!on[k];b.setAttribute('aria-pressed',on[k]);try{localStorage.setItem('fp-layers',JSON.stringify(on))}catch(e){}draw()};return b}));
-const zoom=(f,x,y)=>{const pl=plot(),mh=mainH();x=x??pl;y=y??mh/2;const i=view.x-(pl-x)/view.cw,p=view.cy+(mh/2-y)/view.rh;view.cw*=f;view.rh*=f;view.cw=Math.max(2,Math.min(220,view.cw));view.rh=Math.max(1,Math.min(30,view.rh));view.x=i+(pl-x)/view.cw;view.cy=p-(mh/2-y)/view.rh;draw()};
+const zoom=(f,x,y)=>{const pl=plot(),mh=mainH();x=x??pl;y=y??mh/2;const i=view.x-(pl-x)/view.cw,p=view.cy+(mh/2-y)/view.rh;view.cw*=f;view.rh*=f;view.cw=Math.max(2,Math.min(CWX(),view.cw));view.rh=Math.max(1,Math.min(RHX(),view.rh));view.x=i+(pl-x)/view.cw;view.cy=p-(mh/2-y)/view.rh;draw()};
 // Đổi khung: tính lại các cột, giữ nguyên thời điểm đang xem
 const tfPaint=()=>document.querySelectorAll('#tf button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===TF));
 $('tf').onclick=e=>{const m=+e.target.dataset?.m;if(!m||m===TF)return;const a=M.cols[Math.max(0,Math.min(M.cols.length-1,Math.ceil(view.x)-1))],end=a.t+TF*60,full=view.rh<8,at=follow;
@@ -271,8 +273,8 @@ $('day').onchange=e=>{const d=M.days.find(d=>d.day===e.target.value);follow=d===
 const pts=new Map();let pin=0,mode='';
 const zone=q=>q.y>mainH()?'tx':q.x>W-AX?'py':'';
 /* Kéo trục giá lên/xuống = phóng/thu chiều dọc; kéo hàng KL/Delta/CVD/Giờ trái/phải = phóng/thu chiều ngang */
-const zy=f=>{view.rh=Math.max(1,Math.min(30,view.rh*f));draw()};
-const zx=f=>{view.cw=Math.max(2,Math.min(220,view.cw*f));draw()};
+const zy=f=>{view.rh=Math.max(1,Math.min(RHX(),view.rh*f));draw()};
+const zx=f=>{view.cw=Math.max(2,Math.min(CWX(),view.cw*f));draw()};
 const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
 function hover(q){const i=Math.floor(view.x-(plot()-q.x)/view.cw),c=M.cols[i];if(!c||q.x>plot()||q.y>mainH()){cur=null;tip.hidden=true;return draw()}
   cur=q;draw();const p=Math.round(view.cy+(mainH()/2-q.y)/view.rh),r=c.lv.get(p),f=c.imb.get(p)||0;
