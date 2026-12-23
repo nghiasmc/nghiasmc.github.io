@@ -61,9 +61,11 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <div class="two">
 <section><h2>Vùng volume lớn đang còn</h2><div class="scroll"><table><thead><tr><th>Vùng</th><th>Vai trò</th><th>Vào lệnh</th><th>SL</th><th>TP</th></tr></thead><tbody id="zt"></tbody></table></div></section>
 <section><h2>Cách đọc</h2><ul>
-<li><b>L / S:</b> lần chạm đầu vùng cầu thì L ở mép trên, vùng cung thì S ở mép dưới. SL dưới số tròn gần nhất 0,2 (S: trên số tròn 0,2), tối đa 4 điểm. TP: L ở mép dưới vùng cung kế tiếp trừ 0,5; S ở mép trên vùng cầu kế tiếp cộng 0,5; không có vùng thì 2 lần SL; TP nhỏ hơn SL thì bỏ. Chỉ L khi giá trên VWAP, chỉ S khi giá dưới VWAP.</li>
+<li><b>L (Long):</b> giá chạm vùng cầu <u>lần đầu</u> và đang trên VWAP → vào ở mép trên vùng.</li>
+<li><b>S (Short):</b> giá chạm vùng cung <u>lần đầu</u> và đang dưới VWAP → vào ở mép dưới vùng.</li>
+<li><b>SL:</b> L đặt dưới số tròn gần nhất 0,2 điểm; S đặt trên số tròn 0,2 điểm. Không quá 4 điểm.</li>
+<li><b>TP:</b> L lấy mép dưới vùng cung kế tiếp trừ 0,5; S lấy mép trên vùng cầu kế tiếp cộng 0,5. Không có vùng thì TP = 2 lần SL. TP nhỏ hơn SL thì bỏ qua.</li>
 <li><b>Luôn đặt SL ngay khi vào lệnh.</b> Khi giá đi đúng hướng, dời SL lên hoà vốn hoặc dương để giữ lãi.</li>
-<li><b>Test 23/6 - 23/12/2026:</b> 176 lệnh, thắng 43%, PF 1,60, SL trung bình 2,2đ, sụt sâu nhất 30đ (phí 0,3đ). Quá khứ không đảm bảo tương lai.</li>
 <li><b>Vùng volume lớn:</b> cột có KL từ 2 lần trung bình 20 cột trước. Vùng xám nét đứt: vùng cầu và vùng cung gần nhất vừa bị phá (giá đóng cửa xuyên qua).</li>
 <li><b>Mất cân bằng:</b> ô đậm, một bên gấp 3 lần ô chéo. <b>Vạch vàng:</b> mức giá có KL dồn lớn.</li>
 <li><b>Cây Vol màu VSA</b> (so với trung bình 20 cột): tím ≥ 2,2 lần, đỏ ≥ 1,8, cam ≥ 1,2, xanh lá ≥ 0,8, xanh dương ≥ 0,4, xám thấp hơn.</li>
