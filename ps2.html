@@ -63,8 +63,9 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <div class="two">
 <section><h2>Vùng volume lớn đang còn</h2><div class="scroll"><table><thead><tr><th>Vùng trên</th><th>Vùng dưới</th><th>Vai trò</th><th>Vào lệnh</th><th>SL</th><th>TP</th></tr></thead><tbody id="zt"></tbody></table></div></section>
 <section><h2>Cách đọc</h2><ul>
-<li><b>L / S:</b> lần chạm đầu vùng cầu thì L ở mép trên, vùng cung thì S ở mép dưới. SL dưới số tròn gần nhất 0,2 (S: trên số tròn 0,2), tối đa 4 điểm, TP = 2 lần SL. Chỉ L khi giá trên VWAP, chỉ S khi giá dưới VWAP.</li>
-<li><b>Test 23/6 - 23/12/2026:</b> 198 lệnh, thắng 48%, PF 1,46, SL trung bình 2,2đ, sụt sâu nhất 16đ (phí 0,3đ). Quá khứ không đảm bảo tương lai.</li>
+<li><b>L / S:</b> lần chạm đầu vùng cầu thì L ở mép trên, vùng cung thì S ở mép dưới. SL dưới số tròn gần nhất 0,2 (S: trên số tròn 0,2), tối đa 4 điểm. TP: L ở mép dưới vùng cung kế tiếp trừ 0,5; S ở mép trên vùng cầu kế tiếp cộng 0,5; không có vùng thì 2 lần SL; TP nhỏ hơn SL thì bỏ. Chỉ L khi giá trên VWAP, chỉ S khi giá dưới VWAP.</li>
+<li><b>Luôn đặt SL ngay khi vào lệnh.</b> Khi giá đi đúng hướng, dời SL lên hoà vốn hoặc dương để giữ lãi.</li>
+<li><b>Test 23/6 - 23/12/2026:</b> 176 lệnh, thắng 43%, PF 1,60, SL trung bình 2,2đ, sụt sâu nhất 30đ (phí 0,3đ). Quá khứ không đảm bảo tương lai.</li>
 <li><b>Vùng volume lớn:</b> cột có KL từ 2 lần trung bình 20 cột trước. Vùng xám nét đứt: vùng cầu và vùng cung gần nhất vừa bị phá (giá đóng cửa xuyên qua).</li>
 <li><b>Mất cân bằng:</b> ô đậm, một bên gấp 3 lần ô chéo. <b>Vạch vàng:</b> mức giá có KL dồn lớn.</li>
 <li><b>Cây Vol màu VSA</b> (so với trung bình 20 cột): tím ≥ 2,2 lần, đỏ ≥ 1,8, cam ≥ 1,2, xanh lá ≥ 0,8, xanh dương ≥ 0,4, xám thấp hơn.</li>
@@ -73,7 +74,7 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <details style="margin-bottom:32px"><summary>Bảng số liệu các cột trong phiên</summary><div class="scroll"><table><thead><tr><th>Giờ</th><th>Đóng cửa</th><th>POC cột</th><th>KL</th><th>Delta</th><th>CVD</th></tr></thead><tbody id="ct"></tbody></table></div></details>
 </main>
 <footer><h2>Mốc nghiên cứu, không phải khuyến nghị</h2>
-<p>L/S lọc VWAP, SL dưới/trên số tròn 0,2, test 23/6 - 23/12/2026: phí 0,3đ/lệnh thì PF 1,46 (+115đ); phí + trượt giá 0,7đ thì PF 1,12 (+36đ). Phí càng cao lợi thế càng mỏng.</p></footer>
+<p>L/S lọc VWAP, SL dưới/trên số tròn 0,2, TP vùng kế tiếp, test 23/6 - 23/12/2026: phí 0,3đ/lệnh PF 1,60 (+146đ), riêng tháng 10-12 chỉ +15đ. Phí càng cao lợi thế càng mỏng.</p></footer>
 </div>
 <script type="module" src="acc.js"></script>
 <script>
@@ -167,8 +168,9 @@ function text(s,x,y,col,al='left',w=500,sz=11){g.font=`${w} ${Math.round(sz*FS)}
 /* Lọc theo VWAP (test 23/6-23/12): L chỉ khi giá trên VWAP phiên, S chỉ khi giá dưới VWAP; TP = 2R */
 const LS=z=>{const o=[];if(z.tested||!M||!M.cols.length)return o;const lc=M.cols[M.cols.length-1],up=lc.c>lc.vwap,dn=lc.c<lc.vwap;
   /* SL: dưới số tròn gần nhất 0,2 (L) / trên số tròn 0,2 (S), khống chế tối đa 4 điểm; TP = 2R */
-  if(z.role!==-1&&up){const e=z.hi,sl=Math.max(Math.floor(z.lo/10)*10-2,e-40),r=e-sl;o.push({k:'L',e,sl,tp:e+2*r,r})}
-  if(z.role!==1&&dn){const e=z.lo,sl=Math.min(Math.ceil(z.hi/10)*10+2,e+40),r=sl-e;o.push({k:'S',e,sl,tp:e-2*r,r})}return o};
+  /* TP: mép vùng đối diện kế tiếp ∓ 0,5 điểm; không có vùng thì 2R; bỏ nếu TP < 1R */
+  if(z.role!==-1&&up){const e=z.hi,sl=Math.max(Math.floor(z.lo/10)*10-2,e-40),r=e-sl,nx=Math.min(...M.zones.filter(q=>q!==z&&q.role===-1&&q.lo>z.hi).map(q=>q.lo)),tp=Number.isFinite(nx)?nx-5:e+2*r;if(tp-e>=r)o.push({k:'L',e,sl,tp,r})}
+  if(z.role!==1&&dn){const e=z.lo,sl=Math.min(Math.ceil(z.hi/10)*10+2,e+40),r=sl-e,nx=Math.max(...M.zones.filter(q=>q!==z&&q.role===1&&q.hi<z.lo).map(q=>q.hi)),tp=Number.isFinite(nx)?nx+5:e-2*r;if(e-tp>=r)o.push({k:'S',e,sl,tp,r})}return o};
 function seg(x1,y1,x2,y2,col,w=1,dash=[]){g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([])}
 function draw(){
   if(!M||!W)return;clamp();const d=dayAt(),pl=plot(),mh=mainH(),{cw,rh}=view,C=M.cols;
