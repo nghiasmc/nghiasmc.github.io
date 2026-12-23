@@ -65,7 +65,7 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <li><b>Mất cân bằng chéo:</b> ô tô đậm, một bên từ 3 lần ô chéo đối diện và từ 30 HĐ.</li>
 <li><b>Bong bóng:</b> mức giá lớn nhất của cột từ 3 lần mức trung bình.</li>
 <li><b>Vạch vàng:</b> từ 2,1 lần, kéo đến khi giá quay lại.</li>
-<li><b>L / S ở vùng:</b> vùng cầu (Hỗ trợ) có điểm L ở mép trên, SL dưới mép dưới 1 điểm; vùng cung (Kháng cự) có điểm S ở mép dưới, SL trên mép trên 1 điểm; giá đang trong vùng thì hiện cả hai. Chỉ lần chạm đầu tiên mới có L/S; vùng đã bị chạm thì ẩn L/S. Số trong ngoặc là biên độ SL tính bằng điểm. Đây là mốc tham khảo để nghiên cứu, không phải tín hiệu đặt lệnh.</li>
+<li><b>L / S ở vùng:</b> vùng cầu (Hỗ trợ) có điểm L ở mép trên, SL dưới mép dưới 1 điểm; vùng cung (Kháng cự) có điểm S ở mép dưới, SL trên mép trên 1 điểm; giá đang trong vùng thì hiện cả hai. Chỉ lần chạm đầu tiên mới có L/S; vùng đã bị chạm thì ẩn L/S. Lọc theo VWAP: chỉ hiện L khi giá trên VWAP phiên, chỉ hiện S khi giá dưới VWAP. TP = 2 lần biên độ SL. Test 23/6 - 23/12/2026 (5 phút, trừ phí 0,3đ): 198 lệnh, thắng 51%, PF 1,64, sụt sâu nhất 19đ, chuỗi thua dài nhất 6; tháng 6 lỗ nhẹ, các tháng sau đều dương. Kết quả quá khứ không đảm bảo tương lai. Số trong ngoặc là biên độ SL tính bằng điểm. Đây là mốc tham khảo để nghiên cứu, không phải tín hiệu đặt lệnh.</li>
 <li><b>Vùng volume lớn:</b> cột có KL từ 2 lần trung bình 20 cột trước, không tính ATC. Cột đóng cửa xuyên qua thì vùng bị xóa. Vùng tính riêng theo khung đang chọn.</li>
 <li><b>Ước lượng:</b> nến tăng đi O-L-H-C, nến giảm đi O-H-L-C; đoạn lên tính cầu, đoạn xuống tính cung. ATC và nến đứng giá chia đôi. KL ATC vẫn tính vào VWAP, POC và profile phiên.</li>
 <li><b>Đáo hạn:</b> sau ngày đáo hạn, vùng và vạch vàng của hợp đồng cũ được xóa.</li></ul></section>
@@ -163,7 +163,8 @@ function many(){const n=W<700?8:24,e=Math.min(M.cols.length,Math.ceil(view.x)),b
 function fit(d){d=d||dayAt();const n=Math.max(d.b-d.a+1,12);view.cw=plot()/(n+1);view.x=edge(d);const k=[...d.lv.keys()],lo=Math.min(...k),hi=Math.max(...k);view.rh=mainH()/(hi-lo+12);view.cy=(lo+hi)/2;draw()}
 function latest(){follow=true;view.x=M.cols.length+.2;const c=M.cols[M.cols.length-1];if(view.rh<8)fit(M.days[M.days.length-1]);else{view.cy=(c.h+c.l)/2;draw()}}
 function text(s,x,y,col,al='left',w=500,sz=11){g.font=`${w} ${Math.round(sz*FS)}px Inter,system-ui,sans-serif`;g.textAlign=al;g.fillStyle=col;g.fillText(s,x,y)}
-const LS=z=>{const o=[];if(z.tested)return o;if(z.role!==-1)o.push({k:'L',e:z.hi,sl:z.lo-10,r:z.hi-z.lo+10});if(z.role!==1)o.push({k:'S',e:z.lo,sl:z.hi+10,r:z.hi-z.lo+10});return o};
+/* Lọc theo VWAP (test 23/6-23/12): L chỉ khi giá trên VWAP phiên, S chỉ khi giá dưới VWAP; TP = 2R */
+const LS=z=>{const o=[];if(z.tested||!M||!M.cols.length)return o;const lc=M.cols[M.cols.length-1],up=lc.c>lc.vwap,dn=lc.c<lc.vwap,r=z.hi-z.lo+10;if(z.role!==-1&&up)o.push({k:'L',e:z.hi,sl:z.lo-10,tp:z.hi+2*r,r});if(z.role!==1&&dn)o.push({k:'S',e:z.lo,sl:z.hi+10,tp:z.lo-2*r,r});return o};
 function seg(x1,y1,x2,y2,col,w=1,dash=[]){g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([])}
 function draw(){
   if(!M||!W)return;clamp();const d=dayAt(),pl=plot(),mh=mainH(),{cw,rh}=view,C=M.cols;
@@ -194,7 +195,7 @@ function draw(){
   /* L ở vùng cầu (vào ở mép trên, SL dưới mép dưới 1 điểm), S ở vùng cung (vào ở mép dưới, SL trên mép trên 1 điểm) */
   if(on.zone)for(const z of M.zones)for(const t of LS(z)){const x0=Math.max(0,X(z.a)),ye=Y(t.e),ys=Y(t.sl),col=t.k==='L'?`rgb(${P.buy})`:`rgb(${P.sell})`;
     seg(x0,ys,pl,ys,`rgb(${P.sell})`,1.5,[5,4]);
-    const s1=t.k+' '+f1(t.e),s2='SL '+f1(t.sl)+' ('+f1(t.r)+'đ)';g.font=`700 ${Math.round(12*FS)}px Inter,system-ui,sans-serif`;const w1=g.measureText(s1).width+10;g.font=`600 ${Math.round(12*FS)}px Inter,system-ui,sans-serif`;const w2=g.measureText(s2).width+10;
+    const s1=t.k+' '+f1(t.e)+' · TP '+f1(t.tp),s2='SL '+f1(t.sl)+' ('+f1(t.r)+'đ)';g.font=`700 ${Math.round(12*FS)}px Inter,system-ui,sans-serif`;const w1=g.measureText(s1).width+10;g.font=`600 ${Math.round(12*FS)}px Inter,system-ui,sans-serif`;const w2=g.measureText(s2).width+10;
     if(ye>0&&ye<mh){g.fillStyle=col;g.fillRect(pl-w1-4,ye-9,w1,18);text(s1,pl-w1+1,ye,P.bg,'left',700,12)}
     if(ys>0&&ys<mh){const yy=t.k==='L'?ys+10:ys-10;g.globalAlpha=.92;g.fillStyle=P.bg;g.fillRect(pl-w2-4,yy-9,w2,18);g.globalAlpha=1;text(s2,pl-w2+1,yy,`rgb(${P.sell})`,'left',600,12)}}
   g.restore();
@@ -226,7 +227,7 @@ function cell(t,r){const e=document.createElement(t);e.textContent=r;return e}
 function rows(id,a){$(id).replaceChildren(...a.map(r=>{const tr=document.createElement('tr');tr.append(...r.map(x=>cell('td',x)));return tr}))}
 function side(){const d=dayAt(),e=M.cols[d.b];
   $('kpi').replaceChildren(...[['Giá '+hm(lastT(d)),f1(e.c)],['VWAP',f1(e.vwap)],['POC',f1(d.poc)],['VAH',f1(d.vah)],['VAL',f1(d.val)],['KL phiên',n0(d.V)],['CVD ước lượng',sg(d.cvd)]].map(([a,b])=>{const v=document.createElement('div');v.append(cell('dt',a),cell('dd',b));return v}));
-  rows('zt',M.zones.length?M.zones.map(z=>[f1(z.lo)+' – '+f1(z.hi),z.role===1?'Hỗ trợ':z.role===-1?'Kháng cự':'Giá trong vùng',hm(M.cols[z.a].t)+' '+M.cols[z.a].day.slice(8)+'/'+M.cols[z.a].day.slice(5,7),z.x.toFixed(1).replace('.',',')+' lần',LS(z).map(t=>t.k+' '+f1(t.e)+' · SL '+f1(t.sl)+' ('+f1(t.r)+'đ)').join(' / ')]):[['Chưa có vùng nào','','','','']]);
+  rows('zt',M.zones.length?M.zones.map(z=>[f1(z.lo)+' – '+f1(z.hi),z.role===1?'Hỗ trợ':z.role===-1?'Kháng cự':'Giá trong vùng',hm(M.cols[z.a].t)+' '+M.cols[z.a].day.slice(8)+'/'+M.cols[z.a].day.slice(5,7),z.x.toFixed(1).replace('.',',')+' lần',LS(z).map(t=>t.k+' '+f1(t.e)+' · SL '+f1(t.sl)+' ('+f1(t.r)+'đ) · TP '+f1(t.tp)).join(' / ')]):[['Chưa có vùng nào','','','','']]);
   rows('ct',M.cols.slice(d.a,d.b+1).reverse().map(c=>[hm(c.t),f1(c.c),f1(c.poc),n0(c.v),sg(c.delta),sg(c.cvd)]))}
 const lastT=d=>{let t=0;for(let i=bars.length-1;i>=0;i--)if(dy(bars[i].t)===d.day){t=bars[i].t;break}return t};
 function load(live){const last=bars[bars.length-1].t;isLive=live;M=compute(bars,live?Date.now()/1e3:last+60,TF);
