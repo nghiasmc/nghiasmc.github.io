@@ -221,11 +221,15 @@ const lastT=d=>{let t=0;for(let i=bars.length-1;i>=0;i--)if(dy(bars[i].t)===d.da
 function load(live){const last=bars[bars.length-1].t;isLive=live;M=compute(bars,live?Date.now()/1e3:last+60,TF);
   $('day').replaceChildren(...[...M.days].reverse().map(d=>{const o=cell('option','Phiên '+d.day.slice(8)+'/'+d.day.slice(5,7));o.value=d.day;return o}));
   $('st').textContent=(live?'Trực tiếp, nến ':'Bản chụp, dữ liệu đến ')+hm(last)+' '+dy(last).split('-').reverse().join('/')}
-const grab=()=>fetch('https://dchart-api.vndirect.com.vn/dchart/history?resolution=1&symbol=VN30F1M&from='+Math.floor(Date.now()/1e3-14*864e2)+'&to='+Math.floor(Date.now()/1e3+60)).then(r=>r.json()).then(j=>{
-  if(!j.t||j.t.length<200)throw 0;const k=v=>Math.round(v*10);return j.t.map((t,i)=>({t,o:k(j.o[i]),h:k(j.h[i]),l:k(j.l[i]),c:k(j.c[i]),v:j.v[i]}))});
+const DH='https://dchart-api.vndirect.com.vn/dchart/history?symbol=VN30F1M&resolution=';
+/* Nến 1 phút của VNDirect thường trả nến ATC (14:45) trễ vài chục phút: lấy giá đóng cửa + KL ngày để dựng tạm nến ATC */
+const grab=()=>{const now=Math.floor(Date.now()/1e3);return Promise.all([fetch(DH+'1&from='+(now-14*864e2)+'&to='+(now+60)).then(r=>r.json()),fetch(DH+'D&from='+(now-5*864e2)+'&to='+(now+60)).then(r=>r.json()).catch(()=>null)]).then(([j,dd])=>{
+  if(!j.t||j.t.length<200)throw 0;const k=v=>Math.round(v*10);const B=j.t.map((t,i)=>({t,o:k(j.o[i]),h:k(j.h[i]),l:k(j.l[i]),c:k(j.c[i]),v:j.v[i]}));
+  try{const L=B[B.length-1],day=dy(L.t);if(dd&&dd.t&&dd.t.length&&hm(L.t)<'14:45'&&hm(now)>='14:45'&&dy(now)===day){const n=dd.t.length-1;if(dy(dd.t[n])===day){const sv=B.reduce((a,b)=>a+(dy(b.t)===day?b.v:0),0),rest=dd.v[n]-sv,c=k(dd.c[n]),t=L.t-(L.t+VN)%86400+14*3600+45*60;if(rest>0)B.push({t,o:c,h:c,l:c,c,v:rest})}}}catch(e){}
+  return B})};
 function refresh(){return grab().then(b=>{bars=b;
   const at=follow,a=M.cols[Math.max(0,Math.min(M.cols.length-1,Math.floor(view.x)-1))],ai=a.i;load(true);if(at)view.x=M.cols.length+.2;else{const n=M.cols.find(c=>c.t===a.t);if(n)view.x+=n.i-ai}const c=M.cols[M.cols.length-1];if(at&&view.rh>=8&&Math.abs(Y(c.c)-mainH()/2)>mainH()*.35)view.cy=c.c;draw();side();return true})}
-const trading=()=>{const n=new Date(Date.now()+VN*1e3),d=n.getUTCDay(),h=n.toISOString().slice(11,16);return d>0&&d<6&&h>='08:59'&&h<='14:50'};
+const trading=()=>{const n=new Date(Date.now()+VN*1e3),d=n.getUTCDay(),h=n.toISOString().slice(11,16);return d>0&&d<6&&h>='08:59'&&h<='15:30'};
 let everLive=false;
 const tick=()=>refresh().then(()=>{everLive=true}).catch(()=>{if(everLive)$('st').textContent='Mất kết nối, đang thử lại. Dữ liệu đến '+hm(bars[bars.length-1].t)}).then(()=>{if(everLive)setTimeout(function w(){trading()&&!document.hidden?tick():setTimeout(w,15e3)},15e3)});
 $('lay').replaceChildren(...LAY.map(([k,n])=>{const b=cell('button',n);b.id='l-'+k;b.setAttribute('aria-pressed',on[k]);b.onclick=()=>{on[k]=!on[k];b.setAttribute('aria-pressed',on[k]);try{localStorage.setItem('fp-layers',JSON.stringify(on))}catch(e){}draw()};return b}));
