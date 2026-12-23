@@ -60,7 +60,7 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <div id="wrap"><canvas id="cv" tabindex="0" role="img" aria-label="Biểu đồ footprint, số liệu từng cột có trong bảng bên dưới"></canvas><div id="tip" hidden></div></div>
 <p class="hint">Mỗi ô: cung | cầu. Kéo để di chuyển, lăn chuột hoặc chụm hai ngón để phóng. Kéo trục giá bên phải lên/xuống để phóng chiều dọc, kéo hàng KL/Delta/CVD/Giờ sang trái/phải để phóng chiều ngang, bấm đúp trục để về toàn phiên. Phím mũi tên và +/− cũng dùng được.</p>
 <div class="two">
-<section><h2>Vùng volume lớn đang còn</h2><div class="scroll"><table><thead><tr><th>Vùng</th><th>Vai trò</th><th>Tạo lúc</th><th>KL so TB</th><th>L/S · SL (biên độ)</th></tr></thead><tbody id="zt"></tbody></table></div></section>
+<section><h2>Vùng volume lớn đang còn</h2><div class="scroll"><table><thead><tr><th>Vùng</th><th>Vai trò</th><th>Tạo lúc</th><th>KL so TB</th></tr></thead><tbody id="zt"></tbody></table></div></section>
 <section><h2>Cách đọc</h2><ul>
 <li><b>Mất cân bằng chéo:</b> ô tô đậm, một bên từ 3 lần ô chéo đối diện và từ 30 HĐ.</li>
 <li><b>Bong bóng:</b> mức giá lớn nhất của cột từ 3 lần mức trung bình.</li>
@@ -227,7 +227,7 @@ function cell(t,r){const e=document.createElement(t);e.textContent=r;return e}
 function rows(id,a){$(id).replaceChildren(...a.map(r=>{const tr=document.createElement('tr');tr.append(...r.map(x=>cell('td',x)));return tr}))}
 function side(){const d=dayAt(),e=M.cols[d.b];
   $('kpi').replaceChildren(...[['Giá '+hm(lastT(d)),f1(e.c)],['VWAP',f1(e.vwap)],['POC',f1(d.poc)],['VAH',f1(d.vah)],['VAL',f1(d.val)],['KL phiên',n0(d.V)],['CVD ước lượng',sg(d.cvd)]].map(([a,b])=>{const v=document.createElement('div');v.append(cell('dt',a),cell('dd',b));return v}));
-  rows('zt',M.zones.length?M.zones.map(z=>[f1(z.lo)+' – '+f1(z.hi),z.role===1?'Hỗ trợ':z.role===-1?'Kháng cự':'Giá trong vùng',hm(M.cols[z.a].t)+' '+M.cols[z.a].day.slice(8)+'/'+M.cols[z.a].day.slice(5,7),z.x.toFixed(1).replace('.',',')+' lần',LS(z).map(t=>t.k+' '+f1(t.e)+' · SL '+f1(t.sl)+' ('+f1(t.r)+'đ) · TP '+f1(t.tp)).join(' / ')]):[['Chưa có vùng nào','','','','']]);
+  rows('zt',M.zones.length?M.zones.map(z=>[Math.round(z.mid/10).toLocaleString('vi-VN')+'  ('+f1(z.lo)+' – '+f1(z.hi)+')',z.role===1?'Hỗ trợ':z.role===-1?'Kháng cự':'Giá trong vùng',hm(M.cols[z.a].t)+' '+M.cols[z.a].day.slice(8)+'/'+M.cols[z.a].day.slice(5,7),z.x.toFixed(1).replace('.',',')+' lần']):[['Chưa có vùng nào','','','']]);
   rows('ct',M.cols.slice(d.a,d.b+1).reverse().map(c=>[hm(c.t),f1(c.c),f1(c.poc),n0(c.v),sg(c.delta),sg(c.cvd)]))}
 const lastT=d=>{let t=0;for(let i=bars.length-1;i>=0;i--)if(dy(bars[i].t)===d.day){t=bars[i].t;break}return t};
 function load(live){const last=bars[bars.length-1].t;isLive=live;M=compute(bars,live?Date.now()/1e3:last+60,TF);
