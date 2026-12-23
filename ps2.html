@@ -183,13 +183,13 @@ function draw(){
   const step=[5,10,20,50,100,200].find(s=>s*rh>=38)||500;
   g.save();g.beginPath();g.rect(0,0,W-AX,mh);g.clip();
   for(let p=Math.ceil(bot/step)*step;p<=top;p+=step)seg(0,Y(p),W-AX,Y(p),P.line);
-  if(on.vol){if(!M.vsa){const n=20;let pm=NaN,sm=0;M.vsa=C.map((c,i)=>{if(i<n-1){sm+=c.v;return'#808080'}if(!Number.isFinite(pm))pm=(sm+c.v)/n;else pm=(pm*(n-1)+c.v)/n;const x=c.v,m=pm;return x>=m*2.2?'#a855f7':x>=m*1.8?'#ef4444':x>=m*1.2?'#fb923c':x>=m*.8?'#22c55e':x>=m*.4?'#3b82f6':'#6b7280'})}let mv=1;for(let i=i0;i<=i1;i++)mv=Math.max(mv,C[i].v);const vh=mh*.12;for(let i=i0;i<=i1;i++){const c=C[i],h=vh*c.v/mv,x=X(i)+cw*.32;g.globalAlpha=.6;g.fillStyle=M.vsa[i];g.fillRect(x,mh-h,Math.max(1,cw*.36),h)}g.globalAlpha=1}
+  if(on.vol){if(!M.vsa){const n=20;let pm=NaN,sm=0;M.vsa=C.map((c,i)=>{if(i<n-1){sm+=c.v;return'#808080'}if(!Number.isFinite(pm))pm=(sm+c.v)/n;else pm=(pm*(n-1)+c.v)/n;const x=c.v,m=pm;return x>=m*2.2?'#a855f7':x>=m*1.8?'#ef4444':x>=m*1.2?'#fb923c':x>=m*.8?'#22c55e':x>=m*.4?'#3b82f6':'#6b7280'})}let mv=1;for(let i=i0;i<=i1;i++)mv=Math.max(mv,C[i].v);const vh=mh*.12;for(let i=i0;i<=i1;i++){const c=C[i],h=vh*c.v/mv,bw=Math.max(1,cw*.18),x=(cw>30?X(i)+4.5:X(i)+cw/2)-bw/2;g.globalAlpha=.6;g.fillStyle=M.vsa[i];g.fillRect(x,mh-h,bw,h)}g.globalAlpha=1}
   g.restore();g.save();g.beginPath();g.rect(0,0,pl,mh);g.clip();
   if(on.zone&&M.broken)for(const z of M.broken){const x=Math.max(-2,X(z.a)),x2=Math.min(pl,X(z.b)+cw),y=Y(z.hi+.5),h=(z.hi-z.lo+1)*rh;if(x2<=x)continue;g.fillStyle='rgba(120,120,120,.08)';g.fillRect(x,y,x2-x,h);g.strokeStyle='rgba(120,120,120,.7)';g.lineWidth=1;g.setLineDash([4,3]);g.strokeRect(x,y,x2-x,h);g.setLineDash([]);if(y>-4&&y<mh)text((z.was===1?'Đã phá cầu ':'Đã phá cung ')+f1(z.mid),x+4,y-7,P.mut,'left',600,11)}
   if(on.zone)for(const z of M.zones){const c=z.role===1?P.sup:z.role===-1?P.res:P.sup,x=Math.max(-2,X(z.a)),y=Y(z.hi+.5),h=(z.hi-z.lo+1)*rh;
     g.fillStyle=`rgba(${c},.13)`;g.fillRect(x,y,pl-x,h);g.strokeStyle=`rgba(${c},.8)`;g.lineWidth=1.5;g.strokeRect(x,y,pl-x+4,h)}
   const digits=cw>=62&&rh>=10;
-  for(let i=i0;i<=i1;i++){const c=C[i],x=X(i),gap=cw>30?10:cw>12?4:1.5,x0=x+gap-1,w=Math.max(1,cw-gap-1),half=w/2;
+  for(let i=i0;i<=i1;i++){const c=C[i],x=X(i),gap=cw>30?10:cw>12?4:1.5,x0=x+gap-1,w=Math.max(1,(cw-gap-1)*(digits?1:.5)),half=w/2;
     if(i===0||C[i-1].day!==c.day)seg(x,0,x,mh,P.mut,1,[2,4]);
     for(const [p,r] of c.lv){if(p>top+1||p<bot-1)continue;const y=Y(p+.5),h=Math.max(1,rh-(rh>5?1:0)),f=on.imb?c.imb.get(p)||0:0,big=c.max||1;
       const al=(v,s)=>f&s?.85:.08+.42*Math.min(1,v/big*1.4);
