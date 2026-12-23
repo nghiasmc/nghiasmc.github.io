@@ -212,10 +212,10 @@ function draw(){
   const ly=Y(last.c);if(ly>0&&ly<mh){g.fillStyle=P.ink;g.fillRect(W-AX,ly-10,AX,20);text(f1(last.c),W-5,ly,P.bg,'right',700,13)}
   // hàng KL, Delta, CVD, giờ
   let mv=1,md=1,mc=1;for(let i=i0;i<=i1;i++){mv=Math.max(mv,C[i].v);md=Math.max(md,Math.abs(C[i].delta));mc=Math.max(mc,Math.abs(C[i].cvd))}
-  const big=cw>=46;g.save();g.beginPath();g.rect(0,mh,pl,H);g.clip();
+  const big=cw>=26,cmp=cw<50,kf=v=>{const a=Math.abs(v);return a>=(cw<40?1e3:1e4)?(v/1e3).toFixed(a>=1e5?0:1).replace('.',',')+'K':n0(v)};g.save();g.beginPath();g.rect(0,mh,pl,H);g.clip();
   for(let i=i0;i<=i1;i++){const c=C[i],x=X(i)+1,w=Math.max(1,cw-2);
     [[c.v,mv,P.mut],[c.delta,md],[c.cvd,mc]].forEach(([v,m,col],k)=>{const y=mh+k*RH,rgb=v>=0?P.buy:P.sell;
-      if(big){if(col){g.globalAlpha=.08+.3*v/m;g.fillStyle=col}else g.fillStyle=`rgba(${rgb},${.08+.4*Math.abs(v)/m})`;g.fillRect(x,y+1,w,RH-2);g.globalAlpha=1;text(k?sg(v):n0(v),x+w/2,y+RH/2+.5,P.ink,'center',600,12)}
+      if(big){if(col){g.globalAlpha=.08+.3*v/m;g.fillStyle=col}else g.fillStyle=`rgba(${rgb},${.08+.4*Math.abs(v)/m})`;g.fillRect(x,y+1,w,RH-2);g.globalAlpha=1;text(cmp?(k&&v>0?'+':'')+kf(v).replace('-','−'):k?sg(v):n0(v),x+w/2,y+RH/2+.5,P.ink,'center',600,cw<36?10:cw<50?11:12)}
       else if(!k){const h=(RH-3)*v/m;g.fillStyle=col;g.fillRect(x,y+RH-1-h,w,h)}else{const h=(RH/2-2)*Math.abs(v)/m;g.fillStyle=`rgb(${rgb})`;g.fillRect(x,v>=0?y+RH/2-h:y+RH/2,w,Math.max(1,h))}});
     const every=Math.ceil(50/cw);if((i-d.a)%every===0)text(hm(c.t),x+w/2,mh+RH*3.5,P.mut,'center',500,12)}
   g.restore();for(let k=0;k<4;k++)seg(0,mh+k*RH+.5,W,mh+k*RH+.5,P.line);
