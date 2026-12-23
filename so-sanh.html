@@ -132,12 +132,13 @@ svg.cl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
 </style>
 <section style="border-top:0;padding-top:6px"><div class="w">
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">So sánh cổ phiếu với VNINDEX</h1>
-<div class="ssbar tvrow"><form id="tvq"><input id="tvsym" placeholder="Nhập mã" maxlength="10" autocomplete="off" aria-label="Mã cổ phiếu"><button type="submit">Xem</button></form><span id="stf"></span><button type="button" id="tvreset" title="Đưa cả hai chart về vị trí ban đầu">↺ Đặt lại</button><a class="bt" id="tochart" href="chart.html">↩ Chart KT</a><span class="tiny" id="sinfo" style="font-size:13px;color:var(--mut)"></span></div>
+<div class="ssbar tvrow"><form id="tvq"><input id="tvsym" placeholder="Nhập mã" maxlength="10" autocomplete="off" aria-label="Mã cổ phiếu"><button type="submit">Xem</button></form><span id="stf"></span><button type="button" id="tvreset" title="Đưa cả hai chart về vị trí ban đầu">↺ Đặt lại</button><button type="button" id="icb">👁 Mây</button><a class="bt" id="tochart" href="chart.html">↩ Chart KT</a><span class="tiny" id="sinfo" style="font-size:13px;color:var(--mut)"></span></div>
 <div class="tvbox ssw"><div class="ssb"><div class="ssp" id="pA"><div class="ssh" id="hA"></div><div class="ssl" id="lA"></div><div class="ssvl" id="vlA"></div></div></div>
 <div class="ssb"><div class="ssp" id="pB"><div class="ssh" id="hB"></div><div class="ssl" id="lB"></div><div class="ssvl" id="vlB"></div></div></div>
 </div>
 <p class="tiny" style="font-size:13px;color:var(--mut)">MA20 xanh dương, MA50 đen, MA100 xanh lá, MA200 tím nét đứt, dải BB(20,2) xám, mây Ichimoku (9, 26, 52) đẩy trước 26 phiên: xanh lá = Span A trên Span B, cam = dưới. Góc nhìn kỹ thuật, không phải khuyến nghị.</p>
 </div></section>
+<script>(()=>{const b=document.getElementById('icb');let on=localStorage.getItem('nsmc_icon')!=='0';const st=document.createElement('style');document.head.appendChild(st);const f=()=>{b.textContent=on?'👁 Mây':'🙈 Mây';st.textContent=on?'':'svg.cl{display:none!important}'};f();b.onclick=()=>{on=!on;localStorage.setItem('nsmc_icon',on?'1':'0');f()}})()</script>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 (()=>{const $=id=>document.getElementById(id),Q=new URLSearchParams(location.search);
