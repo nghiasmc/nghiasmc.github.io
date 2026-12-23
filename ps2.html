@@ -59,14 +59,14 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <div class="kbox"><dl id="kpi"></dl></div>
 <p class="hint">Ô: cung | cầu. Kéo để di chuyển, lăn chuột để phóng. Kéo trục giá: phóng dọc. Kéo hàng dưới: phóng ngang. Bấm đúp trục: về toàn phiên.</p>
 <div class="two">
-<section><h2>Vùng volume lớn đang còn</h2><div class="scroll"><table><thead><tr><th>Vùng</th><th>Vai trò</th><th>Vào lệnh</th><th>SL</th><th>TP</th></tr></thead><tbody id="zt"></tbody></table></div></section>
+<section><h2>Vùng volume lớn đang còn</h2><div class="scroll"><table><thead><tr><th>Vùng</th><th>Vol</th><th>Vai trò</th><th>Vào lệnh</th><th>SL</th><th>TP</th></tr></thead><tbody id="zt"></tbody></table></div></section>
 <section><h2>Cách đọc</h2><ul>
 <li><b>L (Long):</b> giá chạm vùng cầu <u>lần đầu</u> và đang trên VWAP → vào ở mép trên vùng.</li>
 <li><b>S (Short):</b> giá chạm vùng cung <u>lần đầu</u> và đang dưới VWAP → vào ở mép dưới vùng.</li>
 <li><b>SL:</b> L đặt dưới số tròn gần nhất 0,2 điểm; S đặt trên số tròn 0,2 điểm. Không quá 4 điểm.</li>
 <li><b>TP:</b> L lấy mép dưới vùng cung kế tiếp trừ 0,5; S lấy mép trên vùng cầu kế tiếp cộng 0,5. Không có vùng thì TP = 2 lần SL. TP nhỏ hơn SL thì bỏ qua.</li>
 <li><b>Luôn đặt SL ngay khi vào lệnh.</b> Khi giá đi đúng hướng, dời SL lên hoà vốn hoặc dương để giữ lãi.</li>
-<li><b>Vùng volume lớn:</b> cột có KL từ 2 lần trung bình 20 cột trước. Vùng xám nét đứt: vùng cầu và vùng cung gần nhất vừa bị phá (giá đóng cửa xuyên qua).</li>
+<li><b>Vùng volume lớn:</b> cột có KL từ 2 lần trung bình 20 cột trước (cột Vol trong bảng = gấp mấy lần). Vùng xám nét đứt: vùng cầu và vùng cung gần nhất vừa bị phá (giá đóng cửa xuyên qua).</li>
 <li><b>Mất cân bằng:</b> ô đậm, một bên gấp 3 lần ô chéo. <b>Vạch vàng:</b> mức giá có KL dồn lớn.</li>
 <li><b>Cây Vol màu VSA</b> (so với trung bình 20 cột): tím ≥ 2,2 lần, đỏ ≥ 1,8, cam ≥ 1,2, xanh lá ≥ 0,8, xanh dương ≥ 0,4, xám thấp hơn.</li>
 <li><b>Delta</b> = cầu trừ cung (ước lượng từ nến 1 phút). <b>CVD</b> = Delta cộng dồn trong phiên.</li></ul></section>
@@ -239,7 +239,7 @@ function cell(t,r){const e=document.createElement(t);e.textContent=r;return e}
 function rows(id,a){$(id).replaceChildren(...a.map(r=>{const tr=document.createElement('tr');tr.append(...r.map(x=>cell('td',x)));return tr}))}
 function side(){const d=dayAt(),e=M.cols[d.b];
   $('kpi').replaceChildren(...[['Giá '+hm(lastT(d)),f1(e.c)],['VWAP',f1(e.vwap)],['POC',f1(d.poc)],['VAH',f1(d.vah)],['VAL',f1(d.val)],['KL phiên',n0(d.V)],['CVD ước lượng',sg(d.cvd)]].map(([a,b])=>{const v=document.createElement('div');v.append(cell('dt',a),cell('dd',b));return v}));
-  const ZR=M.zones.map(z=>{const t=LS(z)[0];return[f1(z.lo)+' – '+f1(z.hi),z.role===1?'Hỗ trợ':z.role===-1?'Kháng cự':'Trong vùng',t?t.k+' '+f1(t.e):'–',t?f1(t.sl)+' ('+f1(t.r)+'đ)':'–',t?f1(t.tp):'–']}).concat((M.broken||[]).map(z=>[f1(z.lo)+' – '+f1(z.hi),(z.was===1?'Đã phá cầu ':'Đã phá cung ')+hm(M.cols[z.b].t),'–','–','–']));rows('zt',ZR.length?ZR:[['Chưa có vùng nào','','','','']]);
+  const ZR=M.zones.map(z=>{const t=LS(z)[0];return[f1(z.lo)+' – '+f1(z.hi),z.x?z.x.toFixed(1).replace('.',',')+' lần':'–',z.role===1?'Hỗ trợ':z.role===-1?'Kháng cự':'Trong vùng',t?t.k+' '+f1(t.e):'–',t?f1(t.sl)+' ('+f1(t.r)+'đ)':'–',t?f1(t.tp):'–']}).concat((M.broken||[]).map(z=>[f1(z.lo)+' – '+f1(z.hi),z.x?z.x.toFixed(1).replace('.',',')+' lần':'–',(z.was===1?'Đã phá cầu ':'Đã phá cung ')+hm(M.cols[z.b].t),'–','–','–']));rows('zt',ZR.length?ZR:[['Chưa có vùng nào','','','','','']]);
   rows('ct',M.cols.slice(d.a,d.b+1).reverse().map(c=>[hm(c.t),f1(c.c),f1(c.poc),n0(c.v),sg(c.delta),sg(c.cvd)]))}
 const lastT=d=>{let t=0;for(let i=bars.length-1;i>=0;i--)if(dy(bars[i].t)===d.day){t=bars[i].t;break}return t};
 function load(live){const last=bars[bars.length-1].t;isLive=live;M=compute(bars,live?Date.now()/1e3:last+60,TF);
