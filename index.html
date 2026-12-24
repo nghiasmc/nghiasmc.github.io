@@ -151,11 +151,15 @@ footer .w{display:grid;gap:18px}
 <script>
 // ===== CẬP NHẬT HÀNG NGÀY (sửa ở đây) =====
 const TODAY={ngay:'24/12',tieuDe:'Quanh 1.605, test MA100: vùng cầu xấu nhất 1.555?',
- tomTat:'VNINDEX đóng cửa 23/12 ở 1.605,59 (-0,86%), đang test MA100. Giữ được vùng này thì kháng cự 1.675 - 1.734; mất vùng hiện tại thì vùng cầu xấu nhất quanh 1.555. VN30F1M đóng cửa 1.699,6, vùng cầu 1.699 - 1.701, kháng cự 1.715 - 1.721. BSR về vùng cầu 19 - 19,75.',
+ tomTat:'VNINDEX đóng cửa 23/12 ở 1.605,59 (-0,86%), đang test MA100. Giữ được vùng này thì kháng cự 1.675 - 1.734; mất vùng hiện tại thì vùng cầu xấu nhất quanh 1.555. VN30F1M đóng cửa 1.699,6, vùng cầu 1.699 - 1.701, kháng cự 1.715 - 1.721. BSR về vùng cầu 19 - 19,75; VCB vùng cầu 44, BID 22,5. Nhóm chứng khoán: SSI vùng cầu 15 - 17, VND 11 - 12, VCI 15 - 15,75, SHS 10,5.',
  vung:[[1734,'Kháng cự 1.675 - 1.734','#dc2626'],[1605,'Test MA100 quanh 1.605','#0284c7'],[1555,'Vùng cầu xấu nhất 1.555','#16a34a']],
  video:'https://www.youtube.com/shorts/P8HKC5V91zE'};
 // Cổ phiếu mới đăng video, mới nhất trước. he: smc = bắt đáy, trend = đánh trend
 const NEW=[
+ {ma:'SSI',ngay:'24/12',he:'smc',h:'Vùng cầu 15 - 17, chờ phiên vol hoảng loạn',vung:['Vùng cầu 15 - 17','Giá 23/12 17,8'],video:'https://www.youtube.com/shorts/MGNoopGdX1s'},
+ {ma:'VND',ngay:'24/12',he:'smc',h:'Vùng cầu 11 - 12, sâu hơn 10 - 11,15',vung:['Vùng cầu 11 - 12','Mốc bảo vệ dưới 10'],video:'https://www.youtube.com/shorts/IYE4tPWSxgY'},
+ {ma:'VCI',ngay:'24/12',he:'smc',h:'Vùng cầu 15 - 15,75, ADX trên 40',vung:['Vùng cầu 15 - 15,75','Kháng cự 19 - 20'],video:'https://www.youtube.com/shorts/I8qt84Z9zvc'},
+ {ma:'SHS',ngay:'24/12',he:'smc',h:'Vùng cầu 10,5, kháng cự 12,65 - 12,75',vung:['Vùng cầu 10,5','Kháng cự 12,65 - 12,75'],video:'https://www.youtube.com/shorts/EeEXPOKNs0c'},
  {ma:'VCB',ngay:'24/12',he:'smc',h:'Vùng cầu 44, giá quanh 45,0',vung:['Vùng cầu 44','Kháng cự 47 / 50 - 51'],video:'https://www.youtube.com/shorts/VxOuuqwcPPI'},
  {ma:'BID',ngay:'24/12',he:'smc',h:'Vùng cầu 22,5, giá quanh 23,15',vung:['Vùng cầu 22,5','Kháng cự 24 / 25 - 26'],video:'https://www.youtube.com/shorts/VxOuuqwcPPI'},
  {ma:'VNINDEX',ngay:'24/12',he:'ps',h:'Quanh 1.605, test MA100, vùng cầu xấu nhất 1.555',vung:['Vùng cầu 1.555','Kháng cự 1.675 - 1.734'],video:'https://www.youtube.com/shorts/P8HKC5V91zE'},
