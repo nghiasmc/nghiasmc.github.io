@@ -59,18 +59,20 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <div class="kbox"><dl id="kpi"></dl></div>
 <p class="hint">Ô: cung | cầu. Kéo để di chuyển, lăn chuột để phóng. Kéo trục giá: phóng dọc. Kéo hàng dưới: phóng ngang. Bấm đúp trục: về toàn phiên.</p>
 <div class="two">
-<section><h2>Vùng volume lớn đang còn</h2><div class="scroll"><table><thead><tr><th>Vùng</th><th>Vol</th><th>Vai trò</th><th>Vào lệnh</th><th>SL</th><th>TP</th></tr></thead><tbody id="zt"></tbody></table></div></section>
+<section><h2>Vùng volume lớn đang còn</h2><div class="scroll"><table><thead><tr><th>Vùng</th><th>Vol</th><th>Vai trò</th><th>Vào lệnh</th><th>SL</th><th>SL dương</th><th>TP</th></tr></thead><tbody id="zt"></tbody></table></div></section>
 <section><h2>Cách đọc</h2><ul>
 <li><b>L (Long):</b> giá chạm vùng cầu <u>lần đầu</u> và đang trên VWAP → vào ở mép trên vùng.</li>
 <li><b>S (Short):</b> giá chạm vùng cung <u>lần đầu</u> và đang dưới VWAP → vào ở mép dưới vùng.</li>
 <li><b>SL:</b> L đặt dưới số tròn gần nhất 0,2 điểm; S đặt trên số tròn 0,2 điểm. Không quá 4 điểm.</li>
 <li><b>TP:</b> L lấy mép dưới vùng cung kế tiếp trừ 0,5; S lấy mép trên vùng cầu kế tiếp cộng 0,5. Không có vùng thì TP = 2 lần SL. TP nhỏ hơn SL thì bỏ qua.</li>
+<li><b>SL dương:</b> sau khi vào lệnh, dời SL theo giá, luôn cách giá tốt nhất từ lúc vào lệnh 5 điểm (L: đỉnh − 5, S: đáy + 5), chỉ dời theo hướng có lợi.</li>
 <li><b>Luôn đặt SL ngay khi vào lệnh.</b> Khi giá đi đúng hướng, dời SL lên hoà vốn hoặc dương để giữ lãi.</li>
 <li><b>Vùng volume lớn:</b> cột có KL từ 2 lần trung bình 20 cột trước (cột Vol trong bảng = gấp mấy lần). Vùng xám nét đứt: vùng cầu và vùng cung gần nhất vừa bị phá (giá đóng cửa xuyên qua).</li>
 <li><b>Mất cân bằng:</b> ô đậm, một bên gấp 3 lần ô chéo. <b>Vạch vàng:</b> mức giá có KL dồn lớn.</li>
 <li><b>Cây Vol màu VSA</b> (so với trung bình 20 cột): tím ≥ 2,2 lần, đỏ ≥ 1,8, cam ≥ 1,2, xanh lá ≥ 0,8, xanh dương ≥ 0,4, xám thấp hơn.</li>
 <li><b>Delta</b> = cầu trừ cung (ước lượng từ nến 1 phút). <b>CVD</b> = Delta cộng dồn trong phiên.</li></ul></section>
 </div>
+<section style="margin-bottom:32px"><h2>Bot chạy thử từ 24/12/2026</h2><p id="jsum" style="margin:0 0 8px"></p><div class="scroll"><table><thead><tr><th>Ngày giờ</th><th>Lệnh</th><th>SL</th><th>TP</th><th>SL dương</th><th>Thoát</th><th>Kết quả (đ)</th></tr></thead><tbody id="jt"></tbody></table></div><p class="hint" style="margin:6px 0 0">Nhật ký mô phỏng: web tự chạy lại đúng luật trên dữ liệu nến 1 phút mỗi lần cập nhật, không đặt lệnh thật. Lọc VWAP theo cột 5 phút liền trước; kết quả chưa trừ phí, dòng tổng đã trừ 0,3đ/lệnh.</p></section>
 <details style="margin-bottom:32px"><summary>Bảng số liệu các cột trong phiên</summary><div class="scroll"><table><thead><tr><th>Giờ</th><th>Đóng cửa</th><th>POC cột</th><th>KL</th><th>Delta</th><th>CVD</th></tr></thead><tbody id="ct"></tbody></table></div></details>
 </main>
 <footer><h2>Mốc nghiên cứu, không phải khuyến nghị</h2>
@@ -105,10 +107,10 @@ function valueArea(lv){
 // tf: số phút mỗi cột (1, 5 hoặc 15)
 function compute(bars,closedTo,tf=5){
   const cols=[],days=[];let c=null,D=null,pc=bars[0].o;
-  for(const b of bars){
+  for(let k=0;k<bars.length;k++){const b=bars[k];b.k=k;
     const t=b.t-b.t%(tf*60);
     if(!c||c.t!==t){c={t,day:dy(t),o:b.o,h:b.h,l:b.l,c:b.c,v:0,lv:new Map(),atc:isATC(t),i:cols.length};cols.push(c)}
-    c.h=Math.max(c.h,b.h);c.l=Math.min(c.l,b.l);c.c=b.c;c.v+=b.v;spread(c.lv,b,pc);pc=b.c;
+    c.h=Math.max(c.h,b.h);c.l=Math.min(c.l,b.l);c.c=b.c;c.v+=b.v;(c.bs||(c.bs=[])).push(b);spread(c.lv,b,pc);pc=b.c;
   }
   let zones=[],lines=[],cont=[],broken=[];
   for(const c of cols){
@@ -129,6 +131,7 @@ function compute(bars,closedTo,tf=5){
     c.done=c.atc||c.t+tf*60<=closedTo;
     for(const l of lines)if(l.b==null&&c.l<=l.p&&c.h>=l.p)l.b=c.i;
     if(c.ratio>=2.1)lines.push({p:c.poc,a:c.i,b:null});
+    if(compute.hook)compute.hook(c,zones,cols);
     for(const z of zones)if(!c.atc&&z.a<c.i&&(z.role===1&&c.l<=z.hi||z.role===-1&&c.h>=z.lo))z.tested=true;
     if(c.done)zones=zones.filter(z=>{
       if(c.c<z.lo){if(z.role===1){broken.push({...z,was:1,b:c.i});return false}z.role=-1}else if(c.c>z.hi){if(z.role===-1){broken.push({...z,was:-1,b:c.i});return false}z.role=1}return true});
@@ -239,15 +242,36 @@ function cell(t,r){const e=document.createElement(t);e.textContent=r;return e}
 function rows(id,a){$(id).replaceChildren(...a.map(r=>{const tr=document.createElement('tr');tr.append(...r.map(x=>cell('td',x)));return tr}))}
 function side(){const d=dayAt(),e=M.cols[d.b];
   $('kpi').replaceChildren(...[['Giá '+hm(lastT(d)),f1(e.c)],['VWAP',f1(e.vwap)],['POC',f1(d.poc)],['VAH',f1(d.vah)],['VAL',f1(d.val)],['KL phiên',n0(d.V)],['CVD ước lượng',sg(d.cvd)]].map(([a,b])=>{const v=document.createElement('div');v.append(cell('dt',a),cell('dd',b));return v}));
-  const ZR=M.zones.map(z=>{const t=LS(z)[0];return[f1(z.lo)+' – '+f1(z.hi),z.x?z.x.toFixed(1).replace('.',',')+' lần':'–',z.role===1?'Hỗ trợ':z.role===-1?'Kháng cự':'Trong vùng',t?t.k+' '+f1(t.e):'–',t?f1(t.sl)+' ('+f1(t.r)+'đ)':'–',t?f1(t.tp):'–']}).concat((M.broken||[]).map(z=>[f1(z.lo)+' – '+f1(z.hi),z.x?z.x.toFixed(1).replace('.',',')+' lần':'–',(z.was===1?'Đã phá cầu ':'Đã phá cung ')+hm(M.cols[z.b].t),'–','–','–']));rows('zt',ZR.length?ZR:[['Chưa có vùng nào','','','','','']]);
+  const ZR=M.zones.map(z=>{const t=LS(z)[0];return[f1(z.lo)+' – '+f1(z.hi),z.x?z.x.toFixed(1).replace('.',',')+' lần':'–',z.role===1?'Hỗ trợ':z.role===-1?'Kháng cự':'Trong vùng',t?t.k+' '+f1(t.e):'–',t?f1(t.sl)+' ('+f1(t.r)+'đ)':'–',t?(t.k==='L'?'Đỉnh − 5đ':'Đáy + 5đ'):'–',t?f1(t.tp):'–']}).concat((M.broken||[]).map(z=>[f1(z.lo)+' – '+f1(z.hi),z.x?z.x.toFixed(1).replace('.',',')+' lần':'–',(z.was===1?'Đã phá cầu ':'Đã phá cung ')+hm(M.cols[z.b].t),'–','–','–','–']));rows('zt',ZR.length?ZR:[['Chưa có vùng nào','','','','','','']]);
   rows('ct',M.cols.slice(d.a,d.b+1).reverse().map(c=>[hm(c.t),f1(c.c),f1(c.poc),n0(c.v),sg(c.delta),sg(c.cvd)]))}
 const lastT=d=>{let t=0;for(let i=bars.length-1;i>=0;i--)if(dy(bars[i].t)===d.day){t=bars[i].t;break}return t};
-function load(live){const last=bars[bars.length-1].t;isLive=live;M=compute(bars,live?Date.now()/1e3:last+60,TF);
+/* Bot chạy thử từ 24/12/2026: chạy lại đúng luật trên dữ liệu nến 1 phút (không đặt lệnh thật).
+   Vào lệnh ở lần chạm đầu vùng (09:00-14:15), lọc VWAP theo cột 5 phút trước đó; SL số tròn tối đa 4đ; TP vùng kế tiếp ∓0,5 (không có vùng: 2R, TP < 1R thì bỏ);
+   SL dương: luôn cách giá tốt nhất từ lúc vào lệnh 5 điểm (chỉ dời theo hướng có lợi); đóng 14:25. Mỗi lúc một lệnh. */
+const J0='2026-12-24',TRAIL=50,COST=3;let JT=[];
+function journal(live){const cand=[];
+  compute.hook=(c,zones,cols)=>{const p=cols[c.i-1];for(const z of zones){if(z.tested||z.a>=c.i||z.role===0)continue;const L=z.role===1;
+    for(const b of c.bs){if(!(L?b.l<=z.hi:b.h>=z.lo))continue;const tm=hm(b.t);
+      if(!c.atc&&c.day>=J0&&tm>='09:00'&&tm<'14:15'&&p&&p.day===c.day&&(L?b.c>p.vwap:b.c<p.vwap)){const nx=L?Math.min(...zones.filter(q=>q!==z&&q.role===-1&&q.lo>z.hi).map(q=>q.lo)):Math.max(...zones.filter(q=>q!==z&&q.role===1&&q.hi<z.lo).map(q=>q.hi));cand.push({L,lo:z.lo,hi:z.hi,nx,k:b.k})}
+      break}}};
+  try{compute(bars,live?Date.now()/1e3:bars[bars.length-1].t+60,5)}finally{compute.hook=null}
+  const sim=(L,e,sl,tp,k)=>{const day=dy(bars[k].t);let best=e,s=sl;const out=(i,x,why)=>({k:i,x,why,s});
+    for(let i=k;i<bars.length;i++){const b=bars[i];if(dy(b.t)!==day)return out(i-1,bars[i-1].c,'Hết phiên');if(hm(b.t)>='14:25')return out(i,b.o,'Đóng 14:25');
+      const nm=s===sl?'SL':(L?s>e:s<e)?'SL dương':'SL dời';if(i>k&&(L?b.o<=s:b.o>=s))return out(i,b.o,nm);if(L?b.l<=s:b.h>=s)return out(i,s,nm);
+      if(i>k&&(L?b.h>=tp:b.l<=tp))return out(i,tp,'TP');best=L?Math.max(best,b.h):Math.min(best,b.l);s=L?Math.max(s,best-TRAIL):Math.min(s,best+TRAIL)}
+    return{open:true,s}};
+  JT=[];let busy=-1;for(const c of cand){if(c.k<=busy)continue;const b=bars[c.k],L=c.L,e=L?Math.min(c.hi,b.o):Math.max(c.lo,b.o);
+    const sl=L?Math.max(Math.floor(c.lo/10)*10-2,e-40):Math.min(Math.ceil(c.hi/10)*10+2,e+40),r=Math.abs(e-sl),tp=Number.isFinite(c.nx)?(L?c.nx-5:c.nx+5):(L?e+2*r:e-2*r);
+    if((L?tp-e:e-tp)<r)continue;const o=sim(L,e,sl,tp,c.k);busy=o.open?Infinity:o.k;JT.push({t:b.t,L,e,sl,tp,...o,p:o.open?null:(L?o.x-e:e-o.x)})}
+  const cl=JT.filter(x=>!x.open),w=cl.filter(x=>x.p-COST>0).length,net=cl.reduce((a,x)=>a+x.p-COST,0);
+  $('jsum').textContent=cl.length?`${cl.length} lệnh đã đóng, thắng ${w} (${Math.round(w/cl.length*100)}%), tổng ${(net>=0?'+':'−')+f1(Math.abs(net))} điểm sau phí 0,3đ/lệnh.`+(JT.some(x=>x.open)?' Đang có 1 lệnh mở.':''):(JT.length?'Đang có 1 lệnh mở, chưa có lệnh đóng.':'Chưa có lệnh nào từ 24/12/2026.');
+  rows('jt',JT.length?[...JT].reverse().map(x=>[dy(x.t).slice(8)+'/'+dy(x.t).slice(5,7)+' '+hm(x.t),(x.L?'L ':'S ')+f1(x.e),f1(x.sl),f1(x.tp),x.s!==x.sl?f1(x.s):'–',x.open?'Đang mở':f1(x.x)+' ('+x.why+')',x.open?'–':(x.p>=0?'+':'−')+f1(Math.abs(x.p))]):[['Chưa có lệnh','','','','','','']])}
+function load(live){const last=bars[bars.length-1].t;isLive=live;M=compute(bars,live?Date.now()/1e3:last+60,TF);try{journal(live)}catch(e){console.warn(e)}
   $('day').replaceChildren(...[...M.days].reverse().map(d=>{const o=cell('option','Phiên '+d.day.slice(8)+'/'+d.day.slice(5,7));o.value=d.day;return o}));
   $('st').textContent=(live?'Trực tiếp, nến ':'Bản chụp, dữ liệu đến ')+hm(last)+' '+dy(last).split('-').reverse().join('/')}
 const DH='https://dchart-api.vndirect.com.vn/dchart/history?symbol=VN30F1M&resolution=';
 /* Nến 1 phút của VNDirect thường trả nến ATC (14:45) trễ vài chục phút: lấy giá đóng cửa + KL ngày để dựng tạm nến ATC */
-const grab=()=>{const now=Math.floor(Date.now()/1e3);return Promise.all([fetch(DH+'1&from='+(now-14*864e2)+'&to='+(now+60)).then(r=>r.json()),fetch(DH+'D&from='+(now-5*864e2)+'&to='+(now+60)).then(r=>r.json()).catch(()=>null)]).then(([j,dd])=>{
+const grab=()=>{const now=Math.floor(Date.now()/1e3);return Promise.all([fetch(DH+'1&from='+Math.min(now-14*864e2,1797811200)+'&to='+(now+60)).then(r=>r.json()),fetch(DH+'D&from='+(now-5*864e2)+'&to='+(now+60)).then(r=>r.json()).catch(()=>null)]).then(([j,dd])=>{
   if(!j.t||j.t.length<200)throw 0;const k=v=>Math.round(v*10);const B=j.t.map((t,i)=>({t,o:k(j.o[i]),h:k(j.h[i]),l:k(j.l[i]),c:k(j.c[i]),v:j.v[i]}));
   try{const L=B[B.length-1],day=dy(L.t);if(dd&&dd.t&&dd.t.length&&hm(L.t)<'14:45'&&hm(now)>='14:45'&&dy(now)===day){const n=dd.t.length-1;if(dy(dd.t[n])===day){const sv=B.reduce((a,b)=>a+(dy(b.t)===day?b.v:0),0),rest=dd.v[n]-sv,c=k(dd.c[n]),t=L.t-(L.t+VN)%86400+14*3600+45*60;if(rest>0)B.push({t,o:c,h:c,l:c,c,v:rest})}}}catch(e){}
   return B})};
