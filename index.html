@@ -150,12 +150,15 @@ footer .w{display:grid;gap:18px}
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 // ===== CẬP NHẬT HÀNG NGÀY (sửa ở đây) =====
-const TODAY={ngay:'23/12',tieuDe:'Đã có đáy chưa? Vượt 1.645 mới xác nhận',
- tomTat:'VNINDEX đóng cửa 22/12 ở 1.619,59, có lúc xuống 1.593,94 rồi rút chân. Cần một nến tăng vượt 1.645 để xác nhận đáy, khi đó kháng cự tiếp theo là 1.730 - 1.755. Nếu không vượt được 1.645, chỉ số có thể về vùng cầu 1.555. Theo dõi VCB, BID (giảm ít), FTS (kháng cự 18,5), BSI và nhóm chứng khoán.',
- vung:[[1730,'Kháng cự 1.730 - 1.755','#dc2626'],[1645,'Mốc xác nhận đáy 1.645','#0284c7'],[1555,'Vùng cầu 1.555','#16a34a']],
- video:'https://www.youtube.com/shorts/CtoZIHSs7LA'};
+const TODAY={ngay:'24/12',tieuDe:'Quanh 1.605, test MA100: vùng cầu xấu nhất 1.555?',
+ tomTat:'VNINDEX đóng cửa 23/12 ở 1.605,59 (-0,86%), đang test MA100. Giữ được vùng này thì kháng cự 1.675 - 1.734; mất vùng hiện tại thì vùng cầu xấu nhất quanh 1.555. VN30F1M đóng cửa 1.699,6, vùng cầu 1.699 - 1.701, kháng cự 1.715 - 1.721. BSR về vùng cầu 19 - 19,75.',
+ vung:[[1734,'Kháng cự 1.675 - 1.734','#dc2626'],[1605,'Test MA100 quanh 1.605','#0284c7'],[1555,'Vùng cầu xấu nhất 1.555','#16a34a']],
+ video:'https://www.youtube.com/shorts/P8HKC5V91zE'};
 // Cổ phiếu mới đăng video, mới nhất trước. he: smc = bắt đáy, trend = đánh trend
 const NEW=[
+ {ma:'VNINDEX',ngay:'24/12',he:'ps',h:'Quanh 1.605, test MA100, vùng cầu xấu nhất 1.555',vung:['Vùng cầu 1.555','Kháng cự 1.675 - 1.734'],video:'https://www.youtube.com/shorts/P8HKC5V91zE'},
+ {ma:'VN30F1M',ngay:'24/12',he:'ps',h:'Vùng cầu 1.699 - 1.701, sâu hơn 1.689 - 1.690',vung:['Vùng cầu 1.699 - 1.701','Kháng cự 1.715 - 1.721'],video:'https://www.youtube.com/shorts/O2tlJlg0O6U'},
+ {ma:'BSR',ngay:'24/12',he:'smc',h:'Về vùng cầu 19 - 19,75',vung:['Vùng cầu 19 - 19,75','Kháng cự 22,5 - 24,5'],video:'https://www.youtube.com/shorts/oSzYNJkqJO8'},
  {ma:'VN30',ngay:'23/12',he:'ps',h:'Rà VN30 phần 3: GVR, MSN, VJC, LPB, FPT, SAB, SSI, SHB, VRE, VIB',vung:['Tổng kết nhóm VN30','VN30 22/12 1.712'],video:'https://www.youtube.com/shorts/YD6mqxiMrCY'},
  {ma:'VN30',ngay:'23/12',he:'ps',h:'Rà VN30 phần 2: MCH, VPL, GAS, HPG, HDB, STB, ACB, BSR, VNM',vung:['9 mã trụ','VN30 22/12 1.712'],video:'https://www.youtube.com/shorts/mBXkaP_3D1Y'},
  {ma:'VN30',ngay:'23/12',he:'ps',h:'Rà VN30 phần 1: VIC, VHM, VCB, BID, TCB, VPB, MBB',vung:['7 mã trụ','VN30 22/12 1.712'],video:'https://www.youtube.com/shorts/qR1S2_86u9o'},
