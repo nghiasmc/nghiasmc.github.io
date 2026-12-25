@@ -179,7 +179,7 @@ const supT=(K,pd,f)=>{/* đúng code AmiBroker của anh: ATR = Wilders (AMA 1/p
 function mauNen(K,i){/* trả về [tên mẫu, nến đầu mẫu] hoặc null; nến cuối (i) đã được kiểm tra tăng >= 2% + vol */
 const E=1e-9,B=k=>Math.abs(k.close-k.open),G=k=>k.close>k.open,R=k=>k.close<k.open,rg=k=>Math.max(k.high-k.low,E),k=K[i],p=K[i-1],q=K[i-2],b=B(k);
 if(G(k)&&b>=.9*rg(k))return['Marubozu xanh',i];
-if(G(q)&&G(p)&&G(k)&&p.close>q.close&&k.close>p.close&&p.open>=q.open&&p.open<=q.close&&k.open>=p.open&&k.open<=p.close&&B(q)>=.5*rg(q)&&B(p)>=.5*rg(p)&&b>=.5*rg(k)&&K[i-3]&&R(K[i-3]))return['Ba chàng lính',i-2];
+if(G(q)&&G(p)&&G(k)&&p.close>q.close&&k.close>p.close&&p.open>=q.open&&p.open<=q.close&&k.open>=p.open&&k.open<=p.close&&B(q)>=.5*rg(q)&&B(p)>=.5*rg(p)&&b>=.5*rg(k)&&[q,p,k].every(x=>x.high-x.close<=.3*B(x))&&K[i-3]&&R(K[i-3]))return['Ba chàng lính trắng',i-2];
 if(R(q)&&B(q)>=.5*rg(q)&&B(p)<=.35*B(q)&&Math.max(p.open,p.close)<=q.close+B(q)*.5&&G(k)&&k.close>=(q.open+q.close)/2)return['Sao mai',i-2];
 if(R(q)&&B(q)>=.5*rg(q)&&G(p)&&p.open>=q.close&&p.close<=q.open&&G(k)&&k.close>q.open)return['Ba nến trong tăng',i-2];
 if(G(k)&&R(p)&&k.open<=p.close&&k.close>=p.open&&b>B(p))return['Nhấn chìm tăng',i-1];
