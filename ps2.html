@@ -41,6 +41,10 @@ summary{cursor:pointer;min-height:44px;font-weight:600}
 nav{border-bottom:1px solid var(--line);padding-inline:max(16px,2.5vw)}nav .w{display:flex;align-items:center;gap:20px;min-height:60px}
 nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{font-weight:700}.menu{display:flex;gap:18px;overflow-x:auto;font-size:15px}
 #gate{padding:48px max(16px,2.5vw);min-height:50vh}[hidden]{display:none!important}
+.bar.lay{padding-top:0}
+@media(min-width:701px){.bars{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px;align-items:center}.bars .bar{display:contents}#wrap{height:min(872px,86vh)}}
+@media(min-width:701px) and (max-width:1780px){.bars{gap:6px}.bars button,.bars select{font-size:13px;min-height:36px;min-width:34px;padding:0 9px}}
+@media(min-width:701px) and (max-width:1500px){.bars{gap:5px}.bars button,.bars select{font-size:12.5px;padding:0 7px}}
 @media(max-width:700px){#wrap{height:66vh;min-height:400px}#reset{min-height:26px!important;font-size:12px!important;padding:0 8px!important}h1{font-size:21px}#st{font-size:12px}.est{font-size:12px;margin:6px 0 8px}header{padding-block:10px}dl{grid-template-columns:repeat(4,1fr);gap:6px 10px;padding-top:8px}dt{font-size:11px}dd{font-size:14px}.bar{gap:5px;padding-block:8px}button,select{font-size:13px;min-height:32px;min-width:32px;padding:0 9px}.lay button{font-size:12px;padding:0 8px}#tip{font-size:11px;padding:5px 7px}.hint{font-size:12px}nav{font-size:13px}.menu{font-size:13px}}
 .kbox{background:var(--head);color:#fff;border-radius:8px;padding:10px 16px;margin-top:10px}.kbox dl{border-top:0;padding-top:0}
 </style></head><body>
@@ -50,11 +54,11 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <header>
 <div class="top"><h1>PS Bot 2: Footprint VN30F1M</h1><span id="st" role="status"></span></div></header>
 <main>
-<div class="bar"><select id="day" aria-label="Chọn phiên"></select>
+<div class="bars"><div class="bar"><select id="day" aria-label="Chọn phiên"></select>
 <span class="tf" id="tf" role="group" aria-label="Khung thời gian"><button id="tf1" data-m="1">1 phút</button><button id="tf5" data-m="5">5 phút</button><button id="tf15" data-m="15">15 phút</button></span>
 <button id="read">Đọc số</button><button id="fit">Toàn phiên</button><button id="now">Mới nhất</button>
 <button id="zo" aria-label="Thu nhỏ">−</button><button id="zi" aria-label="Phóng to">+</button></div>
-<div class="bar lay" id="lay" role="group" aria-label="Lớp hiển thị" style="padding-top:0"></div>
+<div class="bar lay" id="lay" role="group" aria-label="Lớp hiển thị"></div></div>
 <div id="wrap"><button id="reset" style="position:absolute;bottom:36px;right:6px;z-index:3;min-height:30px;padding:0 10px;font-size:13px;opacity:.9">↻ Reset</button><canvas id="cv" tabindex="0" role="img" aria-label="Biểu đồ footprint, số liệu từng cột có trong bảng bên dưới"></canvas><div id="tip" hidden></div></div>
 <div class="kbox"><dl id="kpi"></dl></div>
 <p class="hint">Ô: cung | cầu. Kéo để di chuyển, lăn chuột để phóng. Kéo trục giá: phóng dọc. Kéo hàng dưới: phóng ngang. Bấm đúp trục: về toàn phiên.</p>
