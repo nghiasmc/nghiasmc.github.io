@@ -56,7 +56,7 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <div class="top"><h1>PS Bot 2: Footprint VN30F1M</h1><span id="st" role="status"></span></div></header>
 <main>
 <div class="bars"><div class="bar"><select id="day" aria-label="Chọn phiên"></select>
-<span class="tf" id="tf" role="group" aria-label="Khung thời gian"><button id="tf1" data-m="1">1 phút</button><button id="tf5" data-m="5">5 phút</button><button id="tf15" data-m="15">15 phút</button></span>
+<span class="tf" id="tf" role="group" aria-label="Khung thời gian"><button id="tf1" data-m="1">1 phút</button><button id="tf5" data-m="5">5 phút</button><button id="tf15" data-m="15">15 phút</button><button id="tf60" data-m="60">1 giờ</button></span>
 <button id="read">Đọc số</button><button id="fit">Toàn phiên</button><button id="now">Mới nhất</button>
 <button id="zo" aria-label="Thu nhỏ">−</button><button id="zi" aria-label="Phóng to">+</button></div>
 <div class="bar lay" id="lay" role="group" aria-label="Lớp hiển thị"></div></div>
@@ -109,11 +109,11 @@ function valueArea(lv){
   return{poc,vah:b,val:a,tot,max:m};
 }
 // closedTo: mốc thời gian; cột kết thúc sau mốc này là cột đang chạy
-// tf: số phút mỗi cột (1, 5 hoặc 15)
+// tf: số phút mỗi cột (1, 5, 15 hoặc 60). Khung 1 giờ: phiên ATC tách thành cột riêng, cột 14:00 đóng khi ATC bắt đầu
 function compute(bars,closedTo,tf=5){
   const cols=[],days=[];let c=null,D=null,pc=bars[0].o;
   for(let k=0;k<bars.length;k++){const b=bars[k];b.k=k;
-    const t=b.t-b.t%(tf*60);
+    const t=tf===60&&isATC(b.t)?b.t-b.t%900:b.t-b.t%(tf*60);
     if(!c||c.t!==t){c={t,day:dy(t),o:b.o,h:b.h,l:b.l,c:b.c,v:0,lv:new Map(),atc:isATC(t),i:cols.length};cols.push(c)}
     c.h=Math.max(c.h,b.h);c.l=Math.min(c.l,b.l);c.c=b.c;c.v+=b.v;(c.bs||(c.bs=[])).push(b);spread(c.lv,b,pc);pc=b.c;
   }
@@ -133,7 +133,7 @@ function compute(bars,closedTo,tf=5){
     const at=(p,s)=>{const r=c.lv.get(p);return r?r[s]:null};
     for(const [p,r] of c.lv){const s=at(p-1,0),u=at(p+1,1);let f=0;
       if(u!=null&&r[0]>=30&&r[0]>=3*u)f|=1;if(s!=null&&r[1]>=30&&r[1]>=3*s)f|=2;if(f)c.imb.set(p,f)}
-    c.done=c.atc||c.t+tf*60<=closedTo;
+    c.done=c.atc||c.t+(tf===60&&hm(c.t)==='14:00'?45:tf)*60<=closedTo;
     for(const l of lines)if(l.b==null&&c.l<=l.p&&c.h>=l.p)l.b=c.i;
     if(c.ratio>=2.1)lines.push({p:c.poc,a:c.i,b:null});
     if(compute.hook)compute.hook(c,zones,cols);
@@ -159,7 +159,7 @@ const f1=p=>(p/10).toFixed(1).replace('.',','),n0=v=>Math.round(v).toLocaleStrin
 const LAY=[['imb','Mất cân bằng'],['bub','Bong bóng'],['gold','Vạch vàng'],['zone','Vùng volume'],['vwap','VWAP ±2σ'],['va','POC, VAH, VAL'],['prof','Profile phiên'],['vol','Cây Vol']];
 const on={};let saved={};try{saved=JSON.parse(localStorage.getItem('fp-layers')||'{}')}catch(e){}
 LAY.forEach(([k])=>on[k]=saved[k]!==false);
-let TF=5,isLive=false;try{const v=+localStorage.getItem('fp-tf');if([1,5,15].includes(v))TF=v}catch(e){}
+let TF=5,isLive=false;try{const v=+localStorage.getItem('fp-tf');if([1,5,15,60].includes(v))TF=v}catch(e){}
 let bars,M,view={x:0,cw:92,rh:13,cy:0},W=0,H=0,follow=true,cur=null;
 const PAL={light:{bg:'#ffffff',ink:'#10201d',mut:'#53645f',line:'#e3eae7',buy:'0,134,106',sell:'214,57,43',gold:'#c79200',sup:'33,98,201',res:'139,63,176',vw:'#10201d'},
 dark:{bg:'#071d19',ink:'#e8f2ee',mut:'#9db5ae',line:'#17362f',buy:'38,176,150',sell:'240,100,82',gold:'#f0c02e',sup:'98,156,245',res:'200,130,235',vw:'#e8f2ee'}};
@@ -293,7 +293,7 @@ const zoom=(f,x,y)=>{const pl=plot(),mh=mainH();x=x??pl;y=y??mh/2;const i=view.x
 const tfPaint=()=>document.querySelectorAll('#tf button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===TF));
 $('tf').onclick=e=>{const m=+e.target.dataset?.m;if(!m||m===TF)return;const a=M.cols[Math.max(0,Math.min(M.cols.length-1,Math.ceil(view.x)-1))],end=a.t+TF*60,full=view.rh<8,at=follow;
   TF=m;try{localStorage.setItem('fp-tf',m)}catch(x){}tfPaint();load(isLive);
-  let i=M.cols.length-1;while(i>0&&M.cols[i].t>=end)i--;view.x=at||i===M.cols.length-1?M.cols.length+.2:i+1;if(full)fit();else many();side()};
+  let i=M.cols.length-1;while(i>0&&M.cols[i].t>=end)i--;view.x=at||i===M.cols.length-1?M.cols.length+.2:i+1;if(full&&m!==60)fit();else many();side()};
 tfPaint();
 // Reset: khung 5 phút, bật hết các lớp, về cột mới nhất và tải lại giá
 $('reset').onclick=()=>{const b=$('reset');TF=5;LAY.forEach(([k])=>{on[k]=true;$('l-'+k).setAttribute('aria-pressed',true)});
