@@ -300,10 +300,10 @@ function draw(){const {R,sig}=calc(),NM0=P.sys=='ct'?['CT↑','CT↓']:['OB↑',
  document.getElementById('upd').textContent='Cập nhật '+new Date().toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
  if(fresh){const key=z.t+':'+z.s;if(lastKey!==undefined&&lastKey!==key){document.getElementById('nowb').classList.add('nw');if(sOn())try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=z.s>0?880:520;o.connect(g);g.connect(a.destination);g.gain.value=.15;o.start();o.stop(a.currentTime+.6)}catch(e){}}lastKey=key}else if(lastKey===undefined)lastKey=''}
 const live=()=>{const d=vn(Date.now()/1000),w=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes();return w>0&&w<6&&m>=525&&m<=890};
-async function tick(){try{await load(false);draw()}catch(e){}}
+let tk=false;async function tick(){if(tk)return;tk=true;try{await load(false);draw()}catch(e){}tk=false}
 async function go(a){if(!a||!a.user){box.innerHTML='<p>Trang riêng, cần đăng nhập tài khoản 💎 Khách hàng PS.</p>';return}if(!a.admin&&!a.ps){box.innerHTML='<p>Trang này dành cho nhóm 💎 Khách hàng PS. Liên hệ Zalo 0385 463 679.</p>';return}
  if(started)return;started=true;box.innerHTML='<p class="ld">Đang tải VN30F1M 5 phút '+DAYS+' ngày…</p>';try{await load(true);draw()}catch(e){box.innerHTML='<p>Không tải được dữ liệu, bấm Cập nhật để thử lại.</p>';started=false;return}
- setInterval(()=>{if(live()&&!document.hidden)tick()},15000)}
+ setInterval(()=>{if(live()&&!document.hidden)tick()},5000)}
 {const st=document.createElement('style');st.textContent='.tfb{display:inline-flex;gap:4px;margin-top:4px}.tfb button{border:1px solid #d1d4dc;background:#fff;border-radius:8px;padding:6px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer}.tfb button.on{background:#16a34a;border-color:#16a34a;color:#fff}';document.head.appendChild(st);
 const tb=document.getElementById('tfb'),mk=()=>tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.r==TFR));mk();
 tb.onclick=async e=>{const b=e.target.closest('button');if(!b||b.dataset.r==TFR)return;TFR=b.dataset.r;localStorage.setItem('nsmc_pstf',TFR);mk();if(!started)return;K=[];lastKey=undefined;box.innerHTML='<p class="ld">Đang tải VN30F1M '+TFN[TFR]+'…</p>';try{await load(true);draw()}catch(x){box.innerHTML='<p>Không tải được dữ liệu, bấm Cập nhật để thử lại.</p>'}}}

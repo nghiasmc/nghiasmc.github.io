@@ -340,7 +340,7 @@ $('rpfw').onclick=()=>{stopP();step(1)};$('rpbk').onclick=()=>{stopP();step(-1)}
 $('rpp').onclick=()=>{if(RT){stopP();return}if(!RP)$('rpgo').click();$('rpp').textContent='⏸ Dừng';RT=setInterval(()=>{if(!busy)step(1)},+$('rps').value)};
 $('rps').onchange=()=>{if(RT){stopP();$('rpp').click()}};
 $('rpx').onclick=async()=>{stopP();RP=null;bar.hidden=true;$('rpb').classList.remove('on');await load(false);fitH&&fitH()};}
-let lastLd=0;setInterval(()=>{const n=new Date(Date.now()+25200000),d=n.getUTCDay(),m=n.getUTCHours()*60+n.getUTCMinutes(),fast=mode=='ps'||/^VN30F/.test(sym);if(d>0&&d<6&&m>=(fast?525:540)&&m<=905&&!document.hidden&&Date.now()-lastLd>=(fast?9500:59500)){lastLd=Date.now();load(true)}},1000);
+let lastLd=0;setInterval(()=>{const n=new Date(Date.now()+25200000),d=n.getUTCDay(),m=n.getUTCHours()*60+n.getUTCMinutes(),fast=mode=='ps'||/^VN30F/.test(sym);if(d>0&&d<6&&m>=(fast?525:540)&&m<=905&&!document.hidden&&Date.now()-lastLd>=(fast?4500:29500)){lastLd=Date.now();load(true)}},1000);
 /* ===== Công cụ vẽ (Nghĩa SMC Invest) - bộ công cụ kiểu FireAnt/TradingView ===== */
 (()=>{const NS='http://www.w3.org/2000/svg',lay=document.createElementNS(NS,'svg');lay.setAttribute('style','position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4');box.appendChild(lay);
 const IC={
