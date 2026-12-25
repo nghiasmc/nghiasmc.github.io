@@ -150,12 +150,22 @@ footer .w{display:grid;gap:18px}
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 // ===== CẬP NHẬT HÀNG NGÀY (sửa ở đây) =====
-const TODAY={ngay:'24/12',tieuDe:'Quanh 1.605, test MA100: vùng cầu xấu nhất 1.555?',
- tomTat:'VNINDEX đóng cửa 23/12 ở 1.605,59 (-0,86%), đang test MA100. Giữ được vùng này thì kháng cự 1.675 - 1.734; mất vùng hiện tại thì vùng cầu xấu nhất quanh 1.555. VN30F1M đóng cửa 1.699,6, vùng cầu 1.699 - 1.701, kháng cự 1.715 - 1.721. BSR về vùng cầu 19 - 19,75; VCB vùng cầu 44, BID 22,5. Nhóm chứng khoán: SSI vùng cầu 15 - 17, VND 11 - 12, VCI 15 - 15,75, SHS 10,5.',
- vung:[[1734,'Kháng cự 1.675 - 1.734','#dc2626'],[1605,'Test MA100 quanh 1.605','#0284c7'],[1555,'Vùng cầu xấu nhất 1.555','#16a34a']],
- video:'https://www.youtube.com/shorts/P8HKC5V91zE'};
+const TODAY={ngay:'25/12',tieuDe:'Thủng 1.600: vùng cầu 1.554 có giữ được?',
+ tomTat:'VNINDEX đóng cửa 24/12 ở 1.571,11 (-2,15%), mất MA100. Vùng cầu tiếp theo quanh 1.554, kháng cự 1.640 - 1.735. FTS ngược dòng tăng 2,7%. VNM vùng cầu 50 - 53; VCI chạm vùng cầu 15 - 15,6, P/B thấp nhất 5 năm; VIX vùng cầu 10 - 10,8, chưa có tín hiệu đáy.',
+ vung:[[1735,'Kháng cự 1.640 - 1.735','#dc2626'],[1605,'MA100 quanh 1.605','#0284c7'],[1554,'Vùng cầu 1.554','#16a34a']],
+ video:'https://www.youtube.com/shorts/tVUxC725J2Y'};
 // Cổ phiếu mới đăng video, mới nhất trước. he: smc = bắt đáy, trend = đánh trend
 const NEW=[
+ {ma:'VNINDEX',ngay:'25/12',he:'ps',h:'Thủng MA100, vùng cầu 1.554',vung:['Vùng cầu 1.554','Kháng cự 1.640 - 1.735'],video:'https://www.youtube.com/shorts/tVUxC725J2Y'},
+ {ma:'FTS',ngay:'25/12',he:'smc',h:'Vùng cầu 14,5 - 15, kháng cự 18,5',vung:['Vùng cầu 14,5 - 15','Kháng cự 18,5'],video:'https://www.youtube.com/shorts/2IaARRtVikQ'},
+ {ma:'PC1',ngay:'25/12',he:'smc',h:'Vùng cầu 16,2, kháng cự 17,5 - 18,3',vung:['Vùng cầu 16,2','Kháng cự 17,5 - 18,3'],video:'https://www.youtube.com/shorts/y8Cva0clkjs'},
+ {ma:'VNM',ngay:'25/12',he:'smc',h:'Vùng cầu 50 - 53, kháng cự 56 - 57',vung:['Vùng cầu 50 - 53','Kháng cự 56 - 57'],video:'https://www.youtube.com/shorts/hWtWqjjiiJ4'},
+ {ma:'GEX',ngay:'25/12',he:'smc',h:'Vùng cầu 14 - 15, kháng cự 20 - 22',vung:['Vùng cầu 14 - 15','Kháng cự 20 - 22'],video:'https://www.youtube.com/shorts/5OHjSl_BDRA'},
+ {ma:'VTP',ngay:'25/12',he:'smc',h:'Vùng cầu 33 - 34, kháng cự 42,6 - 48,4',vung:['Vùng cầu 33 - 34','Kháng cự 42,6 - 48,4'],video:'https://www.youtube.com/shorts/EUKcofCmw3k'},
+ {ma:'VSC',ngay:'25/12',he:'smc',h:'Vùng cầu 7,6 - 7,7, kháng cự 15 - 16',vung:['Vùng cầu 7,6 - 7,7','Kháng cự 15 - 16'],video:'https://www.youtube.com/shorts/e0wnFQdSMm8'},
+ {ma:'HAG',ngay:'25/12',he:'smc',h:'Vùng cầu 12 - 12,5, kháng cự 15,45',vung:['Vùng cầu 12 - 12,5','Kháng cự 15,45'],video:'https://www.youtube.com/shorts/0Ar9JxdWltE'},
+ {ma:'VCI',ngay:'25/12',he:'smc',h:'Vùng cầu 15 - 15,6, kháng cự 19 - 22',vung:['Vùng cầu 15 - 15,6','Kháng cự 19 - 22'],video:'https://www.youtube.com/shorts/W7IN6CanvMM'},
+ {ma:'VIX',ngay:'25/12',he:'smc',h:'Vùng cầu 10 - 10,8, kháng cự 19,2',vung:['Vùng cầu 10 - 10,8','Kháng cự 19,2'],video:'https://www.youtube.com/shorts/C5AI0C0BZ_Q'},
  {ma:'VIB',ngay:'24/12',he:'smc',h:'Dưới POC 13,65, vùng cầu 11 - 12',vung:['Vùng cầu 11 - 12','Kháng cự 13,65 / 16,25'],video:'https://www.youtube.com/shorts/MqWIhG2wdEM'},
  {ma:'SSI',ngay:'24/12',he:'smc',h:'Vùng cầu 15 - 17, chờ phiên vol hoảng loạn',vung:['Vùng cầu 15 - 17','Giá 23/12 17,8'],video:'https://www.youtube.com/shorts/MGNoopGdX1s'},
  {ma:'VND',ngay:'24/12',he:'smc',h:'Vùng cầu 11 - 12, sâu hơn 10 - 11,15',vung:['Vùng cầu 11 - 12','Mốc bảo vệ dưới 10'],video:'https://www.youtube.com/shorts/IYE4tPWSxgY'},
