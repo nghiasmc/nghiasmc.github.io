@@ -3,9 +3,9 @@
 <script>/* polyfill cho iPhone/Zalo cũ (iOS < 15.4) */(function(){function at(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return n<0||n>=this.length?undefined:this[n]}for(var C of [Array,String])if(!C.prototype.at)Object.defineProperty(C.prototype,"at",{value:at,writable:true,configurable:true});if(!Array.prototype.findLast)Object.defineProperty(Array.prototype,"findLast",{value:function(f,t){for(var i=this.length-1;i>=0;i--)if(f.call(t,this[i],i,this))return this[i]},writable:true,configurable:true});if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZDCMNCYXZ4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZDCMNCYXZ4');</script>
-<title>Lọc cổ phiếu theo hệ thống SMC, Xanh Hồng, Trendline | Nghĩa SMC Invest</title>
-<meta name="description" content="Bộ lọc và bảng tín hiệu cổ phiếu miễn phí: Chân đáy SMC, Xanh Hồng chuyển Xanh, Đánh trend vào sóng, Trendline, Dòng tiền vào, Mạnh hơn VNINDEX. Quét gần 300 mã, xem mã nào đang Xanh hay Hồng.">
-<link rel="canonical" href="https://nghiasmc.vn/loc.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Nghĩa SMC Invest"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Lọc cổ phiếu theo hệ thống SMC, Xanh Hồng, Trendline | Nghĩa SMC Invest"><meta property="og:description" content="So sánh chart cổ phiếu với VNINDEX: MA, Bollinger Bands, mây Ichimoku và khối lượng."><meta property="og:url" content="https://nghiasmc.vn/loc.html"><meta property="og:image" content="https://nghiasmc.vn/app/icon-512.png"><meta name="twitter:card" content="summary">
+<title>Lọc cổ phiếu theo hệ thống SMC, Xanh Hồng, Đánh trend | Nghĩa SMC Invest</title>
+<meta name="description" content="Bộ lọc và bảng tín hiệu cổ phiếu miễn phí: Chân đáy SMC, Xanh Hồng chuyển Xanh, Đánh trend vào sóng, Dòng tiền vào, Mạnh hơn VNINDEX. Quét gần 300 mã, xem mã nào đang Xanh hay Hồng.">
+<link rel="canonical" href="https://nghiasmc.vn/loc.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Nghĩa SMC Invest"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Lọc cổ phiếu theo hệ thống SMC, Xanh Hồng, Đánh trend | Nghĩa SMC Invest"><meta property="og:description" content="So sánh chart cổ phiếu với VNINDEX: MA, Bollinger Bands, mây Ichimoku và khối lượng."><meta property="og:url" content="https://nghiasmc.vn/loc.html"><meta property="og:image" content="https://nghiasmc.vn/app/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -159,7 +159,7 @@ table.lt{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
 <p class="lnote">Kết quả tính lại mỗi lần mở trang từ dữ liệu giá trong phiên, nến hôm nay chưa đóng cửa nên tín hiệu có thể đổi đến hết phiên. Góc nhìn cá nhân, không phải khuyến nghị.</p>
 <section class="bt" id="bang" style="padding:0;border:0;background:none"><h2>📋 Bảng tín hiệu theo hệ thống</h2>
 <p class="sub" style="margin:0">Mỗi mã đang Xanh hay Hồng theo hệ thống anh chọn, đổi màu từ phiên nào, giá lúc đổi màu và đã chạy bao nhiêu % từ đó. "Mới" là vừa đổi màu trong 3 phiên.</p>
-<div class="bctl"><select id="bsys"><option value="xanh">Hệ thống Xanh Hồng</option><option value="trend">Hệ thống Đánh trend</option><option value="lr">Hệ thống Trendline</option></select>
+<div class="bctl"><select id="bsys"><option value="xanh">Hệ thống Xanh Hồng</option><option value="trend">Hệ thống Đánh trend</option></select>
 <button type="button" class="bch on" data-b="all">Tất cả</button><button type="button" class="bch" data-b="nx">🆕 Mới Xanh</button><button type="button" class="bch" data-b="x">Đang Xanh</button><button type="button" class="bch" data-b="nh">🆕 Mới Hồng</button><button type="button" class="bch" data-b="h">Đang Hồng</button><button type="button" class="bch" data-b="dt">💧 Dòng tiền vào</button>
 <input id="bq" placeholder="Tìm mã" maxlength="8"><span id="bn" class="tiny"></span></div>
 <div class="ltw"><table class="lt"><thead><tr><th data-b="s">Mã</th><th data-b="z">Trạng thái</th><th data-b="t" class="hm">Ngày đổi màu</th><th class="n" data-b="tp">T+</th><th class="n hm" data-b="p0">Giá lúc đổi</th><th class="n" data-b="c">Giá</th><th class="n" data-b="ch">% từ lúc đổi</th><th class="n" data-b="rs" title="Xếp hạng sức mạnh giá 3 tháng so với các mã khác, 99 là mạnh nhất">RS</th><th class="n" data-b="dt">Dòng tiền</th><th class="n hm" data-b="vx">V/V20</th><th class="n hm" data-b="gt">GTGD TB20 (tỷ)</th></tr></thead><tbody id="btb"></tbody></table></div>
@@ -205,20 +205,18 @@ const FL=[['hoi','⭐ Hội tụ','Mã đạt từ 2 bộ lọc trở lên',null
 ['smc','🟣 Chân đáy SMC','Nến tím bắt đáy trong 5 phiên, giá chưa thủng đáy nến','smc'],
 ['xanh','🟢 Xanh Hồng chuyển Xanh','Supertrend (10,3) đổi sang Xanh trong 5 phiên','xanh'],
 ['trend','📈 Đánh trend vào sóng','MA3 vượt MA10, MA20 và MACD cắt lên trong 5 phiên','trend'],
-['lr','📐 Trendline dải Xanh','Dải màu dưới chart Trendline vừa chuyển Xanh trong 5 phiên: lực tăng mạnh hơn lực giảm và MACD cắt lên','lr'],
 ['tien','💧 Dòng tiền vào','Khối lượng ≥ 2 lần TB 20 phiên, nến tăng ≥ 2%, trong 2 phiên',null],
 ['manh','💪 Mạnh hơn VNINDEX','20 phiên tăng hơn VNINDEX, giá trên MA50, MA20 trên MA50',null]];
 const HOW={smc:'Lấy đúng nến tím trên hệ thống SMC bắt đáy: giá làm đáy thấp nhất 20 phiên nhưng đóng nến xanh ở nửa trên thân nến, chỉ báo DE âm sâu (dưới −3% giá) và khối lượng trên 1,5 lần trung bình. Mốc ghi trong bảng là đáy của nến tím đó, giá thủng mốc này thì mã rời bộ lọc.',
 xanh:'Giống hệ thống Xanh Hồng: Supertrend (10,3) theo code AmiBroker của anh, vừa đổi từ Hồng sang Xanh trong 5 phiên gần nhất và vẫn đang Xanh. Mốc ghi trong bảng là đường Supertrend hiện tại.',
 trend:'Giống hệ thống Đánh trend: trung bình 3 phiên nằm trên MA10 và MA20, đồng thời MACD trên đường tín hiệu, lần đầu xuất hiện trong 5 phiên. Mốc ghi trong bảng là MA20.',
-lr:'Trên chart hệ thống Trendline có một dải màu nằm dưới cùng. Dải Xanh khi lực tăng mạnh hơn lực giảm (đường +DI của ADX nằm trên −DI) và MACD nằm trên đường tín hiệu, tức là cả hai chỉ báo cùng báo giá đang khỏe lên. Dải Hồng khi cả hai cùng yếu đi. Bộ lọc lấy mã có dải vừa chuyển sang Xanh trong 5 phiên. Bảng ghi thêm kênh hồi quy 150 phiên đang dốc lên hay xuống và giá trị ADX.',
 tien:'Phiên có khối lượng từ 2 lần trung bình 20 phiên trở lên, giá tăng từ 2% và đóng trên giá mở cửa, trong 2 phiên gần nhất. Đây là dấu hiệu dòng tiền lớn vào mã.',
 manh:'Mức tăng 20 phiên của mã cao hơn VNINDEX, giá nằm trên MA50 và MA20 trên MA50. Cột "So VNINDEX" là phần chênh lệch, số càng lớn mã càng khỏe hơn thị trường.'};
 const $=id=>document.getElementById(id),f2=x=>x.toLocaleString('vi-VN',{maximumFractionDigits:2}),f1=x=>x.toLocaleString('vi-VN',{maximumFractionDigits:1,minimumFractionDigits:1});
 let R=[],sel='hoi',sk='sc',sd=-1;$('lnum').textContent=U.length;
 $('lhow').innerHTML='<h2 style="font-size:22px;margin:0">Cách các bộ lọc hoạt động</h2>'+FL.slice(1).map(f=>'<div><b>'+f[1]+'</b>'+HOW[f[0]]+'</div>').join('');
 const tag=(r,k)=>{const f=FL.find(x=>x[0]==k),o=r[k],a=o.ago?o.ago+' phiên trước':'hôm nay';let t=f[1].split(' ')[0]+' '+f[1].split(' ').slice(1).join(' ');let m='';if(k=='smc')m=' · đáy '+f2(o.lv);if(k=='xanh')m=' · ST '+f2(o.lv);if(k=='trend')m=' · MA20 '+f2(o.lv);if(k=='lr')m=' · kênh '+(o.up?'dốc lên':'dốc xuống');if(k=='tien')m=' · vol '+f1(o.lv)+' lần';return '<span class="bd b-'+k+'" title="'+a+'">'+t+m+(k=='manh'?'':' ('+a+')')+'</span>'};
-const KS=['smc','xanh','trend','lr','tien','manh'];
+const KS=['smc','xanh','trend','tien','manh'];
 function view(){if(typeof bview=='function')try{bview()}catch(e){}const liq=$('lliq').checked,base=R.filter(r=>!liq||r.gt>=5);for(const f of FL){const n=f[0]=='hoi'?base.filter(r=>r.sc>=2).length:base.filter(r=>r[f[0]]).length;const b=document.querySelector('#lf [data-f="'+f[0]+'"] b');if(b)b.textContent=R.length?n:'…'}
 document.querySelectorAll('#lf button').forEach(b=>b.classList.toggle('on',b.dataset.f==sel));
 let L=sel=='hoi'?base.filter(r=>r.sc>=2):base.filter(r=>r[sel]);L.sort((a,b)=>{const x=a[sk],y=b[sk];return (typeof x=='string'?x.localeCompare(y):(x??-1e9)-(y??-1e9))*sd||b.sc-a.sc||(b.rs??0)-(a.rs??0)});
