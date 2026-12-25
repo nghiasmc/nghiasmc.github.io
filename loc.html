@@ -176,14 +176,25 @@ function de(k){const c=k.map(x=>x.close),f=sma(c,5),s=wma(c,45),d=c.map((_,i)=>f
 const supT=(K,pd,f)=>{/* đúng code AmiBroker của anh: ATR = Wilders (AMA 1/pd từ nến đầu) */const n=K.length,tr=new Array(n).fill(0),lu=new Array(n).fill(NaN),ld=new Array(n).fill(NaN);if(n<3)return{tr,lu,ld};const A=[];let a=NaN;for(let i=0;i<n;i++){const k=K[i],t=i?Math.max(k.high-k.low,Math.abs(k.high-K[i-1].close),Math.abs(k.low-K[i-1].close)):k.high-k.low;a=i?a+(t-a)/pd:t;A.push(a)}const Up=K.map((k,i)=>(k.high+k.low)/2+f*A[i]),Dn=K.map((k,i)=>(k.high+k.low)/2-f*A[i]);tr[0]=1;let ch=0;for(let i=1;i<n;i++){const c=K[i].close;if(c>Up[i-1]){tr[i]=1;if(tr[i-1]==-1)ch=1}else if(c<Dn[i-1]){tr[i]=-1;if(tr[i-1]==1)ch=1}else{tr[i]=tr[i-1];ch=0}const fl=tr[i]<0&&tr[i-1]>0,fh=tr[i]>0&&tr[i-1]<0;if(tr[i]>0&&Dn[i]<Dn[i-1])Dn[i]=Dn[i-1];if(tr[i]<0&&Up[i]>Up[i-1])Up[i]=Up[i-1];const m=(K[i].high+K[i].low)/2;if(fl)Up[i]=m+f*A[i];if(fh)Dn[i]=m-f*A[i];if(tr[i]==1){lu[i]=Dn[i];if(ch){lu[i-1]=ld[i-1];ch=0}}else{ld[i]=Up[i];if(ch){ld[i-1]=lu[i-1];ch=0}}}return{tr,lu,ld}};
 /* Mẫu nến đảo chiều tại đáy, trả về tên mẫu hoặc ''. Thêm mẫu mới vào đây.
    Nến búa (anh Nghĩa 25/12): nến xanh, biên độ đáy-đỉnh >= 5%, thân nhỏ nhưng không phải Doji (thân >= 10% biên độ), bóng dưới >= 2 lần thân (>= 3 lần là mạnh), gần như không có bóng trên (<= nửa thân) */
-function mauNen(K,i){const k=K[i],rg=k.high-k.low,X=k.close-k.open,duoi=k.open-k.low,tren=k.high-k.close,E=1e-9;
-if(X>0&&rg/k.low>=.05-E&&X>=.1*rg-E&&duoi>=2*X-E&&tren<=.5*X+E)return duoi>=3*X-E?'búa mạnh':'búa';
-return''}
+function mauNen(K,i){/* trả về [tên mẫu, nến đầu mẫu] hoặc null; nến cuối (i) đã được kiểm tra tăng >= 2% + vol */
+const E=1e-9,B=k=>Math.abs(k.close-k.open),G=k=>k.close>k.open,R=k=>k.close<k.open,rg=k=>Math.max(k.high-k.low,E),k=K[i],p=K[i-1],q=K[i-2],b=B(k);
+if(G(k)&&b>=.9*rg(k))return['Marubozu xanh',i];
+if(G(q)&&G(p)&&G(k)&&p.close>q.close&&k.close>p.close&&p.open>=q.open&&p.open<=q.close&&k.open>=p.open&&k.open<=p.close&&B(q)>=.5*rg(q)&&B(p)>=.5*rg(p)&&b>=.5*rg(k)&&K[i-3]&&R(K[i-3]))return['Ba chàng lính',i-2];
+if(R(q)&&B(q)>=.5*rg(q)&&B(p)<=.35*B(q)&&Math.max(p.open,p.close)<=q.close+B(q)*.5&&G(k)&&k.close>=(q.open+q.close)/2)return['Sao mai',i-2];
+if(R(q)&&B(q)>=.5*rg(q)&&G(p)&&p.open>=q.close&&p.close<=q.open&&G(k)&&k.close>q.open)return['Ba nến trong tăng',i-2];
+if(G(k)&&R(p)&&k.open<=p.close&&k.close>=p.open&&b>B(p))return['Nhấn chìm tăng',i-1];
+if(G(k)&&R(p)&&B(p)>=.5*rg(p)&&k.open<p.close&&k.close>(p.open+p.close)/2&&k.close<p.open)return['Xuyên đâm',i-1];
+if(G(k)&&R(p)&&Math.abs(k.low-p.low)<=.003*p.low&&b>=.4*rg(k))return['Đáy nhíp',i-1];
+const du=Math.min(k.open,k.close)-k.low,tr=k.high-Math.max(k.open,k.close);
+if(G(k)&&rg(k)/k.low>=.05-E&&b>=.1*rg(k)-E&&du>=2*b-E&&tr<=.5*b+E)return[du>=3*b-E?'Búa mạnh':'Búa',i];
+return null}
 /* Bộ lọc nghiasmc: dùng chung trình duyệt + node */
 function locScan(K,IX){const n=K.length;if(n<60)return null;const c=K.map(k=>k.close),v=K.map(k=>k.v),L=n-1,r={};
 const vs=sma(v,20),gt=sma(K.map(k=>k.close*k.v),20)[L]*1000/1e9;r.gt=gt;r.c=c[L];r.pct=(c[L]/c[L-1]-1)*100;r.vx=v[L]/vs[L-1];
-/* 1. Chân đáy SMC: mẫu nến đảo chiều (mauNen) tại đáy 20 phiên, DE/giá < -3%, vol > 1.5x, trong 5 phiên, giá chưa thủng đáy nến đó */
-const e=de(K);for(let i=Math.max(25,n-5);i<n;i++){const k=K[i];let lo=Infinity,s=0;for(let j=i-20;j<i;j++){lo=Math.min(lo,K[j].low);s+=K[j].v}const mau=mauNen(K,i);if(mau&&k.low<=lo&&Number.isFinite(e[i])&&e[i]/k.close<-.03&&k.v>1.5*s/20&&K.slice(i+1).reduce((m,x)=>Math.min(m,x.low),Infinity)>=k.low)r.smc={ago:L-i,lv:k.low,mau}}
+/* 1. Chân đáy SMC: mẫu nến đảo chiều (mauNen) tăng >= 2% với vol >= 1,5 lần TB20, tại đáy 20 phiên, DE/giá < -3%, trong 5 phiên, giá chưa thủng đáy mẫu nến */
+const e=de(K);for(let i=Math.max(25,n-5);i<n;i++){const k=K[i];if(!(k.close>=K[i-1].close*1.02&&k.v>=1.5*vs[i-1]))continue;const m=mauNen(K,i);if(!m)continue;const [t,a]=m;
+let lo=Infinity,pl=Infinity,dm=Infinity;for(let j=a;j<=i;j++){lo=Math.min(lo,K[j].low);if(Number.isFinite(e[j]))dm=Math.min(dm,e[j]/K[j].close)}for(let j=a-20;j<a;j++)pl=Math.min(pl,K[j].low);
+if(lo<=pl&&dm<-.03&&K.slice(i+1).reduce((x,y)=>Math.min(x,y.low),Infinity)>=lo)r.smc={ago:L-i,lv:lo,t,mau:t}}
 /* 2. Xanh Hồng chuyển Xanh: Supertrend(10,3) đổi sang Xanh trong 3 phiên */
 const st=supT(K,10,3);if(st.tr[L]==1)for(let i=L;i>L-5;i--)if(st.tr[i-1]==-1){r.xanh={ago:L-i,lv:st.lu[L]};break}
 /* 3. Đánh trend vào sóng: MA3 > MA10, MA20 và MACD > tín hiệu, lần đầu trong 3 phiên */
@@ -207,12 +218,12 @@ const vs=sma(v,20);o.vx=v[L]/vs[L-1];o.dt=(v[L]>=1.5*vs[L-1]&&c[L]>c[L-1])?1:(v[
 
 (()=>{const U="AAA AAS AAV ABB ABS ACB ACG ACL ACV ADS AGG AGR ANV APG APH API ASM AST BAB BAF BCC BCE BCM BFC BID BMI BMS BNA BSI BSR BVB BVH BVS BWE C4G CBS CEO CII CKG CLX CMG CMX CNG CRE CSC CSV CTD CTG CTI CTR CTS D2D DBC DC4 DCL DCM DDV DGC DGT DGW DHC DHG DHT DIG DNP DPG DPM DPR DQC DRC DRI DSC DTD DVP DXG DXP DXS EIB ELC EVE EVF EVG EVS FCN FIT FMC FOX FPT FRT FTS G36 GAS GDA GDT GEG GEX GIL GMD GSP GVR HAG HAH HAR HBC HBS HCM HDB HDC HDG HHS HHV HMC HNG HPG HQC HSG HT1 HTN HUT HVN HVT ICT IDC IDI IDJ IDV IMP ITC ITD ITQ IVS KBC KDC KDH KHG KLB KSB L14 LAS LCG LDG LGL LHG LIG LIX LPB LSS MBB MBG MBS MCM MFS MHC MIG MPC MSB MSH MSN MSR MWG NAB NAF NBB NCT NDN NHA NHH NKG NLG NSH NT2 NTL NTP NVB NVL OCB OIL ORS PAN PAT PC1 PDR PET PGC PGI PGS PHC PHP PHR PLC PLX PMB PNJ POW PPC PSI PTB PVB PVC PVD PVG PVI PVS PVT QCG QNS REE S99 SAB SAM SAS SBS SBT SCR SGB SGN SGP SGR SGT SHB SHI SHS SIP SJS SKG SLS SMC SSB SSI STB STK SZC TAR TCB TCH TCI TCL TCM TCX TDC TDS THG TIP TIS TLG TLH TNG TPB TRC TSC TTF TV2 TVB TVS VAB VBB VCA VCB VCG VCI VCK VCS VDS VFS VGC VGG VGI VGS VGT VHC VHM VIB VIC VIG VIP VIX VJC VLB VLC VNA VND VNE VNM VNR VOS VPB VPH VPL VPX VRC VRE VSC VSH VTO VTP VTR WSS".split(' ');
 const FL=[['hoi','⭐ Hội tụ','Mã đạt từ 2 bộ lọc trở lên',null],
-['smc','🟣 Chân đáy SMC','Nến búa tại đáy, biên độ ≥ 5%, Vol lớn, trong 5 phiên','smc'],
+['smc','🟣 Chân đáy SMC','Nến đảo chiều tại đáy (búa, nhấn chìm, sao mai...) tăng ≥ 2% kèm Vol lớn, trong 5 phiên','smc'],
 ['xanh','🟢 Xanh Hồng chuyển Xanh','Supertrend (10,3) đổi sang Xanh trong 5 phiên','xanh'],
 ['trend','📈 Đánh trend vào sóng','MA3 vượt MA10, MA20 và MACD cắt lên trong 5 phiên','trend'],
 ['tien','💧 Dòng tiền vào','Khối lượng ≥ 2 lần TB 20 phiên, nến tăng ≥ 2%, trong 2 phiên',null],
 ['manh','💪 Mạnh hơn VNINDEX','20 phiên tăng hơn VNINDEX, giá trên MA50, MA20 trên MA50',null]];
-const HOW={smc:'Nến búa xanh tại đáy 20 phiên: biên độ từ đáy đến đỉnh từ 5%, thân nhỏ nhưng không phải Doji, bóng dưới dài từ 2 lần thân (từ 3 lần là búa mạnh), gần như không có bóng trên. Kèm khối lượng trên 1,5 lần trung bình 20 phiên và chỉ báo DE âm sâu (dưới −3% giá). Mẫu này hiếm, nhiều phiên không có mã nào. Mốc ghi trong bảng là đáy cây nến, giá thủng mốc này thì mã rời bộ lọc.',
+const HOW={smc:'Tìm mẫu nến đảo chiều tăng ở vùng đáy: nến búa (nến xanh, bóng dưới dài từ 2 lần thân, bóng trên ngắn, biên độ đáy đến đỉnh từ 5%, không lấy Doji), nhấn chìm tăng, xuyên đâm, đáy nhíp, sao mai, ba nến trong tăng, ba chàng lính và Marubozu xanh. Cây nến đảo chiều phải tăng từ 2% so với phiên trước và có khối lượng từ 1,5 lần trung bình 20 phiên. Đáy của mẫu nến phải là đáy thấp nhất 20 phiên, chỉ báo DE âm sâu dưới −3% giá, xuất hiện trong 5 phiên gần nhất. Mốc đáy trong bảng là giá thấp nhất của cả mẫu nến, giá thủng mốc này thì mã rời bộ lọc.',
 xanh:'Giống hệ thống Xanh Hồng: Supertrend (10,3) theo code AmiBroker của anh, vừa đổi từ Hồng sang Xanh trong 5 phiên gần nhất và vẫn đang Xanh. Mốc ghi trong bảng là đường Supertrend hiện tại.',
 trend:'Giống hệ thống Đánh trend: trung bình 3 phiên nằm trên MA10 và MA20, đồng thời MACD trên đường tín hiệu, lần đầu xuất hiện trong 5 phiên. Mốc ghi trong bảng là MA20.',
 tien:'Phiên có khối lượng từ 2 lần trung bình 20 phiên trở lên, giá tăng từ 2% và đóng trên giá mở cửa, trong 2 phiên gần nhất. Đây là dấu hiệu dòng tiền lớn vào mã.',
@@ -231,7 +242,7 @@ $('lf').innerHTML=FL.map(f=>'<button type="button" data-f="'+f[0]+'"><span>'+f[1
 $('lf').onclick=e=>{const b=e.target.closest('button');if(b){sel=b.dataset.f;view()}};$('lliq').onchange=()=>{view();bview()};
 document.querySelector('.lt thead').onclick=e=>{const k=e.target.dataset.k;if(!k)return;sd=sk==k?-sd:(k=='s'?1:-1);sk=k;view()};
 const get=async s=>{const to=Math.floor(Date.now()/1000),fr=to-86400*420;for(let t=0;t<3;t++){try{const d=await(await fetch('https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol='+s+'&from='+fr+'&to='+to)).json();if(d.s=='ok')return d.t.map((t,i)=>({time:t,open:d.o[i],high:d.h[i],low:d.l[i],close:d.c[i],v:d.v[i]}))}catch(e){}await new Promise(r=>setTimeout(r,400))}return null};
-async function scan(force){R=[];view();$('lre').disabled=true;const CK='nsmc_loc3';if(!force){try{const c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&Date.now()-c.t<15*60e3){R=c.r;done(c.t);return}}catch(e){}}
+async function scan(force){R=[];view();$('lre').disabled=true;const CK='nsmc_loc4';if(!force){try{const c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&Date.now()-c.t<15*60e3){R=c.r;done(c.t);return}}catch(e){}}
 const IX=await get('VNINDEX');let k=0,out=[];const q=U.slice();$('lst').textContent='Đang quét 0/'+U.length+' mã…';
 await Promise.all(Array.from({length:8},async()=>{while(q.length){const s=q.shift(),K=await get(s);k++;$('lpg').style.width=(100*k/U.length)+'%';$('lst').textContent='Đang quét '+k+'/'+U.length+' mã…';if(!K)continue;try{const r=locScan(K,IX);if(r){r.s=s;r.sc=KS.filter(x=>r[x]).length;r.g=locSig(K);out.push(r)}}catch(e){}}}));
 R=out;{const rk=R.filter(r=>r.g&&r.g.r63!=null).sort((a,b)=>a.g.r63-b.g.r63);rk.forEach((r,i)=>r.g.rs=Math.round(99*i/Math.max(1,rk.length-1)))}try{localStorage.setItem(CK,JSON.stringify({t:Date.now(),r:R}))}catch(e){}done(Date.now())}
