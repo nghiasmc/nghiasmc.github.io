@@ -213,6 +213,9 @@ function draw(){placeReset();
   if(on.zone)for(const z of M.zones){const y=Y(z.hi+.5),s=(z.role===1?'Hỗ trợ ':z.role===-1?'Kháng cự ':'Trong vùng ')+f1(z.mid);g.font=`600 ${Math.round(12*FS)}px Inter,system-ui,sans-serif`;const w=g.measureText(s).width+10,c=z.role===-1?P.res:P.sup,x=Math.max(2,Math.min(X(z.a)+2,pl-w-2));
     if(y>-16&&y<mh){g.fillStyle=`rgb(${c})`;g.fillRect(x,y-17,w,17);text(s,x+5,y-8,P.bg,'left',600,12)}}
   /* L ở vùng cầu (vào ở mép trên, SL dưới mép dưới 1 điểm), S ở vùng cung (vào ở mép dưới, SL trên mép trên 1 điểm) */
+  // Khoảng giá và Vol gấp mấy lần, ghi ngay trong vùng (chừa chỗ bên phải cho nhãn L/S)
+  if(on.zone)for(const z of M.zones){const y=Y((z.hi+z.lo)/2);if(y<8||y>mh-8)continue;const s=f1(z.lo)+' – '+f1(z.hi)+(z.x?' · Vol '+z.x.toFixed(1).replace('.',',')+' lần':'');
+    g.save();g.beginPath();g.rect(0,0,pl,mh);g.clip();g.font=`700 ${Math.round(12*FS)}px Inter,system-ui,sans-serif`;g.textAlign='right';g.lineWidth=4;g.lineJoin='round';g.strokeStyle=P.bg;g.globalAlpha=.85;g.strokeText(s,pl-134*FS,y);g.globalAlpha=1;text(s,pl-134*FS,y,`rgb(${z.role===-1?P.res:P.sup})`,'right',700,12);g.restore()}
   if(on.zone)for(const z of M.zones)for(const t of LS(z)){const x0=Math.max(0,X(z.a)),ye=Y(t.e),ys=Y(t.sl),col=t.k==='L'?`rgb(${P.buy})`:`rgb(${P.sell})`;
     seg(x0,ys,pl,ys,`rgb(${P.sell})`,1.5,[5,4]);
     const s1=t.k+' '+f1(t.e)+' · TP '+f1(t.tp),s2='SL '+f1(t.sl)+' ('+f1(t.r)+'đ)';g.font=`700 ${Math.round(12*FS)}px Inter,system-ui,sans-serif`;const w1=g.measureText(s1).width+10;g.font=`600 ${Math.round(12*FS)}px Inter,system-ui,sans-serif`;const w2=g.measureText(s2).width+10;
