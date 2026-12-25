@@ -43,7 +43,9 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 #gate{padding:48px max(16px,2.5vw);min-height:50vh}[hidden]{display:none!important}
 .bar.lay{padding-top:0}
 .kbox{background:var(--head);color:#fff;border-radius:8px;padding:10px 16px;margin-top:10px}.kbox dl{border-top:0;padding-top:0}
-@media(min-width:701px){.bars{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px;align-items:center}.bars .bar{display:contents}#wrap{height:70vh;min-height:360px}nav .w{min-height:40px}nav a{padding:6px 0}header{padding-block:6px}h1{font-size:20px}.bars{padding-block:8px!important}.kbox{padding:3px 12px;margin-top:5px;border-radius:5px}.kbox dl{gap:4px 12px}.kbox dl>div{display:flex;gap:6px;align-items:baseline;white-space:nowrap}.kbox dt{font-size:12px}.kbox dd{font-size:13.5px}}
+@media(min-width:701px){.bars{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px;align-items:center}.bars .bar{display:contents}#wrap{height:70vh;min-height:360px}nav .w{min-height:40px}nav a{padding:6px 0}header{padding-block:6px}h1{font-size:20px}.bars{padding-block:8px!important}.kbox{padding:3px 12px;margin-top:5px;border-radius:5px}.kbox dl{gap:4px 12px}.kbox dl>div{display:flex;gap:6px;align-items:baseline;white-space:nowrap}.kbox dt{font-size:12px}.kbox dd{font-size:13.5px}.kbox{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:center}.kbox dl{display:flex;flex-wrap:wrap;gap:2px clamp(8px,1vw,20px)}#near{margin-left:auto;gap:2px clamp(10px,1.4vw,28px)}}
+@media(min-width:701px) and (max-width:1560px){.kbox{padding-inline:8px;column-gap:10px}.kbox dt{font-size:11px}.kbox dd{font-size:12px}.kbox dl>div{gap:4px}}
+#near dd{white-space:pre-wrap}#near .kc dt{color:#e3b9f5}#near .ht dt{color:#a9cbff}@media(max-width:700px){#near{display:block;margin-top:6px}#near div{display:flex;gap:8px;align-items:baseline}#near dt{flex:none;width:52px}#near dd{font-size:12.5px}}
 @media(min-width:701px) and (max-width:1780px){.bars{gap:6px}.bars button,.bars select{font-size:13px;min-height:36px;min-width:34px;padding:0 9px}}
 @media(min-width:701px) and (max-width:1500px){.bars{gap:5px}.bars button,.bars select{font-size:12.5px;padding:0 7px}}
 @media(min-width:701px) and (max-width:1420px){.bars{gap:4px}.bars button,.bars select{font-size:12px;padding:0 5px;min-width:28px}}
@@ -61,7 +63,7 @@ nav a{color:inherit;text-decoration:none;flex:none;padding:10px 0}nav .brand{fon
 <button id="zo" aria-label="Thu nhỏ">−</button><button id="zi" aria-label="Phóng to">+</button></div>
 <div class="bar lay" id="lay" role="group" aria-label="Lớp hiển thị"></div></div>
 <div id="wrap"><button id="reset" style="position:absolute;bottom:36px;right:6px;z-index:3;min-height:30px;padding:0 10px;font-size:13px;opacity:.9">↻ Reset</button><canvas id="cv" tabindex="0" role="img" aria-label="Biểu đồ footprint, số liệu từng cột có trong bảng bên dưới"></canvas><div id="tip" hidden></div></div>
-<div class="kbox"><dl id="kpi"></dl></div>
+<div class="kbox"><dl id="kpi"></dl><dl id="near" aria-label="Kháng cự và hỗ trợ gần nhất"></dl></div>
 <p class="hint">Ô: cung | cầu. Kéo để di chuyển, lăn chuột để phóng. Kéo trục giá: phóng dọc. Kéo hàng dưới: phóng ngang. Bấm đúp trục: về toàn phiên.</p>
 <div class="two">
 <section><h2>Vùng volume lớn đang còn</h2><div class="scroll"><table><thead><tr><th>Vùng</th><th>Vol</th><th>Vai trò</th><th>Vào lệnh</th><th>SL</th><th>SL dương</th><th>TP</th></tr></thead><tbody id="zt"></tbody></table></div></section>
@@ -249,7 +251,12 @@ function draw(){placeReset();
 function cell(t,r){const e=document.createElement(t);e.textContent=r;return e}
 function rows(id,a){$(id).replaceChildren(...a.map(r=>{const tr=document.createElement('tr');tr.append(...r.map(x=>cell('td',x)));return tr}))}
 function side(){const d=dayAt(),e=M.cols[d.b];
-  $('kpi').replaceChildren(...[['Giá '+hm(lastT(d)),f1(e.c)],['VWAP',f1(e.vwap)],['POC',f1(d.poc)],['VAH',f1(d.vah)],['VAL',f1(d.val)],['KL phiên',n0(d.V)],['CVD ước lượng',sg(d.cvd)]].map(([a,b])=>{const v=document.createElement('div');v.append(cell('dt',a),cell('dd',b));return v}));
+  $('kpi').replaceChildren(...[['Giá '+hm(lastT(d)),f1(e.c)],['VWAP',f1(e.vwap)],['POC',f1(d.poc)],['VAH',f1(d.vah)],['VAL',f1(d.val)],['KL phiên',n0(d.V)],['CVD',sg(d.cvd)]].map(([a,b])=>{const v=document.createElement('div');v.append(cell('dt',a),cell('dd',b));return v}));
+  // 2 kháng cự và 2 hỗ trợ gần giá nhất: ưu tiên vùng volume lớn, thiếu thì lấy VAH, POC, VAL, VWAP, ±2σ
+  const pr=e.c,lv=[['VAH',d.vah],['POC',d.poc],['VAL',d.val],['VWAP',e.vwap],['+2σ',e.vwap+2*e.sd],['−2σ',e.vwap-2*e.sd]];
+  const near=r=>{const far=z=>Math.max(0,r<0?z.lo-pr:pr-z.hi),a=M.zones.filter(z=>z.role===r).sort((x,y)=>far(x)-far(y)).slice(0,2).map(z=>f1(z.lo)+' – '+f1(z.hi)+(z.x?' ('+z.x.toFixed(1).replace('.',',')+' lần)':''));
+    return a.concat(lv.filter(([,p])=>r<0?p>pr+2:p<pr-2).sort((x,y)=>Math.abs(x[1]-pr)-Math.abs(y[1]-pr)).slice(0,2-a.length).map(([n,p])=>n+' '+f1(p))).join('  |  ')||'–'};
+  $('near').replaceChildren(...[['Kháng cự',near(-1),'kc'],['Hỗ trợ',near(1),'ht']].map(([a,b,k])=>{const v=document.createElement('div');v.className=k;v.append(cell('dt',a),cell('dd',b));return v}));
   const ZR=M.zones.map(z=>{const t=LS(z)[0];return[f1(z.lo)+' – '+f1(z.hi),z.x?z.x.toFixed(1).replace('.',',')+' lần':'–',z.role===1?'Hỗ trợ':z.role===-1?'Kháng cự':'Trong vùng',t?t.k+' '+f1(t.e):'–',t?f1(t.sl)+' ('+f1(t.r)+'đ)':'–',t?(t.k==='L'?'Đỉnh − 5đ':'Đáy + 5đ'):'–',t?f1(t.tp):'–']}).concat((M.broken||[]).map(z=>[f1(z.lo)+' – '+f1(z.hi),z.x?z.x.toFixed(1).replace('.',',')+' lần':'–',(z.was===1?'Đã phá cầu ':'Đã phá cung ')+hm(M.cols[z.b].t),'–','–','–','–']));rows('zt',ZR.length?ZR:[['Chưa có vùng nào','','','','','','']]);
   rows('ct',M.cols.slice(d.a,d.b+1).reverse().map(c=>[hm(c.t),f1(c.c),f1(c.poc),n0(c.v),sg(c.delta),sg(c.cvd)]))}
 const lastT=d=>{let t=0;for(let i=bars.length-1;i>=0;i--)if(dy(bars[i].t)===d.day){t=bars[i].t;break}return t};
