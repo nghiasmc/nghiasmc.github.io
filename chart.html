@@ -185,7 +185,8 @@ return{B,bot,br,b1,b2,eb,es,col}}
 function adx(k,p=14){const n=k.length,pdi=Array(n).fill(NaN),mdi=Array(n).fill(NaN),ax=Array(n).fill(NaN);let tr=0,pm=0,mm=0,dx=[],a=NaN;for(let i=1;i<n;i++){const h=k[i].high,l=k[i].low,ph=k[i-1].high,pl=k[i-1].low,pc=k[i-1].close,t=Math.max(h-l,Math.abs(h-pc),Math.abs(l-pc)),u=h-ph,d=pl-l,P=u>d&&u>0?u:0,M=d>u&&d>0?d:0;if(i<=p){tr+=t;pm+=P;mm+=M;if(i<p)continue}else{tr=tr-tr/p+t;pm=pm-pm/p+P;mm=mm-mm/p+M}const a1=tr?100*pm/tr:0,b1=tr?100*mm/tr:0;pdi[i]=a1;mdi[i]=b1;const x=a1+b1?100*Math.abs(a1-b1)/(a1+b1):0;if(!Number.isFinite(a)){dx.push(x);if(dx.length===p)a=dx.reduce((q,w)=>q+w,0)/p}else a=(a*(p-1)+x)/p;ax[i]=a}return{adx:ax,pdi,mdi}}
 /* Vol theo giờ trong phiên (bảng của anh Nghĩa): ngưỡng so với TB20 cho nến hôm nay khi chưa đóng cửa; đã đóng cửa thì dùng ngưỡng cuối ngày */
 const dangPhien=k=>{const o=252e5,a=new Date(Date.now()+o),b=new Date(k.time*1000+o),h=a.getUTCHours()*100+a.getUTCMinutes();return a.toISOString().slice(0,10)==b.toISOString().slice(0,10)&&h<1445?h:0};
-const volCan=(K,i,cuoi,nhan)=>{const h=i==K.length-1?dangPhien(K[i]):0;return h?(nhan||1)*(h<930?.5:h<1000?.6:h<1030?.7:h<1100?.8:h<1130?.9:h<1330?1:h<1400?1.1:h<1430?1.2:1.25):cuoi};
+const VOL_GIO={smc:[1,1,1,1,1.1,1.1,1.2,1.3,1.4],tien:[1.1,1.1,1.1,1.3,1.3,1.4,1.5,1.6,1.8]};/* mốc giờ: <9h30, 9h30, 10h, 10h30, 11h, 11h30, 13h30, 14h, 14h30; đã dò trên 6 tháng dữ liệu 15 phút, 297 mã */
+const volCan=(K,i,cuoi,loai)=>{const h=i==K.length-1?dangPhien(K[i]):0;return h?VOL_GIO[loai||'smc'][[930,1000,1030,1100,1130,1330,1400,1430].filter(m=>h>=m).length]:cuoi};
 function mauNen(K,i,all){/* trả về [tên mẫu, nến đầu mẫu] hoặc null; nến cuối (i) đã được kiểm tra vol */
 const E=1e-9,B=k=>Math.abs(k.close-k.open),G=k=>k.close>k.open,R=k=>k.close<k.open,rg=k=>Math.max(k.high-k.low,E),k=K[i],p=K[i-1],q=K[i-2],b=B(k);
 if(G(k)&&b>=.9*rg(k))return['Marubozu xanh',i];
