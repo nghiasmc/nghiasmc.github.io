@@ -1,6 +1,6 @@
-// Công cụ vẽ dùng cho ps2.html, lấy từ bộ công cụ vẽ của chart.html (hình lưu trên máy người dùng)
+// Công cụ vẽ dùng cho ps2.html và so-sanh.html, lấy từ bộ công cụ vẽ của chart.html (hình lưu trên máy người dùng)
 /* ===== Công cụ vẽ (Nghĩa SMC Invest) - bộ công cụ kiểu FireAnt/TradingView ===== */
-window.nsmcVe=({box,sym,ten,bars,barSec,ch,cs,fmt,plotW,plotH,unit=''})=>{const NS='http://www.w3.org/2000/svg',lay=document.createElementNS(NS,'svg');lay.setAttribute('style','position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4');box.appendChild(lay);
+window.nsmcVe=({box,sym:SY,ten,bars,barSec,ch,cs,fmt,plotW,plotH,unit=''})=>{let sym=typeof SY=='function'?SY():SY;const NS='http://www.w3.org/2000/svg',lay=document.createElementNS(NS,'svg');lay.setAttribute('style','position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4');box.appendChild(lay);
 const IC={
 cur:'<path d="M9 2v14M2 9h14"/>',
 tl:'<path d="M3 15L15 3"/><circle cx="3" cy="15" r="1.6"/><circle cx="15" cy="3" r="1.6"/>',
@@ -101,7 +101,7 @@ else if(k=='cm'){const [x,y]=A[0],s=d.s||'',w=Math.max(40,s.length*6.6+16),bx=x-
 else if(k=='lb'){const [x,y]=A[0],s=f2(d.p[0].p),w=s.length*7+14;h+='<path d="M'+x+' '+y+'l8 -9h'+w+'v18h-'+w+'z" fill="'+c+'" stroke="'+(on?'#131722':c)+'"/><text x="'+(x+13)+'" y="'+(y+4)+'" fill="#fff" font-size="12" font-family="Inter,system-ui,sans-serif" font-weight="700">'+s+'</text>'}
 else if(k=='au'||k=='ad'){const [x,y]=A[0],u=k=='au',s=u?1:-1,b=y+s*6;h+='<path d="M'+x+' '+b+'l9 '+(s*11)+'h-5v'+(s*12)+'h-8v'+(-s*12)+'h-5z" fill="'+c+'" stroke="'+(on?'#131722':'none')+'"/>';h+=tx(x,y+s*(u?44:40)+(u?0:4),(u?'Xanh ':'Hồng ')+f2(d.p[0].p),'#fff','middle',c)}
 if(on&&k!='br')for(const a of A)h+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="5" fill="#fff" stroke="'+c+'" stroke-width="2"/>';return h};
-const draw2=()=>{rq=0;lay.style.width=W()+'px';lay.style.height=H()+'px';if(key!=sym)ld();let h='';if(!hide)D.forEach((d,i)=>{h+=ren(d,i==sel)});if(tmp)h+=ren(tmp,true);
+const draw2=()=>{rq=0;lay.style.width=W()+'px';lay.style.height=H()+'px';if(typeof SY=='function')sym=SY();if(key!=sym)ld();let h='';if(!hide)D.forEach((d,i)=>{h+=ren(d,i==sel)});if(tmp)h+=ren(tmp,true);
 if(ms&&ms.b){const a=xy(ms.a),b=xy(ms.b);if(a[0]!=null&&b[0]!=null&&a[1]!=null&&b[1]!=null){const up=ms.b.p>=ms.a.p,col=up?'#2962ff':'#f23645',l0=ch.timeScale().coordinateToLogical(a[0]),l1=ch.timeScale().coordinateToLogical(b[0]),n=Math.round(Math.abs(l1-l0));h+='<rect x="'+Math.min(a[0],b[0])+'" y="'+Math.min(a[1],b[1])+'" width="'+Math.abs(b[0]-a[0])+'" height="'+Math.abs(b[1]-a[1])+'" fill="'+col+'26" stroke="'+col+'"/>';h+=tx((a[0]+b[0])/2,Math.max(a[1],b[1])+18,f2(ms.b.p-ms.a.p)+unit+' ('+ps(pc(ms.a.p,ms.b.p))+') · '+n+' nến','#fff','middle',col)}}
 lay.innerHTML=h;
 let sh=false;if(sel>=0&&!hide&&!tmp&&D[sel]){const A=geo(D[sel]);if(A){let x=Math.max(...A.map(a=>a[0])),y=Math.min(...A.map(a=>a[1]));if(['hl','cr'].includes(D[sel].k))x=Math.min(A[0][0]+40,W()-70);x=Math.max(4,Math.min(x+10,W()-70));y=Math.max(4,Math.min(y-34,box.clientHeight-60));dsb.style.left=x+'px';dsb.style.top=y+'px';dsE.style.left=(x>W()-150?x-70:x+68)+'px';dsE.style.top=y+'px';sh=true}}dsb.hidden=!sh;dsE.hidden=!sh||!dset.hidden};
@@ -167,4 +167,6 @@ box.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('.dset
 fly.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fly.hidden=true;setT(b.dataset.t)});
 document.addEventListener('keydown',e=>{if(!dset.hidden&&e.key=='Escape'){closeSet(false);return}if(/INPUT|TEXTAREA/.test((e.target.tagName||'')))return;if(e.key=='Escape'||(e.key=='Enter'&&tmp&&tmp.k=='pl')){fly.hidden=true;setT(e.key=='Enter'&&keep?tool:'cur');return}if((e.key=='Delete'||e.key=='Backspace')&&sel>=0){D.splice(sel,1);sel=-1;sv();rd();e.preventDefault()}});
 ch.timeScale().subscribeVisibleLogicalRangeChange(rd);ch.subscribeCrosshairMove(rd);new ResizeObserver(rd).observe(box);setT('cur');
-if(innerWidth<=700||localStorage.getItem('nsmc_ve_an')==='1')bar.nextSibling&&box.querySelector('.dtog').click()};
+if(innerWidth<=700||localStorage.getItem('nsmc_ve_an')==='1')bar.nextSibling&&box.querySelector('.dtog').click();
+document.addEventListener('pointerdown',e=>{if(sel>=0&&!box.contains(e.target)){if(!dset.hidden)closeSet(true);sel=-1;rd()}},true);
+return rd};
