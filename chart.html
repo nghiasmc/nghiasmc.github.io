@@ -183,23 +183,23 @@ for(let i=0;i<n;i++){b1.push(i>0&&tr[i-1]<=5&&tr[i]>5);
  const u=up[i],d=dn[i],pu=up[i-1],pd=dn[i-1];col.push(!Number.isFinite(u)||!Number.isFinite(d)?'#9aa0a6':(pu>pd&&pu>u&&u>d)||(pu<pd&&pu<u&&u<d)?'#0000ff':u>d?'#00e000':'#ff0000')}
 return{B,bot,br,b1,b2,eb,es,col}}
 function adx(k,p=14){const n=k.length,pdi=Array(n).fill(NaN),mdi=Array(n).fill(NaN),ax=Array(n).fill(NaN);let tr=0,pm=0,mm=0,dx=[],a=NaN;for(let i=1;i<n;i++){const h=k[i].high,l=k[i].low,ph=k[i-1].high,pl=k[i-1].low,pc=k[i-1].close,t=Math.max(h-l,Math.abs(h-pc),Math.abs(l-pc)),u=h-ph,d=pl-l,P=u>d&&u>0?u:0,M=d>u&&d>0?d:0;if(i<=p){tr+=t;pm+=P;mm+=M;if(i<p)continue}else{tr=tr-tr/p+t;pm=pm-pm/p+P;mm=mm-mm/p+M}const a1=tr?100*pm/tr:0,b1=tr?100*mm/tr:0;pdi[i]=a1;mdi[i]=b1;const x=a1+b1?100*Math.abs(a1-b1)/(a1+b1):0;if(!Number.isFinite(a)){dx.push(x);if(dx.length===p)a=dx.reduce((q,w)=>q+w,0)/p}else a=(a*(p-1)+x)/p;ax[i]=a}return{adx:ax,pdi,mdi}}
-function mauNen(K,i){/* trả về [tên mẫu, nến đầu mẫu] hoặc null; nến cuối (i) đã được kiểm tra vol */
+function mauNen(K,i,all){/* trả về [tên mẫu, nến đầu mẫu] hoặc null; nến cuối (i) đã được kiểm tra vol */
 const E=1e-9,B=k=>Math.abs(k.close-k.open),G=k=>k.close>k.open,R=k=>k.close<k.open,rg=k=>Math.max(k.high-k.low,E),k=K[i],p=K[i-1],q=K[i-2],b=B(k);
 if(G(k)&&b>=.9*rg(k))return['Marubozu xanh',i];
 if(G(q)&&G(p)&&G(k)&&p.close>q.close&&k.close>p.close&&p.open>=q.open&&p.open<=q.close&&k.open>=p.open&&k.open<=p.close&&B(q)>=.5*rg(q)&&B(p)>=.5*rg(p)&&b>=.5*rg(k)&&[q,p,k].every(x=>x.high-x.close<=.3*B(x))&&K[i-3]&&R(K[i-3]))return['Ba chàng lính trắng',i-2];
 if(R(q)&&B(q)>=.5*rg(q)&&B(p)<=.35*B(q)&&Math.max(p.open,p.close)<=q.close+B(q)*.5&&G(k)&&k.close>=(q.open+q.close)/2)return['Sao mai',i-2];
 if(R(q)&&B(q)>=.5*rg(q)&&G(p)&&p.open>=q.close&&p.close<=q.open&&G(k)&&k.close>q.open)return['Ba nến trong tăng',i-2];
-if(G(k)&&R(p)&&k.open<=p.close*1.005&&k.close>=p.open&&b>B(p))return['Nhấn chìm tăng',i-1];
-if(G(k)&&R(p)&&B(p)>=.5*rg(p)&&k.open<p.close&&k.close>(p.open+p.close)/2&&k.close<p.open)return['Xuyên đâm',i-1];
-if(G(k)&&R(p)&&Math.abs(k.low-p.low)<=.003*p.low&&b>=.4*rg(k))return['Đáy nhíp',i-1];
+if(G(k)&&R(p)&&k.open<=p.close*1.005&&k.close>=p.open&&b>B(p)&&(all||(k.close>=p.high&&k.close-k.low>=.8*rg(k)-E)))return['Nhấn chìm tăng',i-1];
+if(all&&G(k)&&R(p)&&B(p)>=.5*rg(p)&&k.open<p.close&&k.close>(p.open+p.close)/2&&k.close<p.open)return['Xuyên đâm',i-1];
+if(all&&G(k)&&R(p)&&Math.abs(k.low-p.low)<=.003*p.low&&b>=.4*rg(k))return['Đáy nhíp',i-1];
 const du=Math.min(k.open,k.close)-k.low,tr=k.high-Math.max(k.open,k.close);
 if(G(k)&&k.close/k.low>=1.04-E&&b>=.1*rg(k)-E&&du>=2*b-E&&tr<=.5*b+E)return[du>=3*b-E?'Búa mạnh':'Búa',i];
 if(k.close/k.low>=1.04-E&&du>=2*b-E&&du>=.6*rg(k)-E&&Math.min(k.open,k.close)>=k.low+.6*rg(k)-E)return['Nến ghim đảo chiều',i];
 if(G(k)&&R(p)&&k.open>=p.open&&b>=.6*rg(k))return['Nến đẩy tăng',i-1];
-if(G(k)&&R(p)&&B(p)>=.5*rg(p)&&k.open>=p.close&&k.close<=p.open&&b<=.6*B(p)&&b>=.2*rg(k))return['Mẹ bồng con tăng',i-1];
-if(rg(k)/k.low>=.05-E&&tr>=2*b-E&&du<=.5*b+E&&b>=.1*rg(k)-E&&R(p))return['Búa ngược',i];
+if(all&&G(k)&&R(p)&&B(p)>=.5*rg(p)&&k.open>=p.close&&k.close<=p.open&&b<=.6*B(p)&&b>=.2*rg(k))return['Mẹ bồng con tăng',i-1];
+if(all&&rg(k)/k.low>=.05-E&&tr>=2*b-E&&du<=.5*b+E&&b>=.1*rg(k)-E&&R(p))return['Búa ngược',i];
 return null}
-function mauNenGiam(K,i){/* mẫu nến đảo chiều giảm = mẫu tăng soi gương qua giá nghịch đảo 1/giá */const N={'Marubozu xanh':'Marubozu đỏ','Ba chàng lính trắng':'Ba con quạ đen','Sao mai':'Sao hôm','Ba nến trong tăng':'Ba nến trong giảm','Nhấn chìm tăng':'Nhấn chìm giảm','Xuyên đâm':'Mây đen che phủ','Đáy nhíp':'Đỉnh nhíp','Búa':'Sao băng','Búa mạnh':'Sao băng mạnh','Nến ghim đảo chiều':'Nến ghim giảm','Nến đẩy tăng':'Nến đẩy giảm','Mẹ bồng con tăng':'Mẹ bồng con giảm','Búa ngược':'Người treo cổ'};const J=[];for(let j=Math.max(0,i-3);j<=i;j++)J[j]={open:1/K[j].open,close:1/K[j].close,high:1/K[j].low,low:1/K[j].high};const m=mauNen(J,i);return m?[N[m[0]]||m[0],m[1]]:null}
+function mauNenGiam(K,i){/* mẫu nến đảo chiều giảm = mẫu tăng soi gương qua giá nghịch đảo 1/giá */const N={'Marubozu xanh':'Marubozu đỏ','Ba chàng lính trắng':'Ba con quạ đen','Sao mai':'Sao hôm','Ba nến trong tăng':'Ba nến trong giảm','Nhấn chìm tăng':'Nhấn chìm giảm','Xuyên đâm':'Mây đen che phủ','Đáy nhíp':'Đỉnh nhíp','Búa':'Sao băng','Búa mạnh':'Sao băng mạnh','Nến ghim đảo chiều':'Nến ghim giảm','Nến đẩy tăng':'Nến đẩy giảm','Mẹ bồng con tăng':'Mẹ bồng con giảm','Búa ngược':'Người treo cổ'};const J=[];for(let j=Math.max(0,i-3);j<=i;j++)J[j]={open:1/K[j].open,close:1/K[j].close,high:1/K[j].low,low:1/K[j].high};const m=mauNen(J,i,1);return m?[N[m[0]]||m[0],m[1]]:null}
 function tlMap(K){/* nến đảo chiều giảm + Vol sau nhịp tăng mạnh (DE > 3% giá, chạm đỉnh 20 phiên) */const e=de(K),r=new Map(),vs=sma(K.map(k=>k.v),20);for(let i=25;i<K.length;i++){if(!(K[i].v>=1.5*vs[i-1]))continue;const m=mauNenGiam(K,i);if(!m)continue;const [t,a]=m,a0=Math.min(a,i-2);if(a0<21)continue;let hi=-Infinity,ph=-Infinity,dx=-Infinity;for(let j=a0;j<=i;j++){hi=Math.max(hi,K[j].high);if(Number.isFinite(e[j]))dx=Math.max(dx,e[j]/K[j].close)}for(let j=a0-20;j<a0;j++)ph=Math.max(ph,K[j].high);if(e[i]>0&&dx>.03&&hi>=ph*.99)r.set(i,{t,hi})}return r}
 function csChain(K,S,T){/* S: nến đảo chiều tăng + Vol; chỉ lấy cây ĐẦU TIÊN làm điểm tín hiệu, cây tiếp theo chỉ khi xu hướng đảo lại: thủng mốc bảo vệ hoặc có nến vàng (đảo chiều giảm) */let g=null;const st=new Set();for(let j=0;j<K.length;j++){if(g&&!g.br&&j>g.i&&(K[j].close<g.lo||(T&&T.has(j))))g.br=true;const x=S.get(j);if(x&&(!g||g.br)){g={i:j,lo:x.lo,t:x.t,br:false};st.add(j)}}return{g,st}}
 function de(k){const c=k.map(x=>x.close),f=sma(c,5),s=wma(c,45),d=c.map((_,i)=>f[i]-s[i]),w=wma(d.map(x=>Number.isFinite(x)?x:0),5);return d.map((x,i)=>Number.isFinite(x)&&i>=48?w[i]:NaN)}
