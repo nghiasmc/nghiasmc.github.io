@@ -15,7 +15,7 @@ const KF='nsmc_wlf',LN=['⭐ Hội tụ','⚓ Bắt đáy','🟣 Chân sóng SMC
 const DAU={'⚓ Bắt đáy':['✅','đã có nến đảo chiều'],'🚀 Siêu trend':['🆕','mới vào']};
 const VN=['Vốn hóa lớn','Vốn hóa vừa','Vốn hóa nhỏ'],gop=()=>{const g=localStorage.getItem('nsmc_gop');return ['','nganh','von'].includes(g)?g:'nganh'};
 const lok=()=>{const a=window.nsmcAccess;return !!(a&&a.user&&(a.admin||a.kh||a.ps||a.tr||a.nv))};
-let LOC=[],LT=0,LG=5,LM={},LN2=[];const rdL=()=>{const d=ls(KF,null)||{};LM=d.m||{};LN2=d.ng||[];LT=d.ng?d.t||0:0;LG=d.gt||5;LOC=LN.map(n=>{const l=(d.lists||[]).find(l=>l.n===n)||{s:[]};return{n,s:l.s,c:l.c||[],u:l.u||[]}})};rdL();
+let LOC=[],LT=0,LG=1,LM={},LN2=[];const rdL=()=>{const d=ls(KF,null)||{};LM=d.m||{};LN2=d.ng||[];LT=d.ng&&d.gt==1?d.t||0:0;LG=d.gt||1;LOC=LN.map(n=>{const l=(d.lists||[]).find(l=>l.n===n)||{s:[]};return{n,s:l.s,c:l.c||[],u:l.u||[]}})};rdL();
 const G=g=>g==='me'?MINE:g==='loc'?LOC:SMC,curL=()=>C.g==='loc'&&!lok()?{n:C.n,s:[],lock:1}:G(C.g).find(l=>l.n===C.n)||(()=>{const f=SMC[0]?['smc',SMC[0]]:MINE[0]?['me',MINE[0]]:null;if(f){C={g:f[0],n:f[1].n};return f[1]}return null})()||{n:'',s:[],none:1};
 const canEdit=()=>!curL().none&&C.g!=='loc'&&(C.g==='me'||adm());
 const st=document.createElement('style');st.textContent=`
