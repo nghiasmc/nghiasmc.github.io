@@ -323,7 +323,7 @@ const tag=(r,k)=>{const f=FL.find(x=>x[0]==k),o=r[k],a=o.ago?o.ago+' phiên trư
 const dD=(a,b)=>uu(b)-uu(a)||b.day.nen-a.day.nen||!!b.day.eo-!!a.day.eo||(b.rs??0)-(a.rs??0),dT=(a,b)=>a.trend.yeu-b.trend.yeu||(b.rs??0)-(a.rs??0);
 const KS=['day','smc','xanh','trend','tien','manh'];
 /* ghi mã của từng bộ lọc cho Watchlist (wl.js) trên Chart KT; quét xong là cập nhật; luôn lấy mã GTGD TB20 từ 5 tỷ */
-let tQ=0;const ghiWl=()=>{if(!tQ||!R.length)return;const b=R.filter(r=>r.gt>=5),st=r=>r.smc&&r.smc.mau.startsWith(NC)?1:0;try{localStorage.setItem('nsmc_wlf',JSON.stringify({t:tQ,gt:5,m:Object.fromEntries(b.map(r=>[r.s,[r.ng,VHN.indexOf(vhn(r))]])),lists:FL.map(([k,n])=>({n,c:b.filter(r=>k=='day'?r.day&&r.day.nen:k=='trend'?r.trend&&r.trend.ago<5:0).map(r=>r.s),u:k=='day'?b.filter(r=>r.day&&uu(r)).map(r=>r.s):[],s:b.filter(r=>k=='hoi'?r.sc>=2:dat(r,k)).sort((x,y)=>(k=='day'?dD(x,y):k=='trend'?dT(x,y):k=='smc'?st(y)-st(x):0)||y.sc-x.sc||(y.rs??0)-(x.rs??0)).map(r=>r.s)}))}))}catch(e){}};
+let tQ=0;const ghiWl=()=>{if(!tQ||!R.length)return;const b=R.filter(r=>r.gt>=5),st=r=>r.smc&&r.smc.mau.startsWith(NC)?1:0;try{localStorage.setItem('nsmc_wlf',JSON.stringify({t:tQ,gt:5,ng:NG.map(x=>x[0]),m:Object.fromEntries(b.map(r=>[r.s,[r.ng,VHN.indexOf(vhn(r))]])),lists:FL.map(([k,n])=>({n,c:b.filter(r=>k=='day'?r.day&&r.day.nen:k=='trend'?r.trend&&r.trend.ago<5:0).map(r=>r.s),u:k=='day'?b.filter(r=>r.day&&uu(r)).map(r=>r.s):[],s:b.filter(r=>k=='hoi'?r.sc>=2:dat(r,k)).sort((x,y)=>(k=='day'?dD(x,y):k=='trend'?dT(x,y):k=='smc'?st(y)-st(x):0)||y.sc-x.sc||(y.rs??0)-(x.rs??0)).map(r=>r.s)}))}))}catch(e){}};
 /* hai ô chọn: số trong ngoặc là số mã đạt bộ lọc đang mở */
 const dN=r=>sel=='hoi'?r.sc>=2:dat(r,sel);
 function chon(){const b=R.filter(r=>r.gt>=gtMin&&dN(r)),o=(v,t,n,c)=>'<option value="'+v+'"'+(v==c?' selected':'')+'>'+t+(R.length?' ('+n+')':'')+'</option>';
@@ -335,8 +335,8 @@ document.querySelectorAll('#lf button').forEach(b=>b.classList.toggle('on',b.dat
 let L=sel=='hoi'?base.filter(r=>r.sc>=2):base.filter(r=>dat(r,sel));L.sort((a,b)=>{const x=a[sk],y=b[sk];return (sel=='day'&&sk=='sc'?dD(a,b)*sd*-1:sel=='trend'&&sk=='sc'?dT(a,b)*sd*-1:sel=='smc'&&sk=='sc'?b.smc.mau.startsWith(NC)-a.smc.mau.startsWith(NC):0)||(typeof x=='string'?x.localeCompare(y):(x??-1e9)-(y??-1e9))*sd||b.sc-a.sc||(b.rs??0)-(a.rs??0)});
 const f=FL.find(x=>x[0]==sel),m=f[3];
 const dong=r=>'<tr'+(sel=='day'&&r.day.nen?' class="cnen"':'')+'><td><a class="m" href="chart.html?s='+r.s+(m&&m!='smc'?'&m='+m:'')+'">'+r.s+'</a>'+(gop=='nganh'&&!(sel=='day'&&uu(r))?'':'<span class="ngs">'+r.ng+'</span>')+'</td><td class="n">'+f2(r.c)+'</td><td class="n '+(r.pct>0?'up':r.pct<0?'dn':'')+'">'+(r.pct>0?'+':'')+f1(r.pct)+'%</td><td class="n hm">'+f1(r.vx)+'</td><td class="n hm">'+f1(r.gt)+'</td><td class="n hm">'+(r.cap?r.cap.toLocaleString('vi-VN'):'')+'</td><td class="n '+(r.rs>0?'up':'dn')+'">'+(r.rs==null?'':(r.rs>0?'+':'')+f1(r.rs)+'%')+'</td><td>'+KS.filter(k=>r[k]).map(k=>tag(r,k)).join('')+'</td></tr>';
-/* chia nhóm: giữ thứ tự xếp hạng, nhóm nào có mã đứng cao nhất thì lên trước (vốn hóa: lớn đến nhỏ) */
-const nhom=()=>{if(!gop)return L.map(dong).join('');const G=new Map(),UT='🟣 Ưu tiên xem trước: đạt mẫu Chân sóng trong phiên này',k=r=>sel=='day'&&uu(r)?UT:gop=='von'?vhn(r)[1]+' ('+vhn(r)[2]+')':r.ng;G.set(UT,[]);if(gop=='von')VHN.forEach(v=>G.set(v[1]+' ('+v[2]+')',[]));for(const r of L){if(!G.has(k(r)))G.set(k(r),[]);G.get(k(r)).push(r)}const tb=(a,f)=>{const x=a.map(f).filter(v=>v!=null);return x.length?x.reduce((p,q)=>p+q,0)/x.length:0},pt=x=>'<b class="'+(x>0?'up':x<0?'dn':'')+'">'+(x>0?'+':'')+f1(x)+'%</b>';
+/* chia nhóm: ngành theo thứ tự NG (Ngân hàng, Chứng khoán luôn đứng đầu, anh chốt 27/12), vốn hóa từ lớn đến nhỏ; trong nhóm giữ thứ tự xếp hạng */
+const nhom=()=>{if(!gop)return L.map(dong).join('');const G=new Map(),UT='🟣 Ưu tiên xem trước: đạt mẫu Chân sóng trong phiên này',k=r=>sel=='day'&&uu(r)?UT:gop=='von'?vhn(r)[1]+' ('+vhn(r)[2]+')':r.ng;G.set(UT,[]);if(gop=='von')VHN.forEach(v=>G.set(v[1]+' ('+v[2]+')',[]));else NG.forEach(v=>G.set(v[0],[]));for(const r of L){if(!G.has(k(r)))G.set(k(r),[]);G.get(k(r)).push(r)}const tb=(a,f)=>{const x=a.map(f).filter(v=>v!=null);return x.length?x.reduce((p,q)=>p+q,0)/x.length:0},pt=x=>'<b class="'+(x>0?'up':x<0?'dn':'')+'">'+(x>0?'+':'')+f1(x)+'%</b>';
 return[...G].filter(x=>x[1].length).map(([n,a])=>'<tr class="nhom'+(n==UT?' uut':'')+'"><td colspan="8"><div><b>'+n+'</b> · '+a.length+' mã · hôm nay TB '+pt(tb(a,r=>r.pct))+' · so VNINDEX 20 phiên TB '+pt(tb(a,r=>r.rs))+'</div></td></tr>'+a.map(dong).join('')).join('')};
 $('ltb').innerHTML=L.length?nhom():'<tr><td colspan="8" style="padding:16px;color:#5d606b">'+(R.length?(fV||fN?'Không có mã nào khớp vốn hóa và ngành đang chọn.':'Hôm nay chưa có mã nào đạt bộ lọc này.'):'Đang quét…')+'</td></tr>'}
 $('lf').innerHTML=FL.map(f=>'<button type="button" data-f="'+f[0]+'"><span>'+f[1]+'<small>'+f[2]+'</small></span><b>…</b></button>').join('');
@@ -369,6 +369,6 @@ gate(window.nsmcAccess);document.addEventListener('nsmc-access',e=>gate(e.detail
 <div class="warn">Nội dung trên trang là góc nhìn cá nhân phục vụ mục đích chia sẻ kiến thức, không phải khuyến nghị đầu tư. Nhà đầu tư tự chịu trách nhiệm với quyết định của mình.</div>
 <div>© 2026 Nghĩa SMC Invest</div>
 </div></footer>
-<script src="wl.js?v=13"></script>
+<script src="wl.js?v=14"></script>
 <script type="module" src="acc.js"></script>
 </body></html>

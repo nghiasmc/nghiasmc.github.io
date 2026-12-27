@@ -13,7 +13,7 @@ const KF='nsmc_wlf',LN=['⭐ Hội tụ','⚓ Bắt đáy','🟣 Chân sóng SMC
 const DAU={'⚓ Bắt đáy':['✅','đã có nến đảo chiều'],'🚀 Siêu trend':['🆕','mới vào']};
 const VN=['Vốn hóa lớn','Vốn hóa vừa','Vốn hóa nhỏ'],gop=()=>{const g=localStorage.getItem('nsmc_gop');return ['','nganh','von'].includes(g)?g:'nganh'};
 const lok=()=>{const a=window.nsmcAccess;return !!(a&&a.user&&(a.admin||a.kh||a.ps||a.tr||a.nv))};
-let LOC=[],LT=0,LG=5,LM={};const rdL=()=>{const d=ls(KF,null)||{};LM=d.m||{};LT=d.m?d.t||0:0;LG=d.gt||5;LOC=LN.map(n=>{const l=(d.lists||[]).find(l=>l.n===n)||{s:[]};return{n,s:l.s,c:l.c||[],u:l.u||[]}})};rdL();
+let LOC=[],LT=0,LG=5,LM={},LN2=[];const rdL=()=>{const d=ls(KF,null)||{};LM=d.m||{};LN2=d.ng||[];LT=d.ng?d.t||0:0;LG=d.gt||5;LOC=LN.map(n=>{const l=(d.lists||[]).find(l=>l.n===n)||{s:[]};return{n,s:l.s,c:l.c||[],u:l.u||[]}})};rdL();
 const G=g=>g==='me'?MINE:g==='loc'?LOC:SMC,curL=()=>C.g==='loc'&&!lok()?{n:C.n,s:[],lock:1}:G(C.g).find(l=>l.n===C.n)||(()=>{const f=SMC[0]?['smc',SMC[0]]:MINE[0]?['me',MINE[0]]:null;if(f){C={g:f[0],n:f[1].n};return f[1]}return null})()||{n:'',s:[],none:1};
 const canEdit=()=>!curL().none&&C.g!=='loc'&&(C.g==='me'||adm());
 const st=document.createElement('style');st.textContent=`
@@ -75,8 +75,8 @@ function draw(){const L=curL();$('wln').textContent=L.none?'Tạo watchlist':L.n
   return `<div class="wlr${s===c?' on':''}${L.n==='⚓ Bắt đáy'&&L.c&&L.c.includes(s)?' nen':''}" data-s="${esc(s)}">${ed?'<span class="dg" title="Kéo để đổi thứ tự">⠿</span>':'<span class="nd"></span>'}<b>${esc(s)}${L.u&&L.u.includes(s)?' <span title="Đạt mẫu Chân sóng trong phiên này">🟣</span>':''}${L.c&&L.c.includes(s)?' <span title="'+(DAU[L.n]||[])[1]+'">'+(DAU[L.n]||[''])[0]+'</span>':''}</b><span class="p">${fmt(q.p,2)}</span><small style="grid-column:2">${esc(names[s]||NM[s]||'')}</small><span class="c ${d}">${q.ch==null?'':(q.ch>0?'+':'')+fmt(q.ch,2)+' / '+(q.ch>0?'+':'')+fmt(q.pc,2)+'%'}</span>${ed?`<button type="button" class="x" data-r="${esc(s)}" title="Bỏ mã khỏi danh sách">✕ bỏ</button>`:''}</div>`};
  $('wlg').hidden=C.g!=='loc'||!!L.lock;const g=gop();$('wlg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.gop===g));
  if(C.g!=='loc'||!g){ll.innerHTML=L.s.map(dong).join('');return}
- /* chia nhóm giống trang Lọc cổ phiếu: nhóm ưu tiên trên cùng, ngành theo mã đứng cao nhất, vốn hóa từ lớn đến nhỏ */
- const UT='🟣 Ưu tiên xem trước',M=new Map([[UT,[]]]);if(g==='von')VN.forEach(v=>M.set(v,[]));
+ /* chia nhóm giống trang Lọc cổ phiếu: nhóm ưu tiên trên cùng, ngành theo thứ tự cố định (Ngân hàng, Chứng khoán đứng đầu), vốn hóa từ lớn đến nhỏ */
+ const UT='🟣 Ưu tiên xem trước',M=new Map([[UT,[]]]);(g==='von'?VN:LN2).forEach(v=>M.set(v,[]));
  for(const s of L.s){const m=LM[s]||['Khác',2],k=L.u&&L.u.includes(s)?UT:g==='von'?VN[m[1]]:m[0];if(!M.has(k))M.set(k,[]);M.get(k).push(s)}
  ll.innerHTML=[...M].filter(x=>x[1].length).map(([n,a])=>{const p=a.map(s=>Q[s]&&Q[s].pc).filter(v=>v!=null),t=p.length?p.reduce((x,y)=>x+y,0)/p.length:null;return `<div class="wlgr${n===UT?' ut':''}"><b>${n}</b><span>${a.length} mã${t==null?'':` · TB <i class="${t>0?'up':t<0?'dn':'eq'}">${t>0?'+':''}${fmt(t,1)}%</i>`}</span></div>`+a.map(dong).join('')}).join('')}
 let svT=0;function save(){if(C.g==='me'){lw(KM,MINE);stat('Đã lưu trên máy này ✓');return}
