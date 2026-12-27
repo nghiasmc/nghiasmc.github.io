@@ -34,7 +34,7 @@ const st=document.createElement('style');st.textContent=`
 .wlst{font:12px Inter,system-ui,sans-serif;color:#787b86;padding:0 10px 4px;min-height:4px}
 .wll{flex:1;overflow:auto;border-top:1px solid #e0e3eb}
 .wlr{display:grid;grid-template-columns:auto 1fr auto;gap:1px 6px;padding:8px 10px;border-bottom:1px solid #f0f3fa;border-left:3px solid transparent;cursor:pointer;position:relative}
-.wlr:hover{background:#f5f7fa}.wlr.on{background:#e8eefc;border-left-color:#2962ff}
+.wlr:hover{background:#f5f7fa}.wlr.nen{background:#ecfdf3;border-left-color:#16a34a}.wlr.on{background:#e8eefc;border-left-color:#2962ff}
 .wlr b{font:700 14px Inter,system-ui,sans-serif;color:#131722}.wlr .p{font:600 14px Inter,system-ui,sans-serif;color:#131722;text-align:right}
 .wlr small{font:12px Inter,system-ui,sans-serif;color:#787b86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wlr .c{font-size:12.5px;text-align:right;white-space:nowrap}
 .wlr .up{color:#089981}.wlr .dn{color:#f23645}.wlr .eq{color:#d4a20a}
@@ -69,7 +69,7 @@ function draw(){const L=curL();$('wln').textContent=L.none?'Tạo watchlist':L.n
  if(L.none){ll.innerHTML='<div class="wle">Chưa có danh sách nào. Bấm ô <b>Tạo watchlist ▾</b> ở trên, chọn <b>+ Tạo danh sách của tôi</b>, đặt tên rồi thêm mã.</div>';return}
  if(!L.s.length){ll.innerHTML=`<div class="wle">${ed?'Danh sách trống. Gõ mã vào ô trên rồi bấm "+ Thêm".':'Danh sách này đang được cập nhật.'}</div>`;return}
  ll.innerHTML=L.s.map(s=>{const q=Q[s]||{},d=q.ch==null?'':q.ch>0?'up':q.ch<0?'dn':'eq';
-  return `<div class="wlr${s===c?' on':''}" data-s="${esc(s)}">${ed?'<span class="dg" title="Kéo để đổi thứ tự">⠿</span>':'<span class="nd"></span>'}<b>${esc(s)}${L.c&&L.c.includes(s)?' <span title="'+(DAU[L.n]||[])[1]+'">'+(DAU[L.n]||[''])[0]+'</span>':''}</b><span class="p">${fmt(q.p,2)}</span><small style="grid-column:2">${esc(names[s]||NM[s]||'')}</small><span class="c ${d}">${q.ch==null?'':(q.ch>0?'+':'')+fmt(q.ch,2)+' / '+(q.ch>0?'+':'')+fmt(q.pc,2)+'%'}</span>${ed?`<button type="button" class="x" data-r="${esc(s)}" title="Bỏ mã khỏi danh sách">✕ bỏ</button>`:''}</div>`}).join('')}
+  return `<div class="wlr${s===c?' on':''}${L.n==='⚓ Bắt đáy'&&L.c&&L.c.includes(s)?' nen':''}" data-s="${esc(s)}">${ed?'<span class="dg" title="Kéo để đổi thứ tự">⠿</span>':'<span class="nd"></span>'}<b>${esc(s)}${L.c&&L.c.includes(s)?' <span title="'+(DAU[L.n]||[])[1]+'">'+(DAU[L.n]||[''])[0]+'</span>':''}</b><span class="p">${fmt(q.p,2)}</span><small style="grid-column:2">${esc(names[s]||NM[s]||'')}</small><span class="c ${d}">${q.ch==null?'':(q.ch>0?'+':'')+fmt(q.ch,2)+' / '+(q.ch>0?'+':'')+fmt(q.pc,2)+'%'}</span>${ed?`<button type="button" class="x" data-r="${esc(s)}" title="Bỏ mã khỏi danh sách">✕ bỏ</button>`:''}</div>`}).join('')}
 let svT=0;function save(){if(C.g==='me'){lw(KM,MINE);stat('Đã lưu trên máy này ✓');return}
  if(!adm())return;lw('nsmc_wls_smc',SMC);if(!window.nsmcPub){stat('Đã lưu trên máy này ✓');return}clearTimeout(svT);stat('Đang lưu...');svT=setTimeout(async()=>{try{await window.nsmcPub.set({lists:SMC.map(l=>({n:l.n,s:l.s})),at:Date.now()});stat('Đã lưu cho mọi khách ✓')}catch(e){stat('Đã lưu trên máy này ✓ (chưa đồng bộ cho khách)')}},400)}
 async function quote(s){try{const to=Math.floor(Date.now()/1000)+86400,r=await fetch(`https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=${encodeURIComponent(s)}&from=${to-86400*20}&to=${to}`),j=await r.json();const c=j.c||[];if(c.length){const p=c[c.length-1],b=c.length>1?c[c.length-2]:p;Q[s]={p,ch:p-b,pc:b?(p-b)/b*100:0}}}catch(e){}}
