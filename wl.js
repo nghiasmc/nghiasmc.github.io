@@ -77,7 +77,7 @@ function draw(){const L=curL();$('wln').textContent=L.none?'Tạo watchlist':L.n
  if(C.g!=='loc'||!g){ll.innerHTML=L.s.map(dong).join('');return}
  /* chia nhóm giống trang Lọc cổ phiếu: nhóm ưu tiên trên cùng, ngành theo thứ tự cố định (Ngân hàng, Chứng khoán đứng đầu), vốn hóa từ lớn đến nhỏ */
  const UT='🟣 Ưu tiên xem trước',M=new Map([[UT,[]]]);(g==='von'?VN:LN2).forEach(v=>M.set(v,[]));
- for(const s of L.s){const m=LM[s]||['Khác',2],k=L.u&&L.u.includes(s)?UT:g==='von'?VN[m[1]]:m[0];if(!M.has(k))M.set(k,[]);M.get(k).push(s)}
+ for(const s of L.s){const m=LM[s]||['Khác',2],k=g==='von'?VN[m[1]]:m[0];if(L.u&&L.u.includes(s))M.get(UT).push(s);if(!M.has(k))M.set(k,[]);M.get(k).push(s)}
  ll.innerHTML=[...M].filter(x=>x[1].length).map(([n,a])=>{const p=a.map(s=>Q[s]&&Q[s].pc).filter(v=>v!=null),t=p.length?p.reduce((x,y)=>x+y,0)/p.length:null;return `<div class="wlgr${n===UT?' ut':''}"><b>${n}</b><span>${a.length} mã${t==null?'':` · TB <i class="${t>0?'up':t<0?'dn':'eq'}">${t>0?'+':''}${fmt(t,1)}%</i>`}</span></div>`+a.map(dong).join('')}).join('')}
 let svT=0;function save(){if(C.g==='me'){lw(KM,MINE);stat('Đã lưu trên máy này ✓');return}
  if(!adm())return;lw('nsmc_wls_smc',SMC);if(!window.nsmcPub){stat('Đã lưu trên máy này ✓');return}clearTimeout(svT);stat('Đang lưu...');svT=setTimeout(async()=>{try{await window.nsmcPub.set({lists:SMC.map(l=>({n:l.n,s:l.s})),at:Date.now()});stat('Đã lưu cho mọi khách ✓')}catch(e){stat('Đã lưu trên máy này ✓ (chưa đồng bộ cho khách)')}},400)}
