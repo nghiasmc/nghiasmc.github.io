@@ -201,6 +201,7 @@ const du=Math.min(k.open,k.close)-k.low,tr=k.high-Math.max(k.open,k.close);
 if(G(k)&&k.close/k.low>=1.04-E&&b>=.1*rg(k)-E&&du>=2*b-E&&tr<=.5*b+E)return[du>=3*b-E?'Búa mạnh':'Búa',i];
 if(k.close/k.low>=1.04-E&&du>=2*b-E&&du>=.6*rg(k)-E&&Math.min(k.open,k.close)>=k.low+.6*rg(k)-E)return['Nến ghim đảo chiều',i];
 if(G(k)&&R(p)&&k.open>=p.open&&b>=.6*rg(k))return['Nến đẩy tăng',i-1];
+if(!all&&G(k)&&R(p)&&B(p)>=.5*rg(p)&&B(p)>=.015*p.close&&Math.abs(k.low-p.low)<=.004*p.low&&b>=.5*B(p))return['Đáy nhíp',i-1];
 if(all&&G(k)&&R(p)&&B(p)>=.5*rg(p)&&k.open>=p.close&&k.close<=p.open&&b<=.6*B(p)&&b>=.2*rg(k))return['Mẹ bồng con tăng',i-1];
 if(all&&rg(k)/k.low>=.05-E&&tr>=2*b-E&&du<=.5*b+E&&b>=.1*rg(k)-E&&R(p))return['Búa ngược',i];
 return null}
