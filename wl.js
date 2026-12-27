@@ -9,7 +9,7 @@ let MINE=ls(KM,null);if(!MINE){MINE=JSON.parse(JSON.stringify(DEF));lw(KM,MINE)}
 let C=ls(KC,{g:'smc',n:''});const Q={},names={};
 const adm=()=>!!(window.nsmcAccess&&window.nsmcAccess.admin);
 /* Danh sách theo bộ lọc: loc.html quét và ghi vào nsmc_wlf, ở đây chỉ đọc. Chỉ Khách hàng, KH PS, Full 15 ngày, Nhân viên và quản trị */
-const KF='nsmc_wlf',LN=['⭐ Hội tụ','🟣 Chân sóng SMC','🟢 Xanh Hồng chuyển Xanh','📈 Đánh trend vào sóng','💧 Dòng tiền vào','💪 Mạnh hơn VNINDEX'];
+const KF='nsmc_wlf',LN=['⭐ Hội tụ','⚓ Bắt đáy','🟣 Chân sóng SMC','🟢 Xanh Hồng chuyển Xanh','📈 Đánh trend vào sóng','💧 Dòng tiền vào','💪 Mạnh hơn VNINDEX'];
 const lok=()=>{const a=window.nsmcAccess;return !!(a&&a.user&&(a.admin||a.kh||a.ps||a.tr||a.nv))};
 let LOC=[],LT=0,LG=5;const rdL=()=>{const d=ls(KF,null)||{};LT=d.t||0;LG=d.gt||5;LOC=LN.map(n=>{const l=(d.lists||[]).find(l=>l.n===n)||{s:[]};return{n,s:l.s,c:l.c||[]}})};rdL();
 const G=g=>g==='me'?MINE:g==='loc'?LOC:SMC,curL=()=>C.g==='loc'&&!lok()?{n:C.n,s:[],lock:1}:G(C.g).find(l=>l.n===C.n)||(()=>{const f=SMC[0]?['smc',SMC[0]]:MINE[0]?['me',MINE[0]]:null;if(f){C={g:f[0],n:f[1].n};return f[1]}return null})()||{n:'',s:[],none:1};
