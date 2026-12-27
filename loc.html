@@ -134,7 +134,7 @@ table.lt{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
 .bd{display:inline-block;border-radius:999px;padding:1px 8px;margin:1px 3px 1px 0;font-size:12px;font-weight:600;border:1px solid}
 .b-smc{color:#7e22ce;border-color:#e9d5ff;background:#faf5ff}.b-xanh{color:#15803d;border-color:#bbf7d0;background:#f0fdf4}.b-trend{color:#0369a1;border-color:#bae6fd;background:#f0f9ff}.b-lr{color:#b45309;border-color:#fde68a;background:#fffbeb}.b-tien{color:#be123c;border-color:#fecdd3;background:#fff1f2}.b-manh{color:#334155;border-color:#cbd5e1;background:#f8fafc}
 .lgate{display:none;border:1px dashed #86efac;background:#f0fdf4;border-radius:12px;padding:18px;text-align:center;margin:0 0 12px}
-.guestl .lgate{display:block}.guestl .ltw{filter:blur(5px);pointer-events:none;user-select:none;max-height:260px;overflow:hidden}
+.guestl .lgate{display:block}.guestl .ltw,.guestl .lbar,.guestl #bang,.guestl #loc .lnote,.guestl .lf b{display:none}.guestl .lf button{pointer-events:none;opacity:.75}
 .bt{margin-top:30px}.bt h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 4px}
 .bctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .bctl select,.bctl input{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 13.5px "Be Vietnam Pro",system-ui,sans-serif;background:#fff}
@@ -145,7 +145,6 @@ table.lt{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
 .st.x{background:#dcfce7;color:#15803d}.st.h{background:#ffe4e6;color:#be123c}.st.nx{background:#16a34a;color:#fff}.st.nh{background:#e11d48;color:#fff}.st.cg{background:#111;color:#fff}.bd.b-cung{background:#111;color:#fff;border-color:#111}
 .yk{font-size:11.5px;color:#b45309;font-weight:600;margin-left:4px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%}
-.guestl .bt .ltw{filter:blur(5px);pointer-events:none;user-select:none;max-height:300px;overflow:hidden}
 .lhow{margin-top:26px;display:grid;gap:10px}.lhow div{border-left:4px solid var(--line);padding:4px 12px}.lhow b{display:block}
 .lnote{font-size:13px;color:var(--mut);margin-top:14px}
 @media(max-width:700px){.lt td,.lt th{padding:6px 7px}.hm{display:none}.lf{grid-template-columns:1fr 1fr;gap:8px}.lf button{padding:8px 10px;font-size:14px}.lf button small{display:none}}
@@ -155,7 +154,7 @@ table.lt{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
 <p class="sub">Quét <span id="lnum"></span> mã bằng chính các hệ thống trên Chart KT, khung ngày (D1). Bấm vào một bộ lọc để xem các mã đang đạt, bấm vào mã để mở chart.</p>
 <div class="lf" id="lf"></div>
 <div class="lbar"><span id="lst">Đang tải dữ liệu…</span><div class="lpg"><i id="lpg"></i></div><button type="button" id="lre">↻ Quét lại</button><span class="lgt" id="lgt" role="group" aria-label="Giá trị giao dịch trung bình 20 phiên"><span>GTGD TB 20 phiên từ</span><button type="button" data-g="5">5 tỷ</button><button type="button" data-g="2">2 tỷ</button><button type="button" data-g="1">1 tỷ</button></span></div>
-<div class="lgate"><b>Danh sách mã dành cho tài khoản thành viên</b><br>Tạo tài khoản miễn phí để xem đầy đủ các mã đạt bộ lọc. <br><button type="button" class="btn p" style="margin-top:10px" onclick="window.nsmcLogin&&nsmcLogin()">Đăng nhập / Tạo tài khoản</button></div>
+<div class="lgate"><b>🔒 Bộ lọc dành cho Khách hàng, Khách hàng PS và tài khoản Full 15 ngày</b><br><span id="lgt1">Đang kiểm tra tài khoản…</span><br><button type="button" class="btn p" id="lgin" style="margin-top:10px" hidden onclick="window.nsmcLogin&&nsmcLogin()">Đăng nhập / Tạo tài khoản</button> <a class="btn" id="lgza" style="margin-top:10px" hidden href="https://zalo.me/0385463679" target="_blank" rel="noopener">💬 Nhắn Zalo 0385 463 679</a></div>
 <div class="ltw"><table class="lt"><thead><tr><th data-k="s">Mã</th><th class="n" data-k="c">Giá</th><th class="n" data-k="pct">%</th><th class="n hm" data-k="vx">Vol / TB20</th><th class="n hm" data-k="gt">GTGD TB20 (tỷ)</th><th class="n" data-k="rs">So VNINDEX 20 phiên</th><th data-k="sc">Tín hiệu đạt</th></tr></thead><tbody id="ltb"></tbody></table></div>
 <p class="lnote">Kết quả tính lại mỗi lần mở trang từ dữ liệu giá trong phiên, nến hôm nay chưa đóng cửa nên tín hiệu có thể đổi đến hết phiên. Góc nhìn cá nhân, không phải khuyến nghị.</p>
 <section class="bt" id="bang" style="padding:0;border:0;background:none"><h2>📋 Bảng tín hiệu theo hệ thống</h2>
@@ -290,9 +289,10 @@ $('btb').innerHTML=L.length?L.map(r=>{const nw=r.tp<=2;let cl=r.z==1?(nw?'nx':'x
 document.querySelector('.bctl').onclick=e=>{const b=e.target.closest('.bch');if(!b)return;bsel=b.dataset.b;document.querySelectorAll('.bch').forEach(x=>x.classList.toggle('on',x==b));bview()};
 $('bsys').onchange=bview;$('bq').oninput=bview;
 document.querySelector('#bang thead').onclick=e=>{const k=e.target.dataset.b;if(!k)return;bd=bk==k?-bd:(k=='s'||k=='tp'?1:-1);bk=k;bview()};
-$('lre').onclick=()=>scan(true);
-const gate=a=>document.body.classList.toggle('guestl',!(a&&a.user&&(a.full||a.admin)));gate(window.nsmcAccess);document.addEventListener('nsmc-access',e=>gate(e.detail));
-scan(false)})();
+$('lre').onclick=()=>{if(mo)scan(true)};
+/* Chỉ quản trị, Khách hàng, Khách hàng PS và Full 15 ngày còn hạn được dùng bộ lọc; nhóm khác không quét, không hiện mã */
+let mo=null;const gate=a=>{const ok=!!(a&&a.user&&(a.admin||a.kh||a.ps||a.tr));document.body.classList.toggle('guestl',!ok);if(!ok){$('lgt1').textContent=!a?'Đang kiểm tra tài khoản…':!a.user?'Đăng nhập nếu anh/chị đã có tài khoản thuộc các nhóm trên, hoặc nhắn Zalo để được hỗ trợ.':a.expired?'Tài khoản đã hết hạn. Nhắn Zalo để mở tiếp.':'Tài khoản của anh/chị chưa thuộc các nhóm trên. Nhắn Zalo để được hỗ trợ.';$('lgin').hidden=!a||!!a.user;$('lgza').hidden=!a;if(mo){R=[];view()}for(let i=localStorage.length;i--;){const k=localStorage.key(i);if(/^nsmc_loc\d/.test(k))localStorage.removeItem(k)}}else if(!mo)scan(false);mo=ok};
+gate(window.nsmcAccess);document.addEventListener('nsmc-access',e=>gate(e.detail));setTimeout(()=>{if(!window.nsmcAccess)gate({})},8000)})();
 </script>
 <footer><div class="w">
 <style>.ctc a{white-space:nowrap}.ctr{display:flex;gap:0;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--g);border-radius:12px}.ctr>.ctc{flex:1;border:0;background:none;border-radius:0}.uhs{display:flex;gap:12px;align-items:center;background:none;border:0;border-left:1px dashed var(--line);padding:6px 16px;margin:8px 0;color:var(--ink);max-width:440px}.uhs img{width:84px;height:84px;flex:none;border-radius:6px}.uhs>div{display:grid;gap:1px;font-size:13px}.uhs b{font-size:14px}.uhs span{color:var(--mut)}.uhs a{color:var(--g);font-weight:700}.uhs small{color:#6b7280;font-size:11.5px}@media(max-width:700px){.ctr{flex-direction:column;align-items:stretch}.uhs{max-width:none;border-left:0;border-top:1px dashed var(--line);margin:0 12px 10px;padding:10px 4px 0}}</style><div class="ctr"><div class="ctc"><b>📞 Liên hệ quản lý hệ thống</b><span>Nghĩa SMC Invest · Zalo / Điện thoại: <a href="https://zalo.me/0385463679" target="_blank" rel="noopener">0385 463 679</a></span><span>🎁 Dùng thử miễn phí 15 ngày. Hết hạn, nhắn Zalo để mở tiếp.</span></div><div class="uhs"><img src="ung-ho-qr.png" alt="QR ủng hộ Nghĩa SMC Invest" loading="lazy" width="84" height="84"><div><b>☕ Ủng hộ duy trì hệ thống</b><span>Tuỳ tâm, không bắt buộc</span><span>ACB <a>43264587</a> · TRINH CHI NGHIA</span><small>Nội dung: UNGHO + SĐT. Không kèm quyền lợi, không phải phí dịch vụ.</small></div></div></div>
