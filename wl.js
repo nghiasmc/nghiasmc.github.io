@@ -9,9 +9,9 @@ let MINE=ls(KM,null);if(!MINE){MINE=JSON.parse(JSON.stringify(DEF));lw(KM,MINE)}
 let C=ls(KC,{g:'smc',n:''});const Q={},names={};
 const adm=()=>!!(window.nsmcAccess&&window.nsmcAccess.admin);
 /* Danh sách theo bộ lọc: loc.html quét và ghi vào nsmc_wlf, ở đây chỉ đọc. Chỉ Khách hàng, KH PS, Full 15 ngày, Nhân viên và quản trị */
-const KF='nsmc_wlf',LN=['⭐ Hội tụ','🟣 Chân sóng SMC','🟢 Xanh Hồng chuyển Xanh','📈 Đánh trend vào sóng','💧 Dòng tiền vào','⚫ Cao trào cung','💪 Mạnh hơn VNINDEX'];
+const KF='nsmc_wlf',LN=['⭐ Hội tụ','🟣 Chân sóng SMC','🟢 Xanh Hồng chuyển Xanh','📈 Đánh trend vào sóng','💧 Dòng tiền vào','💪 Mạnh hơn VNINDEX'];
 const lok=()=>{const a=window.nsmcAccess;return !!(a&&a.user&&(a.admin||a.kh||a.ps||a.tr||a.nv))};
-let LOC=[],LT=0,LG=5;const rdL=()=>{const d=ls(KF,null)||{};LT=d.t||0;LG=d.gt||5;LOC=LN.map(n=>({n,s:((d.lists||[]).find(l=>l.n===n)||{s:[]}).s}))};rdL();
+let LOC=[],LT=0,LG=5;const rdL=()=>{const d=ls(KF,null)||{};LT=d.t||0;LG=d.gt||5;LOC=LN.map(n=>{const l=(d.lists||[]).find(l=>l.n===n)||{s:[]};return{n,s:l.s,c:l.c||[]}})};rdL();
 const G=g=>g==='me'?MINE:g==='loc'?LOC:SMC,curL=()=>C.g==='loc'&&!lok()?{n:C.n,s:[],lock:1}:G(C.g).find(l=>l.n===C.n)||(()=>{const f=SMC[0]?['smc',SMC[0]]:MINE[0]?['me',MINE[0]]:null;if(f){C={g:f[0],n:f[1].n};return f[1]}return null})()||{n:'',s:[],none:1};
 const canEdit=()=>!curL().none&&C.g!=='loc'&&(C.g==='me'||adm());
 const st=document.createElement('style');st.textContent=`
@@ -64,11 +64,11 @@ function menu(){const it=(g,l)=>`<button type="button" data-g="${g}" data-n="${e
 function draw(){const L=curL();$('wln').textContent=L.none?'Tạo watchlist':L.n;$('wla').hidden=!canEdit();
  const c=cur(),ll=$('wll'),ed=canEdit();
  if(L.lock){stat('');ll.innerHTML='<div class="wle">'+(window.nsmcAccess?'🔒 Danh sách theo bộ lọc dành cho Khách hàng, Khách hàng PS và tài khoản Full 15 ngày. Bấm tên danh sách ở trên để chọn danh sách khác.':'Đang kiểm tra tài khoản…')+'</div>';return}
- if(C.g==='loc'){stat(LT?'Quét lúc '+new Date(LT).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})+' · '+L.s.length+' mã · GTGD từ '+LG+' tỷ'+(ifr?' · đang quét lại…':''):'');if(!L.s.length){ll.innerHTML='<div class="wle">'+(LT?'Hiện chưa có mã nào đạt bộ lọc này.':ifr?'Đang quét bộ lọc, chờ khoảng nửa phút…':'Chưa quét được. Mở trang <a href="loc.html">Lọc cổ phiếu</a> để quét.')+'</div>';return}}
+ if(C.g==='loc'){stat(LT?'Quét lúc '+new Date(LT).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})+' · '+L.s.length+' mã · GTGD từ '+LG+' tỷ'+(L.c&&L.c.length?' · ⚫ Cao trào cung':'')+(ifr?' · đang quét lại…':''):'');if(!L.s.length){ll.innerHTML='<div class="wle">'+(LT?'Hiện chưa có mã nào đạt bộ lọc này.':ifr?'Đang quét bộ lọc, chờ khoảng nửa phút…':'Chưa quét được. Mở trang <a href="loc.html">Lọc cổ phiếu</a> để quét.')+'</div>';return}}
  if(L.none){ll.innerHTML='<div class="wle">Chưa có danh sách nào. Bấm ô <b>Tạo watchlist ▾</b> ở trên, chọn <b>+ Tạo danh sách của tôi</b>, đặt tên rồi thêm mã.</div>';return}
  if(!L.s.length){ll.innerHTML=`<div class="wle">${ed?'Danh sách trống. Gõ mã vào ô trên rồi bấm "+ Thêm".':'Danh sách này đang được cập nhật.'}</div>`;return}
  ll.innerHTML=L.s.map(s=>{const q=Q[s]||{},d=q.ch==null?'':q.ch>0?'up':q.ch<0?'dn':'eq';
-  return `<div class="wlr${s===c?' on':''}" data-s="${esc(s)}">${ed?'<span class="dg" title="Kéo để đổi thứ tự">⠿</span>':'<span class="nd"></span>'}<b>${esc(s)}</b><span class="p">${fmt(q.p,2)}</span><small style="grid-column:2">${esc(names[s]||NM[s]||'')}</small><span class="c ${d}">${q.ch==null?'':(q.ch>0?'+':'')+fmt(q.ch,2)+' / '+(q.ch>0?'+':'')+fmt(q.pc,2)+'%'}</span>${ed?`<button type="button" class="x" data-r="${esc(s)}" title="Bỏ mã khỏi danh sách">✕ bỏ</button>`:''}</div>`}).join('')}
+  return `<div class="wlr${s===c?' on':''}" data-s="${esc(s)}">${ed?'<span class="dg" title="Kéo để đổi thứ tự">⠿</span>':'<span class="nd"></span>'}<b>${esc(s)}${L.c&&L.c.includes(s)?' <span title="Cao trào cung">⚫</span>':''}</b><span class="p">${fmt(q.p,2)}</span><small style="grid-column:2">${esc(names[s]||NM[s]||'')}</small><span class="c ${d}">${q.ch==null?'':(q.ch>0?'+':'')+fmt(q.ch,2)+' / '+(q.ch>0?'+':'')+fmt(q.pc,2)+'%'}</span>${ed?`<button type="button" class="x" data-r="${esc(s)}" title="Bỏ mã khỏi danh sách">✕ bỏ</button>`:''}</div>`}).join('')}
 let svT=0;function save(){if(C.g==='me'){lw(KM,MINE);stat('Đã lưu trên máy này ✓');return}
  if(!adm())return;lw('nsmc_wls_smc',SMC);if(!window.nsmcPub){stat('Đã lưu trên máy này ✓');return}clearTimeout(svT);stat('Đang lưu...');svT=setTimeout(async()=>{try{await window.nsmcPub.set({lists:SMC.map(l=>({n:l.n,s:l.s})),at:Date.now()});stat('Đã lưu cho mọi khách ✓')}catch(e){stat('Đã lưu trên máy này ✓ (chưa đồng bộ cho khách)')}},400)}
 async function quote(s){try{const to=Math.floor(Date.now()/1000)+86400,r=await fetch(`https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=${encodeURIComponent(s)}&from=${to-86400*20}&to=${to}`),j=await r.json();const c=j.c||[];if(c.length){const p=c[c.length-1],b=c.length>1?c[c.length-2]:p;Q[s]={p,ch:p-b,pc:b?(p-b)/b*100:0}}}catch(e){}}
