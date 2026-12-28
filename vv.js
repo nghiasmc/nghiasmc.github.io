@@ -85,15 +85,18 @@ const nap=async(mode,sym,tf,rp)=>{nut(hop(mode,sym,tf));if(!hop(mode,sym,tf)||!o
 const f1=p=>(p/10).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1}),lan=x=>x.toFixed(1).replace('.',',')+' lần';
 /* a: {mode,sym,tf,K,X,Y,W}. Trả về [nền vùng, nhãn] để chart vẽ nền ở dưới, nhãn ở trên */
 const ve=a=>{const ok=hop(a.mode,a.sym,a.tf);nut(ok);if(!ok||!on()||!M||!a.K.length)return['',''];let h='',n='';const nh=[],nho=a.W<500;/* máy nhỏ thì nhãn ngắn */
- const chu=(x,y,t,c,neo,co)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" font-size="'+co+'" font-weight="700" text-anchor="'+neo+'">'+t+'</text>';
+ const chu=(x,y,t,c,neo,co)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+co+'" font-weight="700" text-anchor="'+neo+'">'+t+'</text>';
  const vt=t=>{let lo=0,hi=a.K.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(a.K[m].time<=t)lo=m;else hi=m-1}return a.X(lo)};
  const o=(z,x2,c,t,pha)=>{const x=Math.max(0,vt(z.ta)??0),y=a.Y((z.hi+.5)/10),y2=a.Y((z.lo-.5)/10);if(y==null||y2==null||x2<=x||y2<0)return;
   h+='<rect x="'+x+'" y="'+y+'" width="'+(x2-x)+'" height="'+Math.max(2,y2-y)+'" fill="'+c+'" fill-opacity="'+(pha?.07:.15)+'" stroke="'+c+'" stroke-opacity=".85" stroke-width="'+(pha?1:1.5)+'"'+(pha?' stroke-dasharray="4 3"':'')+'/>';
-  if(pha)n+=chu(x+3,y-3,t,'#5d606b','start',10);else nh.push([(y+y2)/2+4,t,c])};
+  if(pha)n+=chu(x+3,y-3,t,'#5d606b','start',10);else nh.push([y,Math.max(y2,y+2),t,c,z.role])};
  for(const z of M.p)o(z,Math.min(a.W,vt(z.tb)??a.W),'#787b86','Đã phá '+f1(z.mid),1);
  for(const z of M.z)o(z,a.W,z.role===-1?'#8a3ab3':'#1d5fc4',(z.role===1?'Hỗ trợ ':z.role===-1?'Kháng cự ':'Trong vùng ')+f1(z.mid)+(nho?' · '+lan(z.x).replace(' lần','x'):' · Vol '+lan(z.x)),0);
- /* nhãn nằm sát lề phải, chỗ trống sau nến cuối; hai vùng gần nhau thì giãn ra */
- nh.sort((x,y)=>x[0]-y[0]);let tr=-99;for(const [y,t,c] of nh){const yy=Math.max(y,tr+15);tr=yy;const w=t.length*(nho?6:6.5)+8;n+='<rect x="'+(a.W-w-1)+'" y="'+(yy-11.5)+'" width="'+w+'" height="15" rx="3" fill="#fff" fill-opacity=".94"/>'+'<text x="'+(a.W-5)+'" y="'+yy+'" fill="'+c+'" font-size="'+(nho?11:12)+'" font-weight="700" text-anchor="end">'+t+'</text>'}
+ /* Nhãn không có nền, nằm sát lề phải và ở ngoài vùng: kháng cự ở trên, còn lại ở dưới. Bên đó chật (vùng khác, nhãn khác, dòng Vol) thì sang bên kia */
+ const co=nho?11:12,vl=document.querySelector('.vleg'),day=vl&&vl.offsetTop>0?vl.offsetTop:1e9,dat=[];
+ const trong=(z,t,d)=>t>0&&d<day&&!nh.some(k=>k!==z&&k[0]<d&&k[1]>t)&&!dat.some(k=>k[0]<d&&k[1]>t);
+ nh.sort((x,y)=>x[0]-y[0]);for(const z of nh){const tren=[z[0]-co-6,z[0]-1],duoi=[z[1]+1,z[1]+co+6],ds=z[4]===-1?[tren,duoi]:[duoi,tren],v=ds.find(k=>trong(z,k[0],k[1]))||ds[0];dat.push(v);
+  n+='<text x="'+(a.W-5)+'" y="'+(v===tren?z[0]-4:z[1]+co+1)+'" fill="'+z[3]+'" font-size="'+co+'" font-weight="700" text-anchor="end">'+z[2]+'</text>'}
  return[h,n]};
 /* Nút 👁 bật/tắt, nằm cạnh nút Mây, ở hàng ngày giờ dưới các cây Vol */
 let b=null;const nut=ok=>{if(!b){const l=document.querySelector('.tvbox');if(!l||!ok)return;window.VVON=localStorage.getItem('nsmc_vvol')!=='0';b=document.createElement('button');b.type='button';b.className='llb icb2'; const s=()=>{b.textContent=(on()?'👁':'🙈')+' Vùng Vol';b.classList.toggle('on',on())};s();b.onclick=()=>{window.VVON=!on();localStorage.setItem('nsmc_vvol',on()?'1':'0');s();window.VV.lai&&window.VV.lai();window.__later&&window.__later()};let w=l.querySelector('.mat');if(!w){w=document.createElement('div');w.className='mat';l.append(w)}w.prepend(b)}b.hidden=!ok};
