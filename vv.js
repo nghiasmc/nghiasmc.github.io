@@ -91,7 +91,7 @@ const ve=a=>{const ok=hop(a.mode,a.sym,a.tf);nut(ok);if(!ok||!on()||!M||!a.K.len
   h+='<rect x="'+x+'" y="'+y+'" width="'+(x2-x)+'" height="'+Math.max(2,y2-y)+'" fill="'+c+'" fill-opacity="'+(pha?.07:.15)+'" stroke="'+c+'" stroke-opacity=".85" stroke-width="'+(pha?1:1.5)+'"'+(pha?' stroke-dasharray="4 3"':'')+'/>';
   if(pha)n+=chu(x+3,y-3,t,'#5d606b','start',10);else nh.push([(y+y2)/2+4,t,c])};
  for(const z of M.p)o(z,Math.min(a.W,vt(z.tb)??a.W),'#787b86','Đã phá '+f1(z.mid),1);
- for(const z of M.z)o(z,a.W,z.role===-1?'#dc2626':'#15803d',(z.role===1?'HT ':z.role===-1?'KC ':'Trong vùng ')+(nho?f1(z.mid):f1(z.lo)+' – '+f1(z.hi))+' · Vol '+(nho?lan(z.x).replace(' lần','x'):lan(z.x)),0);
+ for(const z of M.z)o(z,a.W,z.role===-1?'#8a3ab3':'#1d5fc4',(z.role===1?'Hỗ trợ ':z.role===-1?'Kháng cự ':'Trong vùng ')+f1(z.mid)+(nho?' · '+lan(z.x).replace(' lần','x'):' · Vol '+lan(z.x)),0);
  /* nhãn nằm sát lề phải, chỗ trống sau nến cuối; hai vùng gần nhau thì giãn ra */
  nh.sort((x,y)=>x[0]-y[0]);let tr=-99;for(const [y,t,c] of nh){const yy=Math.max(y,tr+15);tr=yy;const w=t.length*(nho?6:6.5)+8;n+='<rect x="'+(a.W-w-1)+'" y="'+(yy-11.5)+'" width="'+w+'" height="15" rx="3" fill="#fff" fill-opacity=".94"/>'+'<text x="'+(a.W-5)+'" y="'+yy+'" fill="'+c+'" font-size="'+(nho?11:12)+'" font-weight="700" text-anchor="end">'+t+'</text>'}
  return[h,n]};
