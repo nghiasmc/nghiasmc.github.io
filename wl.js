@@ -8,14 +8,14 @@ let SMC=[];
 let MINE=ls(KM,null);if(!MINE){MINE=JSON.parse(JSON.stringify(DEF));lw(KM,MINE)}
 /* 27/12/2026: bỏ PVX, BGE, POM (gần như không giao dịch) khỏi danh sách mặc định đã lưu trên máy; danh sách khách đã tự sửa thì giữ nguyên */
 {const BO=['PVX','BGE','POM'];let d=0;MINE.forEach(l=>{const m=DEF.find(x=>x.n===l.n);if(!m||!Array.isArray(l.s)||!l.s.some(s=>BO.includes(s)))return;const s=l.s.filter(s=>!BO.includes(s));if(s.join()===m.s.join()){l.s=s;d=1}});if(d)lw(KM,MINE)}
-let C=ls(KC,{g:'smc',n:''});const Q={},names={};
+let C=ls(KC,{g:'smc',n:''});if(C.n==='🟢 Xanh Hồng chuyển Xanh')C.n='🟢 Xanh Hồng đang Xanh';const Q={},names={};
 const adm=()=>!!(window.nsmcAccess&&window.nsmcAccess.admin);
-/* Danh sách theo bộ lọc: loc.html quét và ghi vào nsmc_wlf, ở đây chỉ đọc. Chỉ Khách hàng, KH PS, Full 15 ngày, Nhân viên và quản trị */
-const KF='nsmc_wlf',LN=['⭐ Hội tụ','⚓ Bắt đáy','🟣 Chân sóng SMC','🟢 Xanh Hồng chuyển Xanh','🚀 Siêu trend','💧 Dòng tiền vào','💪 Mạnh hơn VNINDEX'];
-const DAU={'⚓ Bắt đáy':['✅','đã có nến đảo chiều'],'🚀 Siêu trend':['🆕','mới vào']};
+/* Danh sách theo bộ lọc = mã đang còn tín hiệu của từng hệ thống: loc.html quét và ghi vào nsmc_wlf, ở đây chỉ đọc. Chỉ Khách hàng, KH PS, Full 15 ngày, Nhân viên và quản trị */
+const KF='nsmc_wlf',LN=['⭐ Hội tụ','⚓ Bắt đáy','🟣 Chân sóng SMC','🟢 Xanh Hồng đang Xanh','🚀 Siêu trend','💧 Dòng tiền vào','💪 Mạnh hơn VNINDEX'];
+const DAU={'⚓ Bắt đáy':['✅','đã có nến đảo chiều'],'🟣 Chân sóng SMC':['🆕','đạt hôm nay'],'🟢 Xanh Hồng đang Xanh':['🆕','đạt hôm nay'],'🚀 Siêu trend':['🆕','đạt hôm nay']};
 const VN=['Vốn hóa lớn','Vốn hóa vừa','Vốn hóa nhỏ'],gop=()=>{const g=localStorage.getItem('nsmc_gop');return ['','nganh','von'].includes(g)?g:'nganh'};
 const lok=()=>{const a=window.nsmcAccess;return !!(a&&a.user&&(a.admin||a.kh||a.ps||a.tr||a.nv))};
-let LOC=[],LT=0,LG=1,LM={},LN2=[];const rdL=()=>{const d=ls(KF,null)||{};LM=d.m||{};LN2=d.ng||[];LT=d.ng&&d.gt==1?d.t||0:0;LG=d.gt||1;LOC=LN.map(n=>{const l=(d.lists||[]).find(l=>l.n===n)||{s:[]};return{n,s:l.s,c:l.c||[],u:l.u||[]}})};rdL();
+let LOC=[],LT=0,LG=1,LM={},LN2=[];const rdL=()=>{const d=ls(KF,null)||{};LM=d.m||{};LN2=d.ng||[];LT=d.ng&&d.gt==1&&d.v==2?d.t||0:0;LG=d.gt||1;LOC=LN.map(n=>{const l=(d.lists||[]).find(l=>l.n===n)||{s:[]};return{n,s:l.s,c:l.c||[],u:l.u||[]}})};rdL();
 const G=g=>g==='me'?MINE:g==='loc'?LOC:SMC,curL=()=>C.g==='loc'&&!lok()?{n:C.n,s:[],lock:1}:G(C.g).find(l=>l.n===C.n)||(()=>{const f=SMC[0]?['smc',SMC[0]]:MINE[0]?['me',MINE[0]]:null;if(f){C={g:f[0],n:f[1].n};return f[1]}return null})()||{n:'',s:[],none:1};
 const canEdit=()=>!curL().none&&C.g!=='loc'&&(C.g==='me'||adm());
 const st=document.createElement('style');st.textContent=`
