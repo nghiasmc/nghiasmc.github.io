@@ -150,12 +150,15 @@ footer .w{display:grid;gap:18px}
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 // ===== CẬP NHẬT HÀNG NGÀY (sửa ở đây) =====
-const TODAY={ngay:'25/12',tieuDe:'Thủng 1.600: vùng cầu 1.554 có giữ được?',
- tomTat:'VNINDEX đóng cửa 24/12 ở 1.571,11 (-2,15%), mất MA100. Vùng cầu tiếp theo quanh 1.554, kháng cự 1.640 - 1.735. FTS ngược dòng tăng 2,7%. VNM vùng cầu 50 - 53; VCI chạm vùng cầu 15 - 15,6, P/B thấp nhất 5 năm; VIX vùng cầu 10 - 10,8, chưa có tín hiệu đáy.',
- vung:[[1735,'Kháng cự 1.640 - 1.735','#dc2626'],[1605,'MA100 quanh 1.605','#0284c7'],[1554,'Vùng cầu 1.554','#16a34a']],
- video:'https://www.youtube.com/shorts/tVUxC725J2Y'};
+const TODAY={ngay:'28/12',tieuDe:'Vùng cầu 1.550 - 1.555 có giữ được?',
+ tomTat:'VNINDEX đóng cửa 25/12 ở 1.573,14 (+0,13%), trong phiên xuống 1.556,44 rồi bật lên. Vùng cầu 1.550 - 1.555, kháng cự gần 1.598. FTS giữ vùng cầu 17,5; TCM đảo chiều từ đáy 52 tuần 11,55. SHS, MBS giao dịch ngày đầu trên HOSE.',
+ vung:[[1643,'MA20 quanh 1.643','#0284c7'],[1598,'Kháng cự 1.598','#dc2626'],[1550,'Vùng cầu 1.550 - 1.555','#16a34a']],
+ video:'https://www.youtube.com/shorts/_EqqiqeUI4M'};
 // Cổ phiếu mới đăng video, mới nhất trước. he: smc = bắt đáy, trend = đánh trend
 const NEW=[
+ {ma:'VNINDEX',ngay:'28/12',he:'ps',h:'Vùng cầu 1.550 - 1.555, kháng cự 1.598',vung:['Vùng cầu 1.550 - 1.555', 'Kháng cự 1.598'],video:'https://www.youtube.com/shorts/_EqqiqeUI4M'},
+ {ma:'FTS',ngay:'28/12',he:'smc',h:'Vùng cầu 17,5, kháng cự 18,5 - 21,5',vung:['Vùng cầu 17,5', 'Kháng cự 18,5 - 21,5'],video:'https://www.youtube.com/shorts/Rp2fco9JnW8'},
+ {ma:'TCM',ngay:'28/12',he:'smc',h:'Vùng cầu 12,5, kháng cự 14,3',vung:['Vùng cầu 12,5', 'Kháng cự 14,3'],video:'https://www.youtube.com/shorts/S5toMo-0bNc'},
  {ma:'VNINDEX',ngay:'25/12',he:'ps',h:'Thủng MA100, vùng cầu 1.554',vung:['Vùng cầu 1.554','Kháng cự 1.640 - 1.735'],video:'https://www.youtube.com/shorts/tVUxC725J2Y'},
  {ma:'FTS',ngay:'25/12',he:'smc',h:'Vùng cầu 14,5 - 15, kháng cự 18,5',vung:['Vùng cầu 14,5 - 15','Kháng cự 18,5'],video:'https://www.youtube.com/shorts/2IaARRtVikQ'},
  {ma:'PC1',ngay:'25/12',he:'smc',h:'Vùng cầu 16,2, kháng cự 17,5 - 18,3',vung:['Vùng cầu 16,2','Kháng cự 17,5 - 18,3'],video:'https://www.youtube.com/shorts/y8Cva0clkjs'},
