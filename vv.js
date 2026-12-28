@@ -83,7 +83,7 @@ const tinh=den=>{const b=den?B.filter(x=>x.t<den):B;if(b.length<200){M=null;retu
 const nap=async(mode,sym,tf,rp)=>{nut(hop(mode,sym,tf));if(!hop(mode,sym,tf)||!on()||busy)return;const den=rp?rp+(+tf)*60:0;
  busy=true;try{if(!B||!rp&&Date.now()-last>4400){last=Date.now();await tai();mk=''}const k=den+'|'+B[B.length-1].t;if(k!==mk||!den){tinh(den);mk=k}}catch(e){}busy=false;window.__later&&window.__later()};
 const f1=p=>(p/10).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1}),lan=x=>x.toFixed(1).replace('.',',')+' lần';
-/* a: {mode,sym,tf,K,X,Y,W}. Trả về [nền vùng, nhãn] để chart vẽ nền ở dưới, nhãn ở trên */
+/* a: {mode,sym,tf,K,X,Y,W}. Trả về [nền vùng, nhãn, các khoảng y của vùng] để chart vẽ nền ở dưới, nhãn ở trên */
 const ve=a=>{const ok=hop(a.mode,a.sym,a.tf);nut(ok);if(!ok||!on()||!M||!a.K.length)return['',''];let h='',n='';const nh=[];
  const chu=(x,y,t,c,neo,co)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+co+'" font-weight="700" text-anchor="'+neo+'">'+t+'</text>';
  const vt=t=>{let lo=0,hi=a.K.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(a.K[m].time<=t)lo=m;else hi=m-1}return a.X(lo)};
@@ -92,12 +92,12 @@ const ve=a=>{const ok=hop(a.mode,a.sym,a.tf);nut(ok);if(!ok||!on()||!M||!a.K.len
   if(pha)n+=chu(x+3,(y+y2)/2+3,t,'#5d606b','start',8.5);else nh.push([y,Math.max(y2,y+2),t,c,z])};
  for(const z of M.p)o(z,Math.min(a.W,vt(z.tb)??a.W),'#787b86','Đã phá '+f1(z.mid),1);
  for(const z of M.z)o(z,a.W,z.role===-1?'#8a3ab3':'#1d5fc4',(z.role===1?'HT ':z.role===-1?'KC ':'Trong vùng ')+f1(z.mid)+' · '+lan(z.x).replace(' lần','x'),0);
- /* Chữ nhỏ, không nền, nằm gọn trong vùng: ưu tiên chỗ trống bên trái cột khối lượng theo giá, rồi sát lề phải, vướng nhãn Pivot hoặc POC thì lùi sang trái */
+ /* Chữ nhỏ, không nền, nằm gọn trong vùng: ưu tiên chỗ trống bên trái cột khối lượng theo giá, rồi sát lề phải, vướng nhãn POC thì lùi sang trái */
  for(const [y,y2,t,c,z] of nh){const co=Math.max(8,Math.min(9.5,y2-y)),rong=t.length*co*.56,can=(a.tranh||[]).filter(k=>k[0]!=null&&k[1]!=null&&Math.abs(k[1]-(y+y2)/2)<10).sort((p,q)=>q[0]-p[0]);
   const vuong=x=>can.find(k=>k[0]<x&&k[0]+k[2]>x-rong),vp=a.vp&&a.vp(z.lo/10-.5,z.hi/10+.5),het=a.X(a.K.length-1);
   let x=a.W-5;if(vp!=null&&vp-5<x&&vp-5-rong>het&&!vuong(vp-5))x=vp-5;for(let k;k=vuong(x);)x=k[0]-5;
   n+='<text x="'+x+'" y="'+((y+y2)/2+co*.36)+'" fill="'+c+'" font-size="'+co+'" font-weight="700" text-anchor="end">'+t+'</text>'}
- return[h,n]};
+ return[h,n,nh.map(k=>[k[0],k[1]]).sort((p,q)=>p[0]-q[0])]};
 /* Nút 👁 bật/tắt, nằm cạnh nút Mây, ở hàng ngày giờ dưới các cây Vol */
 let b=null;const nut=ok=>{if(!b){const l=document.querySelector('.tvbox');if(!l||!ok)return;window.VVON=localStorage.getItem('nsmc_vvol')!=='0';b=document.createElement('button');b.type='button';b.className='llb icb2'; const s=()=>{b.textContent=(on()?'👁':'🙈')+' Vùng Vol';b.classList.toggle('on',on())};s();b.onclick=()=>{window.VVON=!on();localStorage.setItem('nsmc_vvol',on()?'1':'0');s();window.VV.lai&&window.VV.lai();window.__later&&window.__later()};let w=l.querySelector('.mat');if(!w){w=document.createElement('div');w.className='mat';l.append(w)}w.prepend(b)}b.hidden=!ok};
 window.VV={nap,ve,get M(){return M}};document.addEventListener('nsmc-access',()=>window.VV.lai&&window.VV.lai());
