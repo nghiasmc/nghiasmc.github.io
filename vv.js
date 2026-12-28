@@ -95,8 +95,7 @@ const ve=a=>{const ok=hop(a.mode,a.sym,a.tf);nut(ok);if(!ok||!on()||!M||!a.K.len
  /* nhãn nằm sát lề phải, chỗ trống sau nến cuối; hai vùng gần nhau thì giãn ra */
  nh.sort((x,y)=>x[0]-y[0]);let tr=-99;for(const [y,t,c] of nh){const yy=Math.max(y,tr+15);tr=yy;const w=t.length*(nho?6:6.5)+8;n+='<rect x="'+(a.W-w-1)+'" y="'+(yy-11.5)+'" width="'+w+'" height="15" rx="3" fill="#fff" fill-opacity=".94"/>'+'<text x="'+(a.W-5)+'" y="'+yy+'" fill="'+c+'" font-size="'+(nho?11:12)+'" font-weight="700" text-anchor="end">'+t+'</text>'}
  return[h,n]};
-/* Nút 👁 bật/tắt, nằm cạnh nút Mây */
-let b=null;const nut=ok=>{if(!b){const l=document.querySelector('.tvbox');if(!l||!ok)return;window.VVON=localStorage.getItem('nsmc_vvol')!=='0';b=document.createElement('button');b.type='button';b.className='llb icb2';b.style.cssText='position:absolute;right:212px;bottom:38px;z-index:6;min-height:32px;border-radius:16px;box-shadow:0 1px 4px #0002;background:#ffffffe6';
- const s=()=>{b.textContent=(on()?'👁':'🙈')+' Vùng Vol';b.classList.toggle('on',on())};s();b.onclick=()=>{window.VVON=!on();localStorage.setItem('nsmc_vvol',on()?'1':'0');s();window.VV.lai&&window.VV.lai();window.__later&&window.__later()};l.append(b)}b.hidden=!ok};
+/* Nút 👁 bật/tắt, nằm cạnh nút Mây, ở hàng ngày giờ dưới các cây Vol */
+let b=null;const nut=ok=>{if(!b){const l=document.querySelector('.tvbox');if(!l||!ok)return;window.VVON=localStorage.getItem('nsmc_vvol')!=='0';b=document.createElement('button');b.type='button';b.className='llb icb2'; const s=()=>{b.textContent=(on()?'👁':'🙈')+' Vùng Vol';b.classList.toggle('on',on())};s();b.onclick=()=>{window.VVON=!on();localStorage.setItem('nsmc_vvol',on()?'1':'0');s();window.VV.lai&&window.VV.lai();window.__later&&window.__later()};let w=l.querySelector('.mat');if(!w){w=document.createElement('div');w.className='mat';l.append(w)}w.prepend(b)}b.hidden=!ok};
 window.VV={nap,ve,get M(){return M}};document.addEventListener('nsmc-access',()=>window.VV.lai&&window.VV.lai());
 })();
