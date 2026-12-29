@@ -326,7 +326,8 @@ $('lhow').innerHTML='<h2 style="font-size:22px;margin:0">Cách các bộ lọc h
 /* nhấn chìm tăng là mẫu ưu tiên số 1: gắn sao và xếp đầu */const NC='Nhấn chìm tăng',sao=t=>(t.startsWith(NC)?'⭐ ':'')+t;
 const tag=(r,k)=>{const f=FL.find(x=>x[0]==k),o=r[k],a=o.ago?o.ago+' phiên trước':o.som?'báo sớm, chờ đóng cửa':'hôm nay';let t=f[1].split(' ')[0]+' '+f[1].split(' ').slice(1).join(' ');let m='';if(k=='day')m=' · ADX '+Math.round(o.ax)+' · RSI '+Math.round(o.rsi)+' · vol '+f1(o.vr)+' lần · '+(o.may>0?'cách đáy mây '+f1(o.may)+'%':'đã chạm mây')+(o.eo?' · ⭐ eo mây':'');if(k=='smc')m=' · '+sao(o.mau)+' · mốc bảo vệ '+f2(o.lv);if(k=='xanh')m=' · ST '+f2(o.lv);if(k=='trend')m=' · MA20 '+f2(o.lv);if(k=='lr')m=' · kênh '+(o.up?'dốc lên':'dốc xuống');if(k=='tien')m=' · vol '+f1(o.lv)+' lần';return '<span class="bd b-'+k+'" title="'+a+'">'+t+m+(k=='manh'?'':k=='day'?(o.tp?' (theo dõi '+o.tp+' phiên)':' (🆕 hôm nay)'):' ('+a+')')+'</span>'+(k=='day'&&o.nen?'<span class="bd b-nen" title="'+a+'">✅ Nến đảo chiều · mốc bảo vệ '+f2(o.lo)+' ('+a+')</span>':'')};
 /* thứ tự: Bắt đáy = có nến đảo chiều, rồi eo mây; Siêu trend = MACD còn khỏe, rồi mạnh hơn VNINDEX */
-const dD=(a,b)=>b.day.nen-a.day.nen||!!b.day.eo-!!a.day.eo||(b.rs??0)-(a.rs??0),dT=(a,b)=>a.trend.yeu-b.trend.yeu||(b.rs??0)-(a.rs??0);
+/* hN: Bắt đáy đạt ngay hôm nay (2: có nến đảo chiều hôm nay, 1: hôm nay mới vào danh sách), xếp trước mã các hôm trước */
+const hN=r=>r.day.nen&&r.day.ago==0?2:r.day.tp==0?1:0,dD=(a,b)=>hN(b)-hN(a)||b.day.nen-a.day.nen||!!b.day.eo-!!a.day.eo||(b.rs??0)-(a.rs??0),dT=(a,b)=>a.trend.yeu-b.trend.yeu||(b.rs??0)-(a.rs??0);
 /* Bảng tín hiệu ứng với mỗi bộ lọc; giu: mã đang còn tín hiệu ở hệ thống đó */
 const BS={day:'day',smc:'csm',xanh:'xanh',trend:'sieu'},giu=(r,g)=>g=='day'?dat(r,'day'):g=='sieu'?!!r.trend:!!(r.g&&r.g[g]&&r.g[g][0]==1);
 /* dòng của bảng: [1 đang giữ / -1 đã hết, số phiên, giá lúc đạt, ngày, mốc, ghi chú, báo sớm, kết thúc] */
@@ -337,8 +338,9 @@ const KS=['day','smc','xanh','trend','tien','manh'];
    c: mã được đánh dấu (Bắt đáy = đã có nến đảo chiều, còn lại = đạt hôm nay). Luôn lấy mức GTGD từ 1 tỷ */
 const TW={xanh:'🟢 Xanh Hồng đang Xanh'};
 let tQ=0;const ghiWl=()=>{if(!tQ||!R.length)return;const b=R.filter(r=>deu(r,1)),st=r=>(r.g.csm[5]||'').startsWith(NC)?1:0,co=(r,k)=>k=='hoi'?r.sc>=2:BS[k]?giu(r,BS[k]):dat(r,k),moi=(r,k)=>k=='day'?r.day.nen:BS[k]&&dat(r,k);
-const xep=(x,y,k)=>(k=='day'?dD(x,y):BS[k]?dat(y,k)-dat(x,k):0)||(k=='trend'?dT(x,y):k=='smc'?st(y)-st(x)||x.g.csm[1]-y.g.csm[1]:0)||y.sc-x.sc||(y.rs??0)-(x.rs??0);
-try{localStorage.setItem('nsmc_wlf',JSON.stringify({v:3,t:tQ,gt:1,ng:NG.map(x=>x[0]),m:Object.fromEntries(b.map(r=>[r.s,[r.ng,VHN.indexOf(vhn(r))]])),lists:FL.map(([k,n])=>{const a=b.filter(r=>co(r,k)).sort((x,y)=>xep(x,y,k));return{n:TW[k]||n,c:a.filter(r=>moi(r,k)).map(r=>r.s),s:a.map(r=>r.s)}})}))}catch(e){}};
+/* mã đạt hôm nay trên cùng, rồi tới mã mới báo gần đây, mã giữ lâu nằm dưới */
+const tp=(r,k)=>dg(r,BS[k])[1],xep=(x,y,k)=>(k=='day'?hN(y)-hN(x)||y.day.nen-x.day.nen:BS[k]?dat(y,k)-dat(x,k):0)||(BS[k]?tp(x,k)-tp(y,k):0)||(k=='trend'?dT(x,y):k=='smc'?st(y)-st(x)||x.g.csm[1]-y.g.csm[1]:0)||y.sc-x.sc||(y.rs??0)-(x.rs??0);
+try{localStorage.setItem('nsmc_wlf',JSON.stringify({v:3,t:tQ,gt:1,ng:NG.map(x=>x[0]),m:Object.fromEntries(b.map(r=>[r.s,[r.ng,VHN.indexOf(vhn(r))]])),lists:FL.map(([k,n])=>{const a=b.filter(r=>co(r,k)).sort((x,y)=>xep(x,y,k));return{n:TW[k]||n,h:a.filter(r=>k=='day'?r.n0!==0&&hN(r):BS[k]&&dat(r,k)).map(r=>r.s),c:a.filter(r=>moi(r,k)).map(r=>r.s),s:a.map(r=>r.s)}})}))}catch(e){}};
 /* hai ô chọn: số trong ngoặc là số mã đạt bộ lọc đang mở */
 const dN=r=>sel=='hoi'?r.sc>=2:dat(r,sel);
 function chon(){const b=R.filter(r=>deu(r,gtMin)&&dN(r)),o=(v,t,n,c)=>'<option value="'+v+'"'+(v==c?' selected':'')+'>'+t+(R.length?' ('+n+')':'')+'</option>';
@@ -397,6 +399,6 @@ gate(window.nsmcAccess);document.addEventListener('nsmc-access',e=>gate(e.detail
 <div class="warn">Nội dung trên trang là góc nhìn cá nhân phục vụ mục đích chia sẻ kiến thức, không phải khuyến nghị đầu tư. Nhà đầu tư tự chịu trách nhiệm với quyết định của mình.</div>
 <div>© 2026 Nghĩa SMC Invest</div>
 </div></footer>
-<script src="wl.js?v=19"></script>
+<script src="wl.js?v=20"></script>
 <script type="module" src="acc.js"></script>
 </body></html>
