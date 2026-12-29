@@ -150,12 +150,14 @@ footer .w{display:grid;gap:18px}
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 // ===== CẬP NHẬT HÀNG NGÀY (sửa ở đây) =====
-const TODAY={ngay:'28/12',tieuDe:'Vùng cầu 1.550 - 1.555 có giữ được?',
- tomTat:'VNINDEX đóng cửa 25/12 ở 1.573,14 (+0,13%), trong phiên xuống 1.556,44 rồi bật lên. Vùng cầu 1.550 - 1.555, kháng cự gần 1.598. FTS giữ vùng cầu 17,5; TCM đảo chiều từ đáy 52 tuần 11,55. SHS, MBS giao dịch ngày đầu trên HOSE.',
- vung:[[1643,'MA20 quanh 1.643','#0284c7'],[1598,'Kháng cự 1.598','#dc2626'],[1550,'Vùng cầu 1.550 - 1.555','#16a34a']],
- video:'https://www.youtube.com/shorts/_EqqiqeUI4M'};
+const TODAY={ngay:'29/12',tieuDe:"Về gần đỉnh cũ 1.536, vùng cầu 1.536 - 1.545 có giữ được?",
+ tomTat:"VNINDEX đóng cửa 28/12 ở 1.556,94 (-1,03%), RSI quanh 23. Vùng cầu 1.536 - 1.545, trong đó 1.536 là đỉnh cũ năm 2022, kháng cự 1.598. Cần nến đảo chiều mới xác nhận. Nhóm chứng khoán giảm mạnh, nhiều mã xuống thấp nhất 52 tuần.",
+ vung:[[1639, "MA20 quanh 1.639", "#0284c7"], [1598, "Kháng cự 1.598", "#dc2626"], [1536, "Vùng cầu 1.536 - 1.545", "#16a34a"]],
+ video:'https://www.youtube.com/shorts/uRrpDnGT9Gw'};
 // Cổ phiếu mới đăng video, mới nhất trước. he: smc = bắt đáy, trend = đánh trend
 const NEW=[
+ {ma:'VNINDEX',ngay:'29/12',he:'ps',h:'Vùng cầu 1.536 - 1.545, kháng cự 1.598',vung:['Vùng cầu 1.536 - 1.545', 'Kháng cự 1.598'],video:'https://www.youtube.com/shorts/uRrpDnGT9Gw'},
+ {ma:'SSI',ngay:'29/12',he:'smc',h:'Nhóm chứng khoán: SSI 16, VCI dưới 15, SHS 10,5, MBS 12,5',vung:['SSI vùng cầu 16', 'VIX, VND còn yếu'],video:'https://www.youtube.com/shorts/aSFZtEPW41c'},
  {ma:'VNINDEX',ngay:'28/12',he:'ps',h:'Vùng cầu 1.550 - 1.555, kháng cự 1.598',vung:['Vùng cầu 1.550 - 1.555', 'Kháng cự 1.598'],video:'https://www.youtube.com/shorts/_EqqiqeUI4M'},
  {ma:'FTS',ngay:'28/12',he:'smc',h:'Vùng cầu 17,5, kháng cự 18,5 - 21,5',vung:['Vùng cầu 17,5', 'Kháng cự 18,5 - 21,5'],video:'https://www.youtube.com/shorts/Rp2fco9JnW8'},
  {ma:'TCM',ngay:'28/12',he:'smc',h:'Vùng cầu 12,5, kháng cự 14,3',vung:['Vùng cầu 12,5', 'Kháng cự 14,3'],video:'https://www.youtube.com/shorts/S5toMo-0bNc'},
