@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex,nofollow">
+<title>Khách chứng khoán - Nghĩa SMC Invest</title>
+<style>
+body{margin:0;background:#f5f7fa;color:#131722;font:15px "Be Vietnam Pro",system-ui,sans-serif}
+nav{background:#fff;border-bottom:1px solid #e0e3eb}
+nav .w{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+nav a.lg{font-weight:800;color:#14532d;text-decoration:none;font-size:18px}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:6px 0 4px}
+.sub{color:#555;margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar button,.bar input{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid #cfd4dc;background:#fff;cursor:pointer}
+.bar button.on{background:#14532d;color:#fff;border-color:#14532d}
+.bar input{cursor:text;flex:1;min-width:180px}
+.bar[hidden]{display:none}
+.msg{padding:14px;background:#fff;border:1px solid #e0e3eb;border-radius:10px}
+.list{display:grid;gap:10px}
+.u{background:#fff;border:1px solid #e0e3eb;border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.u .i{flex:1;min-width:220px}
+.u b{font-size:16px}
+.u small{color:#666;display:block;margin-top:2px;word-break:break-all}
+.u a{color:#2962ff}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.w{background:#fff4d6;color:#8a5a00}.tag.ok{background:#dcfce7;color:#166534}
+.u button{font:700 14px inherit;font-family:inherit;padding:7px 12px;border-radius:8px;border:0;cursor:pointer}
+.ap{background:#16a34a;color:#fff}.ck{font-size:14px;display:flex;align-items:center;gap:5px;cursor:pointer}.nt{flex-basis:100%;min-height:40px;font:14px inherit;font-family:inherit;border:1px solid #e0e3eb;border-radius:8px;padding:7px 10px;resize:vertical}.nt.sv{border-color:#16a34a}.un{background:#e5e7eb;color:#111}.rm{background:#fee2e2;color:#b91c1c}
+.thb{border:1px solid #d1d4dc;border-radius:999px;background:#fff;font:600 13px system-ui;padding:6px 12px;cursor:pointer}.ex1{background:#e0f2fe;color:#0369a1}.gs{font:13px system-ui;padding:6px 8px;border:1px solid #d1d4dc;border-radius:8px;background:#fff;cursor:pointer}.tag.g1{background:#dbeafe;color:#1d4ed8}.tag.g3{background:#fef3c7;color:#92400e}.tag.g2{background:#f3e8ff;color:#7e22ce}.pgr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0}.pgr button{min-width:38px;border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:7px 10px;font:600 14px system-ui;cursor:pointer}.pgr button.on{background:#14532d;color:#fff;border-color:#14532d}.pgr span{color:#6b7280;font-size:13px;margin-left:6px}
+.tabs{display:flex;gap:8px;margin:0 0 12px}.tabs a{padding:7px 14px;border-radius:999px;border:1px solid #cfd4dc;background:#fff;color:#131722;text-decoration:none;font-weight:600;font-size:14px}.tabs a.on{background:#14532d;color:#fff;border-color:#14532d}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}.kpi div{background:#fff;border:1px solid #e0e3eb;border-radius:10px;padding:9px 12px}.kpi b{display:block;font-size:21px}.kpi span{color:#666;font-size:13px}
+.v-co{background:#dcfce7;color:#166534}.v-nho{background:#fef3c7;color:#92400e}.v-het{background:#fee2e2;color:#b91c1c}.v-kq{background:#ede9fe;color:#6d28d9}.v-moi{background:#e0f2fe;color:#0369a1}
+.dm{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.dm a{padding:4px 9px;border:1px solid #cfd4dc;border-radius:8px;background:#f8fafc;color:#131722;text-decoration:none;font-size:13px}.up{color:#15803d}.dn{color:#b91c1c}.dmi{flex:1 1 100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid #cfd4dc;border-radius:8px;min-width:0;background:#fff}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.form[hidden]{display:none}.form input,.form select{font:inherit;padding:8px 10px;border:1px solid #cfd4dc;border-radius:8px;min-width:0;background:#fff}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="lg" href="/">Nghĩa SMC Invest</a><a href="/chart.html" style="color:#131722;text-decoration:none">Chart KT</a></div></nav>
+<main>
+<div class="tabs"><a href="admin.html">Tài khoản web</a><a class="on" href="khach.html">Khách chứng khoán</a></div>
+<h1>Khách chứng khoán</h1>
+<p class="sub" id="sub">Đang kiểm tra đăng nhập...</p>
+<div id="box" hidden>
+<div class="kpi" id="kpi"></div>
+<div class="bar" id="bar">
+<button data-f="all" class="on">Tất cả</button><button data-f="cs">📌 Cần chăm sóc</button><button data-f="doi">🔄 Mới thay đổi</button><button data-f="ma">📊 Theo mã cổ phiếu</button><button data-f="kq">💳 Đang vay ký quỹ</button><button data-f="co">Có vốn</button><button data-f="nho">Vốn nhỏ</button><button data-f="het">Hết vốn</button>
+<select class="gs" id="cty"><option value="">Mọi công ty</option></select>
+<input id="q" placeholder="Tìm tên, mã khách, SĐT, cổ phiếu">
+<button id="add">+ Thêm khách</button><button id="nap">⬆ Nạp bảng kiểm tra</button><input type="file" id="tep" accept=".csv,text/csv" hidden>
+</div>
+<form class="form" id="form" hidden><input name="ten" placeholder="Tên khách" required><input name="ma" placeholder="Mã khách, vd C123456" required><input name="cty" placeholder="Công ty, vd VPB" list="dscty" required><datalist id="dscty"><option>VPB<option>VPS</datalist><input name="sdt" placeholder="Số điện thoại"><select name="von"><option value="co">Có vốn</option><option value="nho">Vốn nhỏ</option><option value="het">Hết vốn</option></select><button class="ap" style="border:0;border-radius:8px;font:700 14px inherit;font-family:inherit;padding:8px 12px;cursor:pointer">Lưu khách</button></form>
+<div class="msg" id="duyet" hidden style="margin-bottom:12px"></div>
+</div>
+<div id="out"></div>
+</main>
+<script type="module">
+/* Khách mở tài khoản chứng khoán, chỉ quản trị xem. Lưu ở collection crm (cùng chỗ với ghi chú khách web), mã tài liệu "ck_<công ty>_<mã khách>".
+   Chỉ lưu mức vốn (co / nho / het), KHÔNG lưu số tiền. kq = "co" đang vay ký quỹ, "khong" không vay, trống chưa rõ. Danh mục dm = [{m mã, t tỷ trọng %, g giá vốn nghìn đồng}], nhập dạng "HPG 40% 26.5, FPT 30% 98". Bảng kiểm tra là file CSV: cty,ma,ten,sdt,von,gd,ngay,dm,kq (tạo bằng khach-hang/xuat_web.py) */
+import {listCrm,updCrm,listUsers,openLogin} from './acc.js';
+const $=s=>document.querySelector(s),out=$('#out');let C=[],W={},F='all',PG=0,CHO=null;const PS=20;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VON={co:'Có vốn',nho:'Vốn nhỏ',het:'Hết vốn'},BAC={het:0,nho:1,co:2};
+const nay=()=>new Date(Date.now()+252e5).toISOString().slice(0,10),dd=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?s.split('-').reverse().join('/'):'',cach=s=>dd(s)?Math.round((Date.parse(nay())-Date.parse(s))/864e5):1e9;
+const so=p=>{const d=String(p||'').replace(/\D/g,'');return d.startsWith('84')?'0'+d.slice(2):d.length==9?'0'+d:d};
+const idk=(c,m)=>'ck_'+(c+'_'+m).toUpperCase().replace(/[^A-Z0-9_]/g,'');
+/* thay đổi ở lần kiểm tra gần nhất (trong 14 ngày) */
+const doi=k=>{const l=k.ls||[],a=l.at(-2),b=l.at(-1);return a&&b&&a.v!==b.v&&cach(b.d)<=14?{tu:a.v,len:BAC[b.v]>BAC[a.v]}:null};
+/* danh mục: chữ <-> mảng; giá mới nhất lấy từ VNDirect, chỉ gửi mã cổ phiếu */
+const GIA={},docDM=s=>{const o=[],x=[];for(const p of String(s||'').split(/[,;|\n]+/).map(a=>a.trim()).filter(Boolean)){const k=p.toUpperCase().match(/^([A-Z][A-Z0-9]{2,8})(?:\s+(\d+(?:\.\d+)?)\s*%)?(?:\s+(\d+(?:\.\d+)?))?$/);if(!k||(k[2]&&+k[2]>100)||o.some(y=>y.m===k[1]))x.push(p);else{const y={m:k[1]};if(k[2])y.t=+k[2];if(+k[3])y.g=+k[3];o.push(y)}}return{o:o.sort((a,b)=>(b.t||0)-(a.t||0)),x}};
+const chuDM=d=>(d||[]).map(y=>y.m+(y.t?' '+y.t+'%':'')+(y.g?' '+y.g:'')).join(', ');
+const lai=y=>{const n=GIA[y.m];if(!n||!y.g)return'';const p=(n/y.g-1)*100;return ` <b class="${p<0?'dn':'up'}">${p<0?'':'+'}${p.toFixed(1)}%</b>`};
+const mot=y=>`<a href="/chart.html?s=${esc(y.m)}" target="_blank" rel="noopener"><b>${esc(y.m)}</b>${y.t?' '+esc(y.t)+'%':''}${y.g?' · vốn '+esc(y.g):''}${GIA[y.m]?' · nay '+GIA[y.m]:''}${lai(y)}</a>`;
+async function gia(){const M=[...new Set(C.flatMap(k=>(k.dm||[]).map(y=>y.m)))].filter(m=>!(m in GIA)&&/^[A-Z0-9]+$/.test(m));if(!M.length)return;const to=Math.floor(Date.now()/1000);let co=0;await Promise.all(Array.from({length:6},async()=>{for(let m;m=M.shift();){try{const d=await(await fetch('https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol='+m+'&from='+(to-20*86400)+'&to='+to)).json();if(d.s==='ok'&&d.c.length){GIA[m]=d.c.at(-1);co=1}}catch(e){}}}));if(co&&!out.contains(document.activeElement))draw()}
+/* cần chăm sóc: hết vốn hoặc hơn 30 ngày không giao dịch, mà 30 ngày qua chưa hỏi thăm */
+const canCS=k=>cach(k.hoi)>30&&(k.von==='het'||cach(k.gd)>30);
+function draw(){
+ const n=f=>C.filter(f).length;$('#sub').textContent=C.length+' khách · kiểm tra gần nhất: '+(dd(C.map(k=>k.kt||'').sort().at(-1))||'chưa có')+' · chỉ anh xem được trang này.';
+ $('#kpi').innerHTML=[[n(k=>k.von==='co'),'Có vốn'],[n(k=>k.von==='nho'),'Vốn nhỏ'],[n(k=>k.von==='het'),'Hết vốn'],[n(k=>k.kq==='co'),'Đang vay ký quỹ'],[n(canCS),'Cần chăm sóc'],[n(doi),'Mới thay đổi']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ const cty=$('#cty').value,ds=[...new Set(C.map(k=>k.cty))].sort();$('#cty').innerHTML='<option value="">Mọi công ty</option>'+ds.map(x=>'<option'+(x===cty?' selected':'')+'>'+esc(x)+'</option>').join('');
+ const q=$('#q').value.trim().toLowerCase(),L=C.filter(k=>(F==='all'||(F==='cs'?canCS(k):F==='doi'?doi(k):F==='kq'?k.kq==='co':k.von===F))&&(!cty||k.cty===cty)&&(!q||[k.ten,k.ma,k.sdt,k.note,(k.dm||[]).map(y=>y.m).join(' ')].join(' ').toLowerCase().includes(q))).sort((a,b)=>!!doi(b)-!!doi(a)||BAC[b.von]-BAC[a.von]||(b.gd||'').localeCompare(a.gd||'')||(a.ten||'').localeCompare(b.ten||'','vi'));
+ if(F==='ma'){const M={};for(const k of C)if(!cty||k.cty===cty)for(const y of k.dm||[])(M[y.m]??=[]).push([k,y]);const A=Object.entries(M).filter(([m,l])=>!q||m.toLowerCase().includes(q)||l.some(([k])=>(k.ten||'').toLowerCase().includes(q))).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
+  out.innerHTML=A.length?'<div class="list">'+A.map(([m,l])=>`<div class="u"><div class="i"><b><a href="/chart.html?s=${esc(m)}" target="_blank" rel="noopener">${esc(m)}</a></b> <span class="tag v-moi">${l.length} khách</span>${GIA[m]?' <small style="display:inline">giá nay '+GIA[m]+'</small>':''}${l.sort((a,b)=>(b[1].t||0)-(a[1].t||0)).map(([k,y])=>`<small>${esc(k.ten)} · ${esc(k.ma)}${k.kq==='co'?' · 💳 vay ký quỹ':''}${y.t?' · tỷ trọng '+esc(y.t)+'%':''}${y.g?' · vốn '+esc(y.g):''}${lai(y)}</small>`).join('')}</div></div>`).join('')+'</div>':'<div class="msg">Chưa có danh mục nào.</div>';return}
+ if(!L.length){out.innerHTML='<div class="msg">'+(C.length?'Không có khách nào trong mục này.':'Chưa có khách nào. Bấm "⬆ Nạp bảng kiểm tra" hoặc "+ Thêm khách".')+'</div>';return}
+ const NP=Math.ceil(L.length/PS);PG=Math.max(0,Math.min(PG,NP-1));
+ out.innerHTML='<div class="list">'+L.slice(PG*PS,PG*PS+PS).map(k=>{const p=so(k.sdt),d=doi(k),w=p&&W[p],i=esc(k.id);return `<div class="u"><div class="i"><b>${esc(k.ten)}</b> <span class="tag v-${esc(k.von)}">${VON[k.von]||'Chưa rõ'}</span> ${d?`<span class="tag v-moi">${d.len?'▲ Tăng':'▼ Giảm'} từ "${VON[d.tu]}"</span>`:''} ${k.kq==='co'?'<span class="tag v-kq">💳 Đang vay ký quỹ</span>':''} ${canCS(k)?'<span class="tag w">📌 Cần chăm sóc</span>':''}
+<small>${esc(k.cty)} · ${esc(k.ma)}${p?` · 📞 ${esc(p)} · <a href="https://zalo.me/${esc(p)}" target="_blank" rel="noopener">Nhắn Zalo</a>`:''}</small>
+<small>Giao dịch gần nhất: ${dd(k.gd)||'chưa ghi nhận'} · kiểm tra: ${dd(k.kt)||'chưa'} · hỏi thăm: ${dd(k.hoi)||'chưa'}</small>
+${w?`<small>🌐 Có tài khoản web, vào lần cuối: ${w.lastSeen&&w.lastSeen.toDate?w.lastSeen.toDate().toLocaleDateString('vi-VN'):'chưa ghi nhận'}</small>`:''}
+${(k.ls||[]).length>1?`<small>Lịch sử: ${k.ls.slice(-6).map(x=>dd(x.d).slice(0,5)+' '+VON[x.v]).join(' → ')}</small>`:''}</div>
+<select class="gs" data-v="${i}">${Object.keys(VON).map(v=>`<option value="${v}"${v===k.von?' selected':''}>${VON[v]}</option>`).join('')}</select>
+<select class="gs" data-k="${i}"><option value="">Ký quỹ: chưa rõ</option><option value="co"${k.kq==='co'?' selected':''}>Đang vay ký quỹ</option><option value="khong"${k.kq==='khong'?' selected':''}>Không vay</option></select>
+<button class="ex1" data-h="${i}">✓ Đã hỏi thăm</button><button class="rm" data-x="${i}">Xoá</button>
+${(k.dm||[]).length?`<div class="dm" style="flex:1 1 100%">${k.dm.map(mot).join('')}</div>`:''}<input class="dmi" data-d="${i}" value="${esc(chuDM(k.dm))}" placeholder="Danh mục, vd: HPG 40% 26.5, FPT 30% 98 (mã, tỷ trọng, giá vốn)">
+<textarea class="nt" data-n="${i}" placeholder="Ghi chú">${esc(k.note||'')}</textarea></div>`}).join('')+'</div>'+(NP>1?'<div class="pgr">'+Array.from({length:NP},(_,j)=>'<button type="button" data-pg="'+j+'"'+(j===PG?' class="on"':'')+'>'+(j+1)+'</button>').join('')+'</div>':'')}
+async function luu(id,d){await updCrm(id,d);const k=C.find(x=>x.id===id);if(k)Object.assign(k,d);else C.push({id,...d})}
+/* thêm một lần kiểm tra vào lịch sử: cùng ngày thì ghi đè, giữ 24 lần gần nhất */
+const lsu=(k,v,d)=>[...((k&&k.ls)||[]).filter(x=>x.d!==d),{d,v}].sort((a,b)=>a.d.localeCompare(b.d)).slice(-24);
+async function load(){out.innerHTML='<div class="msg">Đang tải danh sách...</div>';try{const [c,u]=await Promise.all([listCrm(),listUsers()]);C=Object.entries(c).filter(([i,k])=>i.startsWith('ck_')&&!k.deleted).map(([id,k])=>({id,...k}));W={};for(const x of u){const p=so(x.phone);if(p)W[p]=x}draw();gia()}catch(e){out.innerHTML='<div class="msg">Không tải được danh sách: '+esc(e.message)+'</div>'}}
+const loi=e=>alert('Lỗi, chưa lưu được: '+e.message);
+/* đọc CSV có dấu phẩy hoặc chấm phẩy, có ngoặc kép */
+function csv(t){t=t.replace(/^\ufeff/,'');const s=t.split('\n')[0].includes(';')?';':',',R=[[]];let c='',q=false;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===s){R.at(-1).push(c);c=''}else if(x==='\n'){R.at(-1).push(c.replace(/\r$/,''));c='';R.push([])}else c+=x}if(c||R.at(-1).length)R.at(-1).push(c.replace(/\r$/,''));const H=R.shift().map(x=>x.trim().toLowerCase());return R.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(H.map((h,j)=>[h,(r[j]||'').trim()])))}
+$('#nap').onclick=()=>$('#tep').click();$('#tep').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const R=csv(await f.text()),sai=R.filter(r=>!r.ma||!r.cty||!r.ten||!VON[r.von]||!dd(r.ngay)||docDM(r.dm).x.length||!['','co','khong',undefined].includes(r.kq)),o=$('#duyet');o.hidden=false;
+ if(!R.length||sai.length){o.innerHTML='File không đúng mẫu'+(sai.length?' ('+sai.length+' dòng thiếu mã, tên, công ty, mức vốn, ngày hoặc sai danh mục, ký quỹ)':'')+'. Chưa lưu gì.';return}
+ const moi=[],dv=[];for(const r of R){const k=C.find(x=>x.id===idk(r.cty,r.ma));if(!k)moi.push(r);else if(k.von!==r.von)dv.push(r.ten+': '+VON[k.von]+' → '+VON[r.von])}CHO=R;
+ o.innerHTML='<b>'+R.length+' khách, ngày kiểm tra '+dd(R[0].ngay)+'</b><br>'+moi.length+' khách mới, '+dv.length+' khách đổi tình trạng.'+(dv.length?'<br>'+dv.map(esc).join('<br>'):'')+'<div class="bar" style="margin:10px 0 0"><button id="okn" class="on">Lưu vào danh sách</button><button id="hun">Huỷ</button></div>';
+ $('#hun').onclick=()=>{CHO=null;o.hidden=true};$('#okn').onclick=async b=>{b.target.disabled=true;try{let n=0;for(const r of CHO){const id=idk(r.cty,r.ma),k=C.find(x=>x.id===id),ngay=r.ngay,cu=k&&k.kt>ngay;await luu(id,{ck:true,deleted:false,cty:r.cty.toUpperCase(),ma:r.ma.toUpperCase(),ten:r.ten,sdt:so(r.sdt)||(k&&k.sdt)||'',von:cu?k.von:r.von,gd:[dd(r.gd)?r.gd:'',(k&&k.gd)||''].sort().at(-1),...('dm' in r&&!cu?{dm:docDM(r.dm).o}:{}),...('kq' in r&&!cu?{kq:r.kq}:{}),kt:cu?k.kt:ngay,ls:lsu(k,r.von,ngay)});b.target.textContent='Đang lưu '+(++n)+'/'+CHO.length}o.innerHTML='Đã lưu '+n+' khách ✓';CHO=null;draw();gia()}catch(e){loi(e);b.target.disabled=false;b.target.textContent='Lưu tiếp';draw()}}};
+$('#add').onclick=()=>{$('#form').hidden=!$('#form').hidden};
+$('#form').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),id=idk(f.cty,f.ma);if(C.some(k=>k.id===id)){alert('Mã khách này đã có trong danh sách.');return}try{await luu(id,{ck:true,deleted:false,cty:f.cty.trim().toUpperCase(),ma:f.ma.trim().toUpperCase(),ten:f.ten.trim(),sdt:so(f.sdt),von:f.von,gd:'',kt:nay(),ls:[{d:nay(),v:f.von}]});e.target.reset();e.target.hidden=true;draw()}catch(x){loi(x)}};
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;F=b.dataset.f;PG=0;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+$('#q').oninput=$('#cty').onchange=()=>{PG=0;draw()};
+out.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;try{if(d.pg){PG=+d.pg;draw();scrollTo(0,0)}else if(d.h){await luu(d.h,{hoi:nay()});draw()}else if(d.x){const k=C.find(x=>x.id===d.x);if(!confirm('Xoá khách "'+k.ten+'" khỏi danh sách? Ghi chú và lịch sử cũng mất.'))return;await updCrm(k.id,{deleted:true,ten:'',sdt:'',note:'',dm:[],kq:'',ma:'',ls:[],von:'',gd:'',hoi:''});C=C.filter(x=>x!==k);draw()}}catch(x){loi(x)}});
+out.addEventListener('change',async e=>{const t=e.target,d=t.dataset;try{if(d.v){const k=C.find(x=>x.id===d.v);await luu(d.v,{von:t.value,kt:nay(),ls:lsu(k,t.value,nay())});draw()}else if('k' in d){await luu(d.k,{kq:t.value});draw()}else if(d.d){const p=docDM(t.value);if(p.x.length){alert('Chưa lưu, em không đọc được: '+p.x.join(', ')+'\nMẫu: HPG 40% 26.5');return}await luu(d.d,{dm:p.o});draw();gia()}else if(d.n){await luu(d.n,{note:t.value.trim()});t.classList.add('sv')}}catch(x){loi(x)}});
+const onA=a=>{const ok=!!(a.user&&a.admin);$('#box').hidden=!ok;if(ok){if(!window._da){window._da=1;load()}return}window._da=0;C=[];
+ if(!a.user){$('#sub').textContent='Anh đăng nhập bằng tài khoản quản trị để xem.';out.innerHTML='<div class="msg"><button class="ap" id="lg" style="font:700 15px system-ui;padding:9px 16px;border:0;border-radius:8px;cursor:pointer">Đăng nhập</button></div>';$('#lg').onclick=openLogin}else{$('#sub').textContent='Tài khoản này không có quyền quản trị.';out.innerHTML=''}};
+document.addEventListener('nsmc-access',e=>onA(e.detail));if(window.nsmcAccess)onA(window.nsmcAccess);
+</script>
+</body>
+</html>
